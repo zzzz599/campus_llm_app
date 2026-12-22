@@ -39,14 +39,24 @@ def train_test_split(rows, test_ratio=0.2, seed=42):
     return [rows[i] for i in idx[:cut]], [rows[i] for i in idx[cut:]]
 
 
-def build_text_matrix(texts):
-    """词袋 + 二元特征, 返回 X, y, vocab。"""
-    vocab = {w: i for i, w in enumerate(
-        sorted({c for t in texts for c in t["text"]}))}
+def build_text_matrix(texts, use_bigram=True):
+    """词袋 + 二元特征, 返回 X, y, vocab。
+
+    一元特征 = 单个汉字; 二元特征 = 相邻两字的组合(如「免费」「费领」)。
+    use_bigram=False 时退化为纯词袋, 便于做消融对比。
+    """
+    docs = []
+    for t in texts:
+        s = t["text"]
+        f = list(s)
+        if use_bigram:
+            f += [s[i:i + 2] for i in range(len(s) - 1)]
+        docs.append(f)
+    vocab = {w: i for i, w in enumerate(sorted({w for f in docs for w in f}))}
     X = np.zeros((len(texts), len(vocab)), dtype=np.float32)
-    for i, t in enumerate(texts):
-        for c in t["text"]:
-            X[i, vocab[c]] += 1.0
+    for i, f in enumerate(docs):
+        for w in f:
+            X[i, vocab[w]] += 1.0
     labels = sorted({t["label"] for t in texts})
     y = np.array([labels.index(t["label"]) for t in texts])
     return X, y, vocab, labels
