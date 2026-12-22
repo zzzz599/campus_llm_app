@@ -75,15 +75,23 @@ def recommend(user_id: str, k: int = 10):
         return JSONResponse(ENGINE["cache"][ck])
     i = int(user_id[1:]) - 1
     S = ENGINE["rec"].score(R)
-    # 过滤掉该用户已经交互过的内容, 只保留未读候选
-    cand = [j for j in np.argsort(S[i])[::-1] if R[i, j] > 0][:k]
+    # 过滤掉该用户已经交互过的内容, 只保留未读候选（与 recommend.precision_at_k 口径一致）
+    cand = [j for j in np.argsort(S[i])[::-1] if R[i, j] == 0][:k]
+    fallback = False
+    if not cand:
+        # 内容池只有 60 条，活跃用户可能全部看完：回退到全站热门，避免空页面
+        pop = R.sum(axis=0)
+        cand = list(np.argsort(pop)[::-1][:k])
+        fallback = True
     items = {it["item_id"]: it for it in DATA["items"]}
     out = []
     for j in cand:
         it = items[f"i{j + 1:04d}"]
-        reason = f"与你关注方向相近的《{it['category']}》内容"
+        reason = ("你已经看完当前内容池，这里是全站热门" if fallback
+                  else f"与你关注方向相近的《{it['category']}》内容")
         out.append({"item_id": it["item_id"], "title": it["title"],
                     "category": it["category"], "score": round(float(S[i, j]), 4),
+                    "fallback": fallback,
                     "reason": ENGINE["llm"].explain(user_id, it["title"], reason)})
     ENGINE["cache"][ck] = out
     return JSONResponse(out)
