@@ -1,0 +1,111 @@
+{
+  "exp_id": "kmeans_grid",
+  "module": "unsupervised_kmeans",
+  "seed": 42,
+  "status": "ok",
+  "error": null,
+  "elapsed_sec": 0.815,
+  "finished_at": "2026-12-22T20:46:02",
+  "metrics": {
+    "grid": [
+      {
+        "k": 2,
+        "silhouette_mean": 0.2396,
+        "silhouette_std": 0.0123,
+        "inertia_mean": 744.9
+      },
+      {
+        "k": 3,
+        "silhouette_mean": 0.2954,
+        "silhouette_std": 0.0027,
+        "inertia_mean": 540.6
+      },
+      {
+        "k": 4,
+        "silhouette_mean": 0.2866,
+        "silhouette_std": 0.0238,
+        "inertia_mean": 431.6
+      },
+      {
+        "k": 5,
+        "silhouette_mean": 0.2858,
+        "silhouette_std": 0.0159,
+        "inertia_mean": 363.6
+      },
+      {
+        "k": 6,
+        "silhouette_mean": 0.2892,
+        "silhouette_std": 0.0199,
+        "inertia_mean": 312.6
+      },
+      {
+        "k": 7,
+        "silhouette_mean": 0.3076,
+        "silhouette_std": 0.0126,
+        "inertia_mean": 264.8
+      },
+      {
+        "k": 8,
+        "silhouette_mean": 0.295,
+        "silhouette_std": 0.0179,
+        "inertia_mean": 247.1
+      },
+      {
+        "k": 9,
+        "silhouette_mean": 0.2831,
+        "silhouette_std": 0.007,
+        "inertia_mean": 221.2
+      },
+      {
+        "k": 10,
+        "silhouette_mean": 0.2838,
+        "silhouette_std": 0.0115,
+        "inertia_mean": 206.3
+      }
+    ],
+    "best": {
+      "k": 7,
+      "silhouette_mean": 0.3076,
+      "silhouette_std": 0.0126,
+      "inertia_mean": 264.8
+    },
+    "chosen": {
+      "k": 3,
+      "silhouette_mean": 0.2954,
+      "silhouette_std": 0.0027,
+      "inertia_mean": 540.6
+    },
+    "features": [
+      "active_degree",
+      "avg_dwell",
+      "evening_ratio",
+      "device_pc_ratio"
+    ],
+    "chosen_k_sizes": {
+      "0": 88,
+      "1": 94,
+      "2": 138
+    },
+    "chosen_k_centroids_raw": {
+      "0": {
+        "active_degree": 8.42,
+        "avg_dwell": 158.804,
+        "evening_ratio": 0.451,
+        "device_pc_ratio": 0.0
+      },
+      "1": {
+        "active_degree": 34.372,
+        "avg_dwell": 154.132,
+        "evening_ratio": 0.254,
+        "device_pc_ratio": 0.0
+      },
+      "2": {
+        "active_degree": 9.551,
+        "avg_dwell": 149.296,
+        "evening_ratio": 0.138,
+        "device_pc_ratio": 0.0
+      }
+    },
+    "note": "D1 无评分字段，avg_score 用平均停留时长 avg_dwell 代替"
+  }
+}

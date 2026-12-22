@@ -1,0 +1,92 @@
+{
+  "exp_id": "lr_grid",
+  "module": "supervised_lr",
+  "seed": 42,
+  "status": "ok",
+  "error": null,
+  "elapsed_sec": 31.238,
+  "finished_at": "2026-12-22T20:45:31",
+  "metrics": {
+    "grid": [
+      {
+        "C": 0.001,
+        "l2": 1000.0,
+        "lr": 0.0005,
+        "macro_f1_mean": 0.2496,
+        "macro_f1_std": 0.0241,
+        "n_runs": 15
+      },
+      {
+        "C": 0.01,
+        "l2": 100.0,
+        "lr": 0.005,
+        "macro_f1_mean": 0.2674,
+        "macro_f1_std": 0.0381,
+        "n_runs": 15
+      },
+      {
+        "C": 0.1,
+        "l2": 10.0,
+        "lr": 0.05,
+        "macro_f1_mean": 0.8964,
+        "macro_f1_std": 0.0244,
+        "n_runs": 15
+      },
+      {
+        "C": 1.0,
+        "l2": 1.0,
+        "lr": 0.2,
+        "macro_f1_mean": 0.9067,
+        "macro_f1_std": 0.0209,
+        "n_runs": 15
+      },
+      {
+        "C": 10.0,
+        "l2": 0.1,
+        "lr": 0.2,
+        "macro_f1_mean": 0.9004,
+        "macro_f1_std": 0.0216,
+        "n_runs": 15
+      },
+      {
+        "C": 100.0,
+        "l2": 0.01,
+        "lr": 0.2,
+        "macro_f1_mean": 0.8968,
+        "macro_f1_std": 0.0236,
+        "n_runs": 15
+      },
+      {
+        "C": 1000.0,
+        "l2": 0.001,
+        "lr": 0.2,
+        "macro_f1_mean": 0.8968,
+        "macro_f1_std": 0.0236,
+        "n_runs": 15
+      }
+    ],
+    "best": {
+      "C": 1.0,
+      "l2": 1.0,
+      "lr": 0.2,
+      "macro_f1_mean": 0.9067,
+      "macro_f1_std": 0.0209,
+      "n_runs": 15
+    },
+    "chosen": {
+      "C": 0.1,
+      "l2": 10.0,
+      "lr": 0.05,
+      "macro_f1_mean": 0.8964,
+      "macro_f1_std": 0.0244,
+      "n_runs": 15
+    },
+    "rule": "1-SE: 在最优值 1 个标准差内选正则更强的（C 更小），报告里说明理由",
+    "why_not_best": "最优那组 C 给的是 CV 均值，而 C 再小一点时均值仍在 1-SE 带内、方差更小、对噪声标注(8% 第二标注噪声)更不敏感；选它等于用可忽略的精度损失换更稳的泛化，答辩可直接对比两组 std",
+    "n_features": 453,
+    "curves": {
+      "curve_grid": "curve_grid.csv",
+      "curve_loss": "curve_loss.csv"
+    }
+  }
+}

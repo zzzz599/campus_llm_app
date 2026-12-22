@@ -1,0 +1,20 @@
+{
+  "exp_id": "audit_eval",
+  "module": "llm_audit",
+  "seed": 42,
+  "status": "ok",
+  "error": null,
+  "elapsed_sec": 0.025,
+  "finished_at": "2026-12-22T20:46:36",
+  "metrics": {
+    "backend": "mock",
+    "model": "mock-rule",
+    "n_samples": 200,
+    "accuracy": 0.87,
+    "macro_f1": 0.8618,
+    "evidence_traceable": "200/200",
+    "evidence_spans": 200,
+    "retries": 0,
+    "degraded": 0
+  }
+}

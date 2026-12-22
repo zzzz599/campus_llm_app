@@ -1,0 +1,59 @@
+{
+  "exp_id": "socialmf_cold",
+  "module": "rec_socialmf",
+  "seed": 42,
+  "status": "ok",
+  "error": null,
+  "elapsed_sec": 8.655,
+  "finished_at": "2026-12-22T20:46:31",
+  "metrics": {
+    "summary": {
+      "baseline_socialmf": {
+        "p10_mean": 0.036,
+        "p10_std": 0.0185,
+        "runs": [
+          0.025,
+          0.06,
+          0.05,
+          0.015,
+          0.03
+        ]
+      },
+      "v1_social_init": {
+        "p10_mean": 0.07,
+        "p10_std": 0.026,
+        "runs": [
+          0.07,
+          0.045,
+          0.085,
+          0.045,
+          0.105
+        ]
+      },
+      "v2_item_sim_fallback": {
+        "p10_mean": 0.087,
+        "p10_std": 0.0208,
+        "runs": [
+          0.065,
+          0.085,
+          0.115,
+          0.07,
+          0.1
+        ]
+      },
+      "baseline_itemknn_warm": {
+        "p10_mean": 0.043,
+        "p10_std": 0.0289,
+        "runs": [
+          0.025,
+          0.045,
+          0.09,
+          0.015,
+          0.04
+        ]
+      }
+    },
+    "cold_users": 20,
+    "protocol": "20 用户交互置零、只留社交边；同 seed 重复 5 次报均值±标准差；P@10 在留出集上算"
+  }
+}

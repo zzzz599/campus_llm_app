@@ -1,0 +1,13 @@
+[20:46:00] exp_id=kmeans_grid config=kmeans_grid.json seed=42
+[20:46:01] env: python=3.14.6 numpy=2.4.6 sklearn=1.9.0
+[20:46:01] 用户画像矩阵 320 x 4，列=['active_degree', 'avg_dwell', 'evening_ratio', 'device_pc_ratio']
+[20:46:01] k=2   silhouette=0.2396±0.0123 inertia=744.9
+[20:46:01] k=3   silhouette=0.2954±0.0027 inertia=540.6
+[20:46:01] k=4   silhouette=0.2866±0.0238 inertia=431.6
+[20:46:01] k=5   silhouette=0.2858±0.0159 inertia=363.6
+[20:46:01] k=6   silhouette=0.2892±0.0199 inertia=312.6
+[20:46:01] k=7   silhouette=0.3076±0.0126 inertia=264.8
+[20:46:01] k=8   silhouette=0.295±0.0179 inertia=247.1
+[20:46:02] k=9   silhouette=0.2831±0.007 inertia=221.2
+[20:46:02] k=10  silhouette=0.2838±0.0115 inertia=206.3
+[20:46:02] 最优: k=7 (0.3076±0.0126)；按 1-SE 规则(阈值 0.2950)选: k=3

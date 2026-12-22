@@ -24,16 +24,18 @@ class LogisticRegression:
     损失 = 交叉熵 + 0.5 * l2 * ||w||^2, 用全批量梯度下降优化。
     """
 
-    def __init__(self, lr=0.5, epochs=400, l2=0.01):
+    def __init__(self, lr=0.5, epochs=400, l2=0.01, log_every=0):
         self.lr, self.epochs, self.l2 = lr, epochs, l2
+        self.log_every = log_every   # >0 时每 log_every 轮记一次损失，用于画收敛曲线
 
     def fit(self, X, y):
         self.n_cls_ = int(y.max()) + 1
         n, d = X.shape
         self.w_ = np.zeros((d, self.n_cls_))
         self.b_ = np.zeros(self.n_cls_)
+        self.history_ = []
         Y = _onehot(y, self.n_cls_)
-        for _ in range(self.epochs):
+        for ep in range(self.epochs):
             P = _softmax(X @ self.w_ + self.b_)
             err = P - Y
             # 损失按样本平均: 数据项和 L2 项都要除以 n，否则 w 与 b 的有效学习率差 n 倍
@@ -41,6 +43,10 @@ class LogisticRegression:
             grad_b = err.mean(axis=0)
             self.w_ -= self.lr * grad_w
             self.b_ -= self.lr * grad_b
+            if self.log_every and ep % self.log_every == 0:
+                ce = -(Y * np.log(P + 1e-12)).sum(axis=1).mean()
+                self.history_.append(
+                    {"epoch": ep, "loss": float(ce + 0.5 * self.l2 * float((self.w_ ** 2).sum()))})
         return self
 
     def predict(self, X):
