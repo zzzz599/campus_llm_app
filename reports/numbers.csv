@@ -20,3 +20,9 @@ N18,5.1 性能,推荐接口优化后 P95(ms),,scripts/bench.py,42,runs/bench_aft
 N19,4.4 审核,审核 Accuracy（修复前）,0.8250,ml/train.py --llm,42,runs/baseline_repro/llm.json,,已实测
 N20,4.4 审核,审核 Macro-F1（修复前）,0.8091,ml/train.py --llm,42,runs/baseline_repro/llm.json,,已实测
 N21,3.2 基线复核,本机复现差异汇总（LR/KNN/MF/SocialMF 与给定不符）,,ml/train.py --all,42,runs/baseline_repro/,,见 docs/06 第四节
+N22,3.2 特征工程,二元特征消融 Macro-F1（unigram→bigram）,0.8999→0.8999,ml/train.py --supervised --no-bigram --out runs/ablation_nobigram,42,runs/fix7_supervised/supervised.json ∪ runs/ablation_nobigram/supervised.json,,已实测
+N23,3.2 特征工程,词表维度（unigram→bigram）,153→453,ml/train.py --supervised --out runs/fix7_supervised,42,runs/fix7_supervised/supervised.json,,已实测
+N24,3.2 基线复核,LR 修正后 Macro-F1（lr=0.2, l2=0.01）,0.8999,ml/train.py --supervised --out runs/fix7_supervised,42,runs/fix7_supervised/supervised.json,,已实测
+N25,3.3 基线复核,MF P@10（#7 修正后）,0.1791,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,,已实测
+N26,3.3 基线复核,SocialMF P@10（#7 修正后）,0.1856,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,,已实测
+N27,4.3 冷启动,SocialMF 冷启动 P@10（#4+#7 修正后）,0.0250,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,,已实测
