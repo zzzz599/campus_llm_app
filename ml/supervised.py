@@ -36,9 +36,11 @@ class LogisticRegression:
         for _ in range(self.epochs):
             P = _softmax(X @ self.w_ + self.b_)
             err = P - Y
-            # 权重衰减项保证参数不会无限增长
-            self.w_ -= self.lr * (X.T @ err + self.l2 * self.w_)
-            self.b_ -= self.lr * err.mean(axis=0)
+            # 损失按样本平均: 数据项和 L2 项都要除以 n，否则 w 与 b 的有效学习率差 n 倍
+            grad_w = X.T @ err / n + self.l2 * self.w_
+            grad_b = err.mean(axis=0)
+            self.w_ -= self.lr * grad_w
+            self.b_ -= self.lr * grad_b
         return self
 
     def predict(self, X):

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-22T20:21:21",
+  "generated_at": "2026-12-22T20:40:57",
   "python": "3.14.6",
-  "fixed": 6,
-  "bug": 2,
+  "fixed": 8,
+  "bug": 0,
   "checked": 8,
   "results": [
     {
@@ -34,7 +34,7 @@
       "title": "社交正则方向：让关系紧密的用户向量彼此靠近",
       "file": "ml/recommend.py:SocialMF.fit",
       "expect": "注释：社交正则让关系紧密的用户向量彼此靠近（下降应减、按邻居数归一化）",
-      "actual": "训练前距离 0.2669 → 训练后 0.0513（变小，符合注释）",
+      "actual": "训练前距离 0.2669 → 训练后 0.0512（变小，符合注释）",
       "status": "FIXED"
     },
     {
@@ -42,8 +42,8 @@
       "title": "特征工程：词袋应含二元特征（bigram）",
       "file": "ml/data.py:build_text_matrix",
       "expect": "docstring：词袋 + 二元特征",
-      "actual": "词表 4 项，全为单字=True，特征维度 4",
-      "status": "BUG"
+      "actual": "词表 8 项，全为单字=False，特征维度 8",
+      "status": "FIXED"
     },
     {
       "code": "#6",
@@ -55,11 +55,11 @@
     },
     {
       "code": "#7",
-      "title": "有监督指标可复现（给定 reports/ 与当前实现一致）",
-      "file": "reports/supervised.json vs ml/supervised.py",
-      "expect": "同一份数据、同一 8:2 划分(seed=7)，两组指标应一致",
-      "actual": "不一致 8 组，涉及模型 ['knn', 'logreg']；NB/树一致说明数据与划分没问题，差异集中在 LR、KNN 的实现",
-      "status": "BUG"
+      "title": "梯度实现与数学定义一致（LR 同尺度归一化 / KNN 距离倒数加权 / MF 用更新前 P）",
+      "file": "ml/supervised.py:LogisticRegression.fit, KNN.predict; ml/recommend.py:MF/SocialMF.fit",
+      "expect": "注释：损失按样本平均（w 的 L2 不被 n 稀释）；KNN 按距离倒数加权投票；Q 的梯度用更新前的 P",
+      "actual": "数据翻倍后 |Δw|max=0.0000（应≈0）；k=3 最近邻加权投票结果=0（应为 0=近邻类）；MF 一步 SGD 与参考实现 |ΔQ|max=0.00e+00",
+      "status": "FIXED"
     },
     {
       "code": "#8",

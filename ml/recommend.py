@@ -57,8 +57,9 @@ class MF:
                 idx = np.where(R[i] > 0)[0]
                 for j in idx:
                     err = R[i, j] - self.P_[i] @ self.Q_[j]
+                    Pi_old = self.P_[i].copy()   # Q 用更新前的 P，避免同一步里互相污染
                     self.P_[i] += self.lr * (err * self.Q_[j] - self.lam * self.P_[i])
-                    self.Q_[j] += self.lr * (err * self.P_[i] - self.lam * self.Q_[j])
+                    self.Q_[j] += self.lr * (err * Pi_old - self.lam * self.Q_[j])
         return self
 
     def score(self, R):
@@ -88,8 +89,9 @@ class SocialMF:
                 idx = np.where(R[i] > 0)[0]
                 for j in idx:
                     err = R[i, j] - self.P_[i] @ self.Q_[j]
+                    Pi_old = self.P_[i].copy()   # 同理: Q 用更新前的 P
                     self.P_[i] += self.lr * (err * self.Q_[j] - self.lam * self.P_[i])
-                    self.Q_[j] += self.lr * (err * self.P_[i] - self.lam * self.Q_[j])
+                    self.Q_[j] += self.lr * (err * Pi_old - self.lam * self.Q_[j])
                 # 社交正则: 让关系紧密的用户向量彼此靠近（梯度下降，按邻居数归一化）
                 if D[i] > 0:
                     diff = (W[i][:, None] * (self.P_[i] - self.P_)).sum(axis=0) / D[i]

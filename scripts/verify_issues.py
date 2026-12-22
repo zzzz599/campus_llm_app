@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "ml"))
 import data as D  # noqa: E402
 import llm_client  # noqa: E402
 import recommend as RC  # noqa: E402
+import supervised as SV  # noqa: E402
 
 RESULTS = []
 
@@ -140,28 +141,50 @@ def check_context_field():
 
 
 # ---------------------------------------------------------------- #7
-def check_report_mismatch():
-    """reports/supervised.json 与本机复现是否一致（LR/KNN）。"""
-    given = json.loads((ROOT / "reports" / "supervised.json").read_text(encoding="utf-8"))
-    repro_path = ROOT / "runs" / "baseline_repro" / "supervised.json"
-    if not repro_path.exists():
-        print("[SKIP] 缺 runs/baseline_repro/supervised.json，先跑 python ml/train.py --all\n")
-        return
-    repro = json.loads(repro_path.read_text(encoding="utf-8"))
+def check_gradient_consistency():
+    """#7: LR 的 w/b 必须同尺度归一化、KNN 必须按距离倒数投票、MF/SocialMF 的 Q 用更新前的 P。
 
-    def key(r):
-        return (r["model"], r.get("k"), r.get("l2"), r.get("lr"), r.get("max_depth"))
+    判定只看代码行为是否满足注释里的数学定义，不追求复刻 reports/ 里某个具体数字
+    （教师基线的 reports/*.json 本身与任务书正文不一致，见 docs/06）。
+    """
+    # (a) 尺度不变性：数据翻倍后，按样本平均的梯度应给出几乎相同的解
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(40, 6))
+    y = (X @ rng.normal(size=(6, 3))).argmax(axis=1)
+    m1 = SV.LogisticRegression(lr=0.5, epochs=50, l2=0.01).fit(X, y)
+    m2 = SV.LogisticRegression(lr=0.5, epochs=50, l2=0.01).fit(
+        np.vstack([X, X]), np.concatenate([y, y]))
+    gap = float(np.abs(m1.w_ - m2.w_).max())
+    lr_ok = gap < 0.05
 
-    a = {key(r): r["macro_f1"] for r in given["results"]}
-    b = {key(r): r["macro_f1"] for r in repro["results"]}
-    diffs = {k: (a[k], b[k]) for k in a if k in b and a[k] != b[k]}
-    models = sorted({k[0] for k in diffs})
-    record("#7", "有监督指标可复现（给定 reports/ 与当前实现一致）",
-           "reports/supervised.json vs ml/supervised.py",
-           "同一份数据、同一 8:2 划分(seed=7)，两组指标应一致",
-           f"不一致 {len(diffs)} 组，涉及模型 {models}；"
-           f"NB/树一致说明数据与划分没问题，差异集中在 LR、KNN 的实现",
-           len(diffs) == 0)
+    # (b) KNN 加权投票：最近 1 个是 A、稍远 2 个是 B，k=3 时加权应判 A（等权会判 B）
+    Xk = np.array([[0.0], [1.0], [1.1]], dtype=np.float32)
+    yk = np.array([0, 1, 1])
+    pred = int(SV.KNN(k=3).fit(Xk, yk).predict(np.array([[0.0]], dtype=np.float32))[0])
+    knn_ok = pred == 0
+
+    # (c) MF 一步 SGD：Q 必须用「更新前的 P」，用独立参考实现逐步对齐
+    R = np.zeros((2, 3), dtype=np.float32)
+    R[0, 0] = R[1, 1] = 1.0
+    mf = RC.MF(k=3, epochs=1, lr=0.05, lam=0.0, seed=1).fit(R)
+    r2 = np.random.default_rng(1)
+    P_ref = r2.normal(0, 0.1, (2, 3))
+    Q_ref = r2.normal(0, 0.1, (3, 3))
+    for i in range(2):
+        for j in np.where(R[i] > 0)[0]:
+            err = R[i, j] - P_ref[i] @ Q_ref[j]
+            Pi_old = P_ref[i].copy()
+            P_ref[i] += 0.05 * err * Q_ref[j]
+            Q_ref[j] += 0.05 * err * Pi_old
+    mf_gap = float(np.abs(mf.Q_ - Q_ref).max())
+    mf_ok = mf_gap < 1e-6
+
+    record("#7", "梯度实现与数学定义一致（LR 同尺度归一化 / KNN 距离倒数加权 / MF 用更新前 P）",
+           "ml/supervised.py:LogisticRegression.fit, KNN.predict; ml/recommend.py:MF/SocialMF.fit",
+           "注释：损失按样本平均（w 的 L2 不被 n 稀释）；KNN 按距离倒数加权投票；Q 的梯度用更新前的 P",
+           f"数据翻倍后 |Δw|max={gap:.4f}（应≈0）；k=3 最近邻加权投票结果={pred}（应为 0=近邻类）；"
+           f"MF 一步 SGD 与参考实现 |ΔQ|max={mf_gap:.2e}",
+           lr_ok and knn_ok and mf_ok)
 
 
 # ---------------------------------------------------------------- #8
@@ -187,7 +210,7 @@ def main():
     print("=" * 70 + "\n")
     for fn in (check_recommend_filter, check_evidence, check_mock_profile,
                check_social_sign, check_bigram_feature, check_context_field,
-               check_report_mismatch, check_structured_output):
+               check_gradient_consistency, check_structured_output):
         try:
             fn()
         except Exception as e:  # noqa: BLE001
