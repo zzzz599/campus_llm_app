@@ -50,7 +50,7 @@ if (-not $name) {
     Write-Host "  git config --global user.name  `"你的名字`""
     Write-Host "  git config --global user.email `"你的邮箱`""
 } else {
-    Write-Host "[身份] $name <$mail> —— 队友那台机器必须换成他自己的，否则提交历史看起来是一个人" -ForegroundColor Cyan
+    Write-Host "[身份] $name <$mail>，队友那台机器要换成他自己的，不然提交历史看起来像一个人写的" -ForegroundColor Cyan
 }
 
 # 首次提交（基线 + 脚手架）

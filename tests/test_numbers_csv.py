@@ -1,4 +1,4 @@
-"""校验 reports/numbers.csv —— 「数字可复现」的自动守门员。
+"""校验 reports/numbers.csv 能不能对得上：数字、脚本、种子、产物四样都在。
 
 跑法：python tests/test_numbers_csv.py   或   pytest -q
 规则（只严格约束「已复核」的行，待填/待复核的行不拦）：

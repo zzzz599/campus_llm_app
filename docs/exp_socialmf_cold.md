@@ -15,7 +15,7 @@
 - 三个方案：
   - `baseline_socialmf`：原样 SocialMF（已修 #4 符号、#7 的 Q 更新顺序）
   - `v1_social_init`：训练完后，把冷用户的隐向量设为其**社交邻居隐向量的权重加权平均**
-  - `v2_item_sim_fallback`：内容侧兜底——用温启动用户的 item-item 余弦共现矩阵，把邻居偏好扩散到相似内容
+  - `v2_item_sim_fallback`：内容侧兜底，用温启动用户的 item-item 余弦共现矩阵，把邻居偏好扩散到相似内容
 
 ## 3. 结果
 

@@ -4,8 +4,8 @@
 产物：runs/issue_check/report.json
 
 判定口径：每条都按「代码是否满足注释/任务书的要求」判定
-  FIXED —— 已符合注释（问题已修正）
-  BUG   —— 仍与注释不符（问题存在）
+  FIXED   已符合注释（问题已修正）
+  BUG     仍与注释不符（问题存在）
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def record(code, title, where, expect, actual, fixed):
 
 # ---------------------------------------------------------------- #1
 def check_recommend_filter():
-    """app/main.py:79 —— 推荐候选必须排除已交互内容。"""
+    """app/main.py:79：推荐候选必须排除已交互内容。"""
     d = D.load_all(str(ROOT / "data"))
     R = D.build_matrix(d["inter"], len(d["users"]), len(d["items"]))
     read_cnt = (R > 0).sum(axis=1)
@@ -59,7 +59,7 @@ def check_recommend_filter():
 
 # ---------------------------------------------------------------- #2
 def check_evidence():
-    """llm_client.py:extract_evidence —— 证据要覆盖命中词，且 normal 也要有片段。"""
+    """llm_client.py:extract_evidence：证据要覆盖命中词，normal 也要有片段。"""
     text = "图书馆三楼自习有没有人啊，顺便问下第三章课后题资料谁能发我，加微信聊"
     evs = llm_client.extract_evidence(text, "ad")
     ok_span = bool(evs) and all(text[e["start"]:e["end"]] == e["span"] for e in evs)
@@ -78,7 +78,7 @@ def check_evidence():
 
 # ---------------------------------------------------------------- #3
 def check_mock_profile():
-    """llm_client.py:__init__ —— mock 必须是独立一档配置，不能错拿 local。"""
+    """llm_client.py:__init__：mock 要是独立一档配置，不能错拿 local。"""
     cli = llm_client.LLMClient(backend="mock")
     fixed = cli.model == "mock-rule" and "127.0.0.1" not in cli.base_url
     record("#3", "mock 后端使用独立配置（离线、无 URL、model 标 mock-rule）",
@@ -90,7 +90,7 @@ def check_mock_profile():
 
 # ---------------------------------------------------------------- #4
 def check_social_sign():
-    """recommend.py:SocialMF —— 社交正则要让邻居向量靠近（梯度下降）。"""
+    """recommend.py:SocialMF：社交正则要让邻居向量靠近（走梯度下降）。"""
     R = np.zeros((2, 6), dtype=np.float32)
     R[0, :3] = 1.0
     R[1, 3:] = 1.0
@@ -112,7 +112,7 @@ def check_social_sign():
 
 # ---------------------------------------------------------------- #5
 def check_bigram_feature():
-    """data.py:build_text_matrix —— 注释说含二元特征。"""
+    """data.py:build_text_matrix：注释说含二元特征。"""
     texts = [{"text": "资料资料", "label": "ad"}, {"text": "自习自习", "label": "normal"}]
     X, y, vocab, labels = D.build_text_matrix(texts)
     only_unigram = all(len(w) == 1 for w in vocab)
@@ -125,7 +125,7 @@ def check_bigram_feature():
 
 # ---------------------------------------------------------------- #6
 def check_context_field():
-    """gen_data.py —— 字段名 is_weekend 实际是「是否晚间」。"""
+    """gen_data.py：字段名 is_weekend 实际是「是否晚间」。"""
     with open(ROOT / "data" / "context.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     has_bad_name = "is_weekend" in rows[0]

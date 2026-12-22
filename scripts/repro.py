@@ -334,7 +334,7 @@ def exp_socialmf_cold(cfg: dict, log) -> dict:
                 P[i] = (P[nb] * w[:, None]).sum(axis=0) / w.sum()
         res["v1_social_init"].append(cold_p10(P @ mf.Q_.T))
 
-        # 改进二：内容侧兜底 —— 用温启动用户的 item-item 共现相似度，把社交邻居的偏好扩散到相似内容
+        # 改进二：内容侧兜底，用温启动用户的 item-item 共现相似度，把社交邻居的偏好扩散到相似内容
         Sii = _item_similarity(Rtr)
         Sfb = np.zeros_like(Swarm)
         for i in cold:

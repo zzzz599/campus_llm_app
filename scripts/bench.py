@@ -4,9 +4,9 @@
     python scripts/bench.py --out runs/bench --n 200
 
 三个阶段（同一进程、同一批用户，保证可比）：
-    A. nocache=1     —— 等价于优化前的实现：每条请求重算 score(R)、不走缓存
-    B. 缓存命中       —— 优化后：预热时算好 S，请求直接命中内存缓存
-    C. 批处理         —— 优化后：/api/recommend_batch 一次算 10 个用户
+    A. nocache=1     走优化前的路子：每条请求重算 score(R)，不查缓存
+    B. 缓存命中       预热时算好 S，请求直接命中内存缓存
+    C. 批处理         /api/recommend_batch 一次算 10 个用户
 
 产物：<out>/bench.json 与 <out>/bench.md，报告里的 P95 从这里抄。
 """
@@ -155,7 +155,7 @@ def main() -> int:
             "| 阶段 | 请求数 | P50(ms) | P95(ms) | 均值(ms) |\n|---|---|---|---|---|\n"
             + "\n".join(f"| {p['phase']} | {p['n']} | {p['p50_ms']} | **{p['p95_ms']}** | {p['mean_ms']} |"
                         for p in result["phases"])
-            + f"\n\n> 同一用户连打 30 次时 min 只有 0.84ms、P50 却是 15ms —— 本地回环上"
+            + f"\n\n> 同一用户连打 30 次时 min 只有 0.84ms、P50 却是 15ms，本地回环上"
               f"每请求新建 TCP 连接的抖动主导了客户端数字，**不能直接当「优化收益」讲**。\n"
             + "\n## 2. 服务端 P95 分解（报告里引用这一张）\n\n"
               "| 组成 | 优化前（每条请求） | 优化后 |\n|---|---|---|\n"
