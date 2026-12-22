@@ -145,7 +145,7 @@ def main():
     inter = gen_interactions(rng, users, items, social)
     texts = gen_texts(rng)
     ctx = [{"user_id": r["user_id"], "item_id": r["item_id"], "hour": r["hour"],
-            "device": r["device"], "is_weekend": int(r["hour"] >= 18)} for r in inter]
+            "device": r["device"], "is_evening": int(r["hour"] >= 18)} for r in inter]
     write_csv(f"{a.out}/users.csv", users)
     write_csv(f"{a.out}/items.csv", items)
     write_csv(f"{a.out}/social.csv", social)
