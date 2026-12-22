@@ -1,0 +1,20 @@
+{
+  "exp_id": "lr_grid",
+  "module": "supervised_lr",
+  "desc": "第 6-8 天：逻辑回归 L2 网格搜索（对应报告 4.1）",
+  "seed": 42,
+  "dataset": { "name": "D1", "path": "data/d1_interactions.csv" },
+  "search": {
+    "method": "grid",
+    "param": "C",
+    "values": [0.001, 0.01, 0.1, 1, 10, 100, 1000],
+    "metric": "macro_f1",
+    "cv_folds": 5,
+    "repeat": 3
+  },
+  "must_record": [
+    "每组 C 的 macro_f1 均值与标准差",
+    "收敛曲线（横轴 log10(C)，纵轴 macro_f1）",
+    "最终选择的一组 + 为什么不是指标最高那组"
+  ]
+}

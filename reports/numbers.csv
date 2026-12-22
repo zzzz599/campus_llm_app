@@ -1,0 +1,22 @@
+id,报告位置,指标名称,数值,实验脚本,seed,输出文件,commit,状态
+N01,3.2 基线复核,KNN(k=3) Macro-F1,0.8711,ml/train.py --all,42,reports/supervised.json,,给定基线
+N02,3.2 基线复核,有监督最优 Macro-F1（logreg l2=0.01）,0.8999,ml/train.py --all,42,reports/supervised.json,,给定基线
+N03,3.2 基线复核,K-Means 最优轮廓系数(k=2),0.1432,ml/train.py --all,42,reports/cluster.json,,给定基线
+N04,3.3 基线复核,ItemKNN P@10,0.2153,ml/train.py --all,42,reports/recommend.json,,给定基线
+N05,3.3 基线复核,MF P@10,0.1659,ml/train.py --all,42,reports/recommend.json,,给定基线
+N06,3.3 基线复核,SocialMF P@10,0.1569,ml/train.py --all,42,reports/recommend.json,,给定基线
+N07,4.1 超参数,LR 选定 C 及对应 Macro-F1,,scripts/repro.py configs/lr_grid.json,42,runs/lr_grid/,,待填
+N08,4.2 超参数,K-Means 选定 k 及轮廓系数,,scripts/repro.py configs/kmeans_grid.json,42,runs/kmeans_grid/,,待填
+N09,4.3 冷启动,冷启动 ItemKNN P@10,0.0450,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,,待复核
+N10,4.3 冷启动,冷启动 SocialMF P@10,0.0100,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,,待复核
+N11,4.3 冷启动,改进方案一 P@10,,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,,待填
+N12,4.3 冷启动,改进方案二 P@10,,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,,待填
+N13,4.4 审核,审核 Accuracy（修复后）,0.8700,ml/train.py --llm,42,runs/after_fix/llm.json,,已实测
+N14,4.4 审核,审核 Macro-F1（修复后）,0.8618,ml/train.py --llm,42,runs/after_fix/llm.json,,已实测
+N15,4.4 审核,证据可回溯条数（修复前）,96/200,ml/train.py --llm,42,runs/baseline_repro/llm.json,,已实测
+N16,4.4 审核,证据可回溯条数（修复后）,200/200,ml/train.py --llm,42,runs/after_fix/llm.json,,已实测
+N17,5.1 性能,推荐接口优化前 P95(ms),,scripts/bench.py,42,runs/bench_before/,,待填
+N18,5.1 性能,推荐接口优化后 P95(ms),,scripts/bench.py,42,runs/bench_after/,,待填
+N19,4.4 审核,审核 Accuracy（修复前）,0.8250,ml/train.py --llm,42,runs/baseline_repro/llm.json,,已实测
+N20,4.4 审核,审核 Macro-F1（修复前）,0.8091,ml/train.py --llm,42,runs/baseline_repro/llm.json,,已实测
+N21,3.2 基线复核,本机复现差异汇总（LR/KNN/MF/SocialMF 与给定不符）,,ml/train.py --all,42,runs/baseline_repro/,,见 docs/06 第四节

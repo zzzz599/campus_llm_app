@@ -1,0 +1,11 @@
+{
+  "backend": "mock",
+  "model": "mock-rule",
+  "accuracy": 0.87,
+  "macro_f1": 0.8618,
+  "evidence_in_text": "200/200",
+  "evidence_spans": 200,
+  "retries": 0,
+  "degraded": 0,
+  "sec": 0.0
+}

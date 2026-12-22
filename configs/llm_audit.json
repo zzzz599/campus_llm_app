@@ -1,0 +1,39 @@
+{
+  "exp_id": "audit_eval",
+  "module": "llm_audit",
+  "desc": "第 9-11 天：审核结构化输出 + 证据回溯率评测（对应报告 4.4）",
+  "seed": 42,
+  "backend": {
+    "env_keys": ["LLM_BACKEND", "LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY"],
+    "default": "mock",
+    "fallback_chain": ["mock"]
+  },
+  "retry": {
+    "max_attempts": 3,
+    "backoff_sec": [0.5, 1.0, 2.0],
+    "on_fail": "fallback_to_mock"
+  },
+  "output_schema": {
+    "label": "normal | ad | abuse | privacy",
+    "confidence": "float 0~1",
+    "evidence": [
+      {
+        "span": "原文中的连续子串（必须能在原文 index 找到，找不到即判失败）",
+        "start": "int 起止下标",
+        "end": "int",
+        "reason": "为什么这段能支撑该标签"
+      }
+    ],
+    "model": "实际调用的后端名",
+    "degraded": "bool 是否走了降级"
+  },
+  "eval": {
+    "n_samples": 200,
+    "metrics": ["accuracy", "macro_f1", "evidence_traceable_rate"]
+  },
+  "must_record": [
+    "Accuracy / Macro-F1 / 证据可回溯条数（基线 0.825 / 0.8091 / 96/200）",
+    "修复前后证据抽取的可回溯率对比",
+    "解析失败重试与离线降级的触发次数（日志里数）"
+  ]
+}

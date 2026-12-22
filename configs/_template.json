@@ -1,0 +1,28 @@
+{
+  "exp_id": "lr_grid_20261223",
+  "module": "supervised_lr",
+  "desc": "逻辑回归 L2 强度网格搜索",
+  "seed": 42,
+  "dataset": {
+    "name": "D1",
+    "path": "data/d1_interactions.csv",
+    "n_rows": 5290,
+    "n_users": 320,
+    "n_items": 60,
+    "noise_ratio": 0.05
+  },
+  "search": {
+    "method": "grid",
+    "param": "C",
+    "values": [0.001, 0.01, 0.1, 1, 10, 100, 1000],
+    "metric": "macro_f1",
+    "cv_folds": 5,
+    "repeat": 3
+  },
+  "output": {
+    "dir": "runs",
+    "save_confusion": true,
+    "save_curve": true
+  },
+  "notes": "C 的取值与 sklearn LogisticRegression 一致（C 越小正则越强）"
+}

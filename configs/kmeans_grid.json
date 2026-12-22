@@ -1,0 +1,24 @@
+{
+  "exp_id": "kmeans_grid",
+  "module": "unsupervised_kmeans",
+  "desc": "第 6-8 天：K-Means 的 k 搜索 + 轮廓系数（对应报告 4.2）",
+  "seed": 42,
+  "features": {
+    "source": "D1 + D4",
+    "scaler": "standard",
+    "cols": ["active_degree", "avg_score", "evening_ratio", "device_pc_ratio"]
+  },
+  "search": {
+    "method": "grid",
+    "param": "k",
+    "values": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "metric": "silhouette",
+    "n_init": 10,
+    "repeat_seeds": [42, 43, 44, 45, 46]
+  },
+  "must_record": [
+    "每个 k 的轮廓系数（5 个 seed 的均值±标准差）",
+    "轮廓系数曲线",
+    "k=2 时的分群人数分布与簇心解释"
+  ]
+}

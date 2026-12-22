@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-22T20:14:06",
+  "python": "3.14.6",
+  "fixed": 6,
+  "bug": 2,
+  "checked": 8,
+  "results": [
+    {
+      "code": "#1",
+      "title": "推荐候选过滤：排除已交互，只留未读",
+      "file": "app/main.py:79",
+      "expect": "注释：过滤掉该用户已经交互过的内容, 只保留未读候选",
+      "actual": "u0012（已读 46/60）的 Top10 中已交互条数 = 0（应为 0）；注意 u0001 已读满 60 条，修正后应走「热门兜底」",
+      "status": "FIXED"
+    },
+    {
+      "code": "#2",
+      "title": "证据抽取：片段覆盖命中词，normal 也给出片段",
+      "file": "ml/llm_client.py:extract_evidence",
+      "expect": "docstring：返回命中关键词所在的连续片段，且 text[start:end] == span",
+      "actual": "label=ad 抽到 1 条：['有人啊，顺便问下第三章课后题资料谁能发我，加微信聊']；含「资料/微信」=True；label=normal 抽到 1 条：'图书馆三楼自习，有人一起'",
+      "status": "FIXED"
+    },
+    {
+      "code": "#3",
+      "title": "mock 后端使用独立配置（离线、无 URL、model 标 mock-rule）",
+      "file": "ml/llm_client.py:__init__",
+      "expect": "任务书：mock = 规则替身，默认离线，无需网络与显卡",
+      "actual": "LLM_BACKEND=mock 时 model='mock-rule'、base_url=''",
+      "status": "FIXED"
+    },
+    {
+      "code": "#4",
+      "title": "社交正则方向：让关系紧密的用户向量彼此靠近",
+      "file": "ml/recommend.py:SocialMF.fit",
+      "expect": "注释：社交正则让关系紧密的用户向量彼此靠近（下降应减、按邻居数归一化）",
+      "actual": "训练前距离 0.2669 → 训练后 0.0513（变小，符合注释）",
+      "status": "FIXED"
+    },
+    {
+      "code": "#5",
+      "title": "特征工程：词袋应含二元特征（bigram）",
+      "file": "ml/data.py:build_text_matrix",
+      "expect": "docstring：词袋 + 二元特征",
+      "actual": "词表 4 项，全为单字=True，特征维度 4",
+      "status": "BUG"
+    },
+    {
+      "code": "#6",
+      "title": "D4 情境特征：字段名应与含义一致（是否晚间）",
+      "file": "scripts/gen_data.py:gen_data.main",
+      "expect": "任务书 D4 要求「是否晚间」，字段名不应叫 is_weekend",
+      "actual": "列名含 is_weekend=False、含 is_evening=True；全部 5290 行取值都等于 (hour>=18)：True",
+      "status": "FIXED"
+    },
+    {
+      "code": "#7",
+      "title": "有监督指标可复现（给定 reports/ 与当前实现一致）",
+      "file": "reports/supervised.json vs ml/supervised.py",
+      "expect": "同一份数据、同一 8:2 划分(seed=7)，两组指标应一致",
+      "actual": "不一致 8 组，涉及模型 ['knn', 'logreg']；NB/树一致说明数据与划分没问题，差异集中在 LR、KNN 的实现",
+      "status": "BUG"
+    },
+    {
+      "code": "#8",
+      "title": "审核输出结构化 JSON，字段齐全且证据可回溯",
+      "file": "ml/llm_client.py:LLMClient.moderate",
+      "expect": "任务书 3.1：输出可回溯到原文证据的结构化 JSON，并具备重试与降级",
+      "actual": "字段 ['attempts', 'backend', 'confidence', 'degraded', 'evidence', 'label', 'model']；证据 1 条；span 与原文切片一致=True；attempts=1、degraded=False",
+      "status": "FIXED"
+    }
+  ]
+}

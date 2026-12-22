@@ -1,0 +1,7 @@
+{
+  "exp_id": "demo",
+  "module": "demo",
+  "desc": "链路自检：验证 configs -> runs 的产物是否正常，可随时删除",
+  "seed": 42,
+  "search": { "values": [0.001, 0.01, 0.1, 1, 10] }
+}

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 大文件：模型权重、原始大语料、数据库文件
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.sqlite
+*.db
+data/raw_large/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 注意：runs/ reports/ 里的结果文件【必须提交】，不要加进这里

@@ -1,0 +1,30 @@
+{
+  "exp_id": "socialmf_cold",
+  "module": "rec_socialmf",
+  "desc": "第 9-11 天：SocialMF 冷启动复现 + 三种改进方案对比（对应报告 4.3）",
+  "seed": 42,
+  "model": {
+    "name": "SocialMF",
+    "dim": 16,
+    "lr": 0.01,
+    "lambda_reg": 0.05,
+    "lambda_social": 0.1,
+    "epochs": 50,
+    "neg_samples": 4
+  },
+  "cold_start": {
+    "n_cold_users": 20,
+    "strategy": "interactions_zeroed",
+    "note": "这 20 个用户的交互全部置空，只保留社交边；基线 SocialMF 的 P@10 应复现到 0.01 附近"
+  },
+  "compare": [
+    { "tag": "baseline_socialmf", "desc": "原样 SocialMF" },
+    { "tag": "v1_social_init", "desc": "改进一：用社交邻居的隐向量加权初始化新用户" },
+    { "tag": "v2_content_fallback", "desc": "改进二：内容侧 ItemKNN 兜底（不看交互，看内容相似度）" }
+  ],
+  "must_record": [
+    "20 名冷启动用户 P@10（三种方案 + 基线 ItemKNN 0.045 对照）",
+    "社交正则项为什么在冷启动上失效的归因（写成 3 条以上原因）",
+    "改进前后的显著性（同 seed 重复 5 次，报均值±标准差）"
+  ]
+}
