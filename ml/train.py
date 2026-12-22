@@ -1,9 +1,10 @@
-"""一键复现全部基线实验, 结果写入 reports/。
+"""一键复现全部基线实验, 结果写入 reports/（可用 --out 改到 runs/<exp_id>）。
 
 用法:
   python ml/train.py --all            # 跑全部
   python ml/train.py --supervised     # 只跑有监督网格搜索
   python ml/train.py --recommend      # 只跑推荐对比
+  python ml/train.py --supervised --out runs/exp05   # 自己重跑, 不覆盖 reports/
 """
 import argparse
 import json
@@ -44,8 +45,8 @@ def metrics(y, p):
     return {"accuracy": round(acc, 4), "macro_f1": round(float(np.mean(f1s)), 4)}
 
 
-def run_supervised(d):
-    X, y, vocab, labels = D.build_text_matrix(d["texts"])
+def run_supervised(d, use_bigram=True):
+    X, y, vocab, labels = D.build_text_matrix(d["texts"], use_bigram=use_bigram)
     tr, te = D.train_test_split(list(range(len(y))), 0.25, seed=7)
     Xtr, Xte, ytr, yte = X[tr], X[te], y[tr], y[te]
     rows = []
@@ -62,6 +63,7 @@ def run_supervised(d):
             rows.append({"model": name, **kw, **mt, "sec": round(time.time() - t0, 2)})
     rows.sort(key=lambda r: -r["macro_f1"])
     _dump("supervised", {"labels": labels, "n_train": len(tr), "n_test": len(te),
+                         "n_features": int(X.shape[1]), "use_bigram": use_bigram,
                          "results": rows})
     _md("supervised", ["# 有监督模型基线", "",
                        f"训练 {len(tr)} 条 / 测试 {len(te)} 条, 标签 {labels}", "",
@@ -179,10 +181,17 @@ def main():
     ap.add_argument("--recommend", action="store_true")
     ap.add_argument("--llm", action="store_true")
     ap.add_argument("--epochs", type=int, default=40)
+    ap.add_argument("--out", default=None,
+                    help="产物目录, 默认 reports/; 自己重跑请用 runs/<exp_id>, 不要覆盖教师给定基线")
+    ap.add_argument("--no-bigram", action="store_true",
+                    help="消融用: 关掉二元特征, 只保留一元词袋")
     a = ap.parse_args()
+    global REPORT_DIR
+    if a.out:
+        REPORT_DIR = a.out
     d = D.load_all("data")
     if a.all or a.supervised:
-        run_supervised(d)
+        run_supervised(d, use_bigram=not a.no_bigram)
     if a.all or a.cluster:
         run_cluster(d)
     if a.all or a.recommend:
