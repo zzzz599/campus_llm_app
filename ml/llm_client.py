@@ -83,6 +83,10 @@ def extract_evidence(text, label, context=6, max_items=3):
         st = text.find(w)
         if st >= 0:
             hits.append((st, st + len(w), w))
+    if not hits:
+        # 标签是外部给的、原文里又找不到这类线索词时（比如标注噪声），回退到首段，
+        # 保证调用方一定拿到能回原文核对的片段，理由里写明这是兜底
+        return [_item(0, min(12, len(text)), "词表未命中，回退首段")]
 
     # 把重叠的命中窗口合并成一段，避免返回多条互相包含的碎片
     merged = []            # [[start, end, [word, ...]], ...]

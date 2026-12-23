@@ -1,3 +1,3 @@
-[20:46:35] exp_id=audit_eval config=llm_audit.json seed=42
-[20:46:36] env: python=3.14.6 numpy=2.4.6 sklearn=1.9.0
-[20:46:36] 审核: acc=0.87 macro_f1=0.8618 证据可回溯=200/200 重试=0 降级=0
+[17:53:25] exp_id=audit_eval config=llm_audit.json seed=42
+[17:53:32] env: python=3.14.6 numpy=2.4.6 sklearn=1.9.0
+[17:53:32] 审核: acc=0.87 macro_f1=0.8618 证据可回溯=200/200 重试=0 降级=0
