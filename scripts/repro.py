@@ -7,10 +7,10 @@
 
 产物（每次运行一个目录，全部提交到仓库）：
     runs/<exp_id>[_tag]/config.json    本次运行的完整配置快照（含 seed）
-    runs/<exp_id>[_tag]/metrics.json   指标（报告里的数字从这里抄）
+    runs/<exp_id>[_tag]/metrics.json   指标（报告数字取自本文件）
     runs/<exp_id>[_tag]/log.txt        运行日志
 
-接实验：在下面的 EXPERIMENTS 里注册一个函数，函数返回 dict 即可。
+新增实验：在 EXPERIMENTS 中注册返回 dict 的实验函数。
 """
 from __future__ import annotations
 
@@ -156,7 +156,7 @@ def env_info() -> dict:
 
 # ---------------------------------------------------------------- 实验注册表
 def exp_demo(cfg: dict, log) -> dict:
-    """演示用：证明「配置 -> 运行 -> 产物」链路是通的，可随时删掉。"""
+    """验证配置、运行到产物的完整链路。"""
     time.sleep(0.2)
     log("demo: 用配置里的 search.values 模拟一组指标")
     values = cfg.get("search", {}).get("values", [])

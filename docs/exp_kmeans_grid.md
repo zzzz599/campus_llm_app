@@ -5,7 +5,7 @@
 - 输出目录：`runs/kmeans_grid/`（`config.json` / `metrics.json` / `log.txt` / `curve_silhouette.csv`）
 
 ## 1. 目的
-在 4 维用户画像上选 K-Means 的 k：轮廓系数最高的是不是"好分群"？最终该报哪个 k？
+在 4 维用户画像上确定 K-Means 的簇数 k，说明轮廓系数最高的 k 与最终选择不一致时的依据。
 
 ## 2. 设置
 - 数据：D1 交互 + D4 情境，按用户聚合成 4 维画像：`active_degree`（交互条数）、`avg_dwell`（平均停留秒）、`evening_ratio`（晚间占比）、`device_pc_ratio`（PC 端占比）

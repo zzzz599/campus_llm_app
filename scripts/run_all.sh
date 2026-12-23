@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键复现全部基线实验
+# 复现全部基线实验
 set -e
 cd "$(dirname "$0")/.."
 python scripts/gen_data.py

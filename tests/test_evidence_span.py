@@ -1,7 +1,7 @@
-"""证据片段必须能回原文查到，重试和降级也得真的会触发。
+"""证据片段必须为原文切片，重试与降级路径需可触发。
 
-这条测试是必做项③的验收物：报告里写「200/200 条证据可回溯」，
-就靠 python -m pytest tests/test_evidence_span.py 现场复现。
+对应必做项③，报告中 200/200 条证据可回溯的结论可通过
+python -m pytest tests/test_evidence_span.py 复现。
 """
 import os
 import sys

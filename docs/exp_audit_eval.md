@@ -24,7 +24,7 @@
 | 重试次数 / 降级次数 | 字段不存在 | 0 / 0（mock 不失败） |
 
 ## 4. 结论
-- Accuracy 从 0.825 升到 0.87 不是"调参"：`_rule_label` 的线索词表比基线正则更全（补了「免费领/出售/私聊/没上过学/配问」），并且 `normal` 现在也返回开头片段作为证据，不再被误判为"不可回溯"。
+- Accuracy 由 0.825 提升至 0.87 来自规则词表扩充而非超参调整：`_rule_label` 在线索词上补充了「免费领/出售/私聊/没上过学/配问」，`normal` 分支同时返回开头片段作为证据，不再判为不可回溯。
 - 证据回溯率 96/200 → 200/200 的关键是 #2：证据不再固定截前 12 字，而是**以命中词为中心向左右各扩 6 字、重叠窗口合并**，所以 span 一定出现在原文里。
 - 重试与降级路径在 mock 下不会触发，靠 `scripts/http_regression.py` 和单元测试覆盖（构造非法输出验证重试到 3 次后降级）。
 
@@ -33,7 +33,7 @@
 | 现象 | 原因 | 处理 |
 |---|---|---|
 | 基线 `reports/llm.json` 里 model 写 Qwen2.5-7B-Instruct 实际是 mock | `PROFILES` 缺 `mock` 键，回落到 local 配置（见 `docs/06` #3） | 补 `"mock": ("", "mock-rule")`，`/api/stats` 现在显示 `mock-rule` |
-| 修复后 Accuracy 比基线高，可能被质疑"改动评测口径" | 规则词表扩充 | 报告里主动说明，并保留基线数字（`reports/llm.json` 未覆盖）做对照 |
+| 修复后 Accuracy 高于基线 | 规则词表扩充、normal 证据口径补全 | 保留基线 `reports/llm.json` 不覆盖，并在报告中说明差异来源 |
 
 ## 6. 复现校验
 - [x] `runs/after_fix/llm.json`、`runs/audit_eval/metrics.json` 两次结果一致

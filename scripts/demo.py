@@ -1,4 +1,4 @@
-"""一键自检与快速复现入口。
+"""自检与快速复现入口。
 
 按顺序执行以下检查，任一步失败则以非零状态退出：
 
@@ -79,7 +79,7 @@ def print_smoke_metrics(out_dir: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="一键自检与快速复现")
+    parser = argparse.ArgumentParser(description="自检与快速复现")
     parser.add_argument("--skip-train", action="store_true", help="跳过训练冒烟步骤")
     parser.add_argument("--full", action="store_true",
                         help="训练步骤重跑全部基线（ml/train.py --all）")

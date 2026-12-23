@@ -1,4 +1,4 @@
-"""一键复现全部基线实验, 结果写入 reports/（可用 --out 改到 runs/<exp_id>）。
+"""复现全部基线实验, 结果写入 reports/（可用 --out 改到 runs/<exp_id>）。
 
 用法:
   python ml/train.py --all            # 跑全部

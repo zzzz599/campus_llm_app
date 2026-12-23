@@ -1,4 +1,4 @@
-# 规范提交助手：自动拼出「类型 + 做了什么 + seed + 产物目录」，并检查产物是否真实存在
+# 规范提交脚本：拼接「类型 + 改动内容 + seed + 产物目录」，并检查产物目录是否存在
 # 用法：
 #   powershell -File tools\commit.ps1 -Type exp -Scope lr -Msg "L2 网格搜索 7 组" -Seed 42 -Out runs/lr_grid_20261223
 #   powershell -File tools\commit.ps1 -Type fix -Scope llm -Msg "修正 #3 证据抽取 end 少 1" -Files app/audit/evidence.py

@@ -4,11 +4,11 @@
     python scripts/bench.py --out runs/bench --n 200
 
 三个阶段（同一进程、同一批用户，保证可比）：
-    A. nocache=1     走优化前的路子：每条请求重算 score(R)，不查缓存
+    A. nocache=1     优化前路径：每条请求重算 score(R)，不查缓存
     B. 缓存命中       预热时算好 S，请求直接命中内存缓存
     C. 批处理         /api/recommend_batch 一次算 10 个用户
 
-产物：<out>/bench.json 与 <out>/bench.md，报告里的 P95 从这里抄。
+产物：<out>/bench.json 与 <out>/bench.md，报告 P95 取自该文件。
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""基线工程「注释 vs 实现」问题验证脚本（每条都能复现，答辩现场直接跑）。
+"""基线工程注释与实现一致性验证脚本，各检查项均可重复执行。
 
 用法：python scripts/verify_issues.py
 产物：runs/issue_check/report.json
