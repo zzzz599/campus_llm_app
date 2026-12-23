@@ -1,6 +1,6 @@
-# 初始化仓库：一次跑完，别手敲
+# 初始化仓库：依次完成 git 初始化、分支创建与提交模板配置
 # 用法（在本目录下）：powershell -ExecutionPolicy Bypass -File tools\init_repo.ps1
-# 说明：本脚本只做 git 初始化、建分支、设提交规范，不会动你的代码。
+# 说明：本脚本仅执行 git 初始化、分支创建与提交模板设置，不修改已有源码。
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
@@ -42,15 +42,15 @@ $msgFile = Join-Path $root ".gitmessage"
 "@ | Set-Content -LiteralPath $msgFile -Encoding UTF8
 git config commit.template $msgFile
 
-# 用户名/邮箱自查（两人账号要分别设置，别用同一个）
+# 用户名与邮箱检查：两名成员须分别配置本人身份，不得共用
 $name = git config user.name
 $mail = git config user.email
 if (-not $name) {
-    Write-Host "[待设置] 本机还没配置 git 身份，请执行：" -ForegroundColor Red
-    Write-Host "  git config --global user.name  `"你的名字`""
-    Write-Host "  git config --global user.email `"你的邮箱`""
+    Write-Host "[待设置] 本机尚未配置 git 身份，请执行：" -ForegroundColor Red
+    Write-Host "  git config --global user.name  `"<姓名>`""
+    Write-Host "  git config --global user.email `"<邮箱>`""
 } else {
-    Write-Host "[身份] $name <$mail>，队友那台机器要换成他自己的，不然提交历史看起来像一个人写的" -ForegroundColor Cyan
+    Write-Host "[身份] $name <$mail>；另一台机器须配置另一名成员的身份。" -ForegroundColor Cyan
 }
 
 # 首次提交（基线 + 脚手架）

@@ -1,11 +1,11 @@
-﻿# 一次性初始化提交历史：把「基线 -> 逐条修正」还原成规范的 5 次提交
+﻿# 初始化提交历史：将基线导入与逐条修正整理为 5 次提交
 #
-# 用法（在仓库根目录，PowerShell 里执行）：
-#   git config --global user.name  "你的名字"     # 每人用自己账号，两人不能一样
-#   git config --global user.email "你的邮箱"
+# 用法（在仓库根目录，PowerShell 中执行）：
+#   git config --global user.name  "<姓名>"     # 两名成员使用各自账号，不得相同
+#   git config --global user.email "<邮箱>"
 #   powershell -ExecutionPolicy Bypass -File tools\first_commits.ps1
 #
-# 说明：只操作 Git，不改业务代码；跑完自动删除临时快照目录（不进提交）。
+# 说明：仅操作 Git，不修改业务代码；执行后删除临时快照目录（不纳入提交）。
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
@@ -16,9 +16,9 @@ $snapFixed = "tools\_fixed"
 $name = git config user.name
 $mail = git config user.email
 if (-not $name -or -not $mail) {
-    Write-Host "[中止] 还没设置 Git 身份，先执行这两条：" -ForegroundColor Red
-    Write-Host '  git config --global user.name  "你的名字"'
-    Write-Host '  git config --global user.email "你的邮箱"'
+    Write-Host "[中止] 尚未设置 Git 身份，请先执行：" -ForegroundColor Red
+    Write-Host '  git config --global user.name  "<姓名>"'
+    Write-Host '  git config --global user.email "<邮箱>"'
     Write-Host "设置完成后重新运行本脚本。"
     exit 1
 }
