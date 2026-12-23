@@ -1,0 +1,31 @@
+{
+  "exp_id": "groupb_ablation",
+  "seed": 7,
+  "params": {
+    "lr": 0.2,
+    "l2": 0.01,
+    "epochs": 200,
+    "n_features": 453
+  },
+  "protocol": "固定 groupA 的 25% 作为同一干净测试集；含噪组训练集含全部 groupB，去噪组剔除全部 groupB；测试集不含 groupB。",
+  "n_groupb": 76,
+  "with_groupb": {
+    "n_train": 694,
+    "n_test": 206,
+    "accuracy": 1.0,
+    "macro_f1": 1.0
+  },
+  "without_groupb": {
+    "n_train": 618,
+    "n_test": 206,
+    "accuracy": 1.0,
+    "macro_f1": 1.0
+  },
+  "macro_f1_delta_clean_minus_noisy": 0.0,
+  "labels": [
+    "abuse",
+    "ad",
+    "normal",
+    "privacy"
+  ]
+}
