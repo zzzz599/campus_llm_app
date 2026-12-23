@@ -1,0 +1,50 @@
+{
+  "n": 900,
+  "label_dist": {
+    "normal": 400,
+    "ad": 190,
+    "abuse": 170,
+    "privacy": 140
+  },
+  "rule_label_dist": {
+    "normal": 318,
+    "ad": 194,
+    "abuse": 183,
+    "privacy": 205
+  },
+  "po": 0.8422,
+  "pe": 0.2764,
+  "cohen_kappa": 0.782,
+  "per_class": {
+    "normal": {
+      "precision": 0.9528,
+      "recall": 0.7575,
+      "f1": 0.844,
+      "support": 400
+    },
+    "ad": {
+      "precision": 0.8918,
+      "recall": 0.9105,
+      "f1": 0.901,
+      "support": 190
+    },
+    "abuse": {
+      "precision": 0.8361,
+      "recall": 0.9,
+      "f1": 0.8669,
+      "support": 170
+    },
+    "privacy": {
+      "precision": 0.6293,
+      "recall": 0.9214,
+      "f1": 0.7478,
+      "support": 140
+    }
+  },
+  "macro_f1": 0.8399,
+  "disagree_groupA": 0.0801,
+  "disagree_groupB": 1.0,
+  "n_groupA": 824,
+  "n_groupB": 76,
+  "note": "统计脚本无随机过程，seed 不适用；第二标注组由 ml/llm_client.py 的词表规则复现"
+}
