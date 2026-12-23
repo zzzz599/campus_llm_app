@@ -1,32 +1,66 @@
-"""校验 reports/numbers.csv 能不能对得上：数字、脚本、种子、产物四样都在。
+"""校验 reports/numbers.csv 与仓库产物、提交的对应关系。
 
-跑法：python tests/test_numbers_csv.py   或   pytest -q
-规则（只严格约束「已复核」的行，待填/待复核的行不拦）：
-  1. 数值、实验脚本不能为空
-  2. commit 必须填 7~40 位的哈希
-  3. 输出文件必须在仓库里真实存在
-意义：报告里每个标了「已复核」的数字，都能指回脚本 + 种子 + 产物文件，答辩抽查不会翻车。
+运行：python -m pytest tests/test_numbers_csv.py -q
+或：  python tests/test_numbers_csv.py
+
+规则：
+1. 表头完整、编号不重复、每行字段数一致；
+2. 状态为「已实测」「已复核」的行，数值、脚本、种子、输出文件、commit 均不能为空；
+3. 输出列中出现的每个 reports/ 或 runs/ 路径必须在仓库中真实存在；
+4. commit 必须是 7~40 位十六进制哈希，且能在当前 Git 历史中找到。
+「给定基线」等教师产物行不强制数值口径，但填写了路径与 commit 时同样校验存在性。
 """
 from __future__ import annotations
 
 import csv
+import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "reports" / "numbers.csv"
-VERIFIED = "已复核"
+
+STRICT_STATUS = {"已实测", "已复核"}
+PATH_RE = re.compile(r"(?:reports|runs)/[A-Za-z0-9_./\-]+")
+HASH_RE = re.compile(r"^[0-9a-f]{7,40}$")
+REQUIRED_COLUMNS = {
+    "id", "报告位置", "指标名称", "数值", "实验脚本",
+    "seed", "输出文件", "commit", "状态",
+}
 
 
 def load_rows() -> list[dict]:
     with CSV_PATH.open(encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        rows = list(reader)
+    return rows
 
 
-def test_header():
-    rows = load_rows()
-    assert rows, "numbers.csv 只有表头，还没有登记任何数字"
-    required = {"id", "指标名称", "数值", "实验脚本", "seed", "输出文件", "commit", "状态"}
-    assert required.issubset(rows[0].keys()), f"表头缺列：{required - set(rows[0].keys())}"
+def git_commit_exists(h: str) -> bool:
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(ROOT), "cat-file", "-t", h],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+        return res.returncode == 0 and res.stdout.strip() == "commit"
+    except OSError:
+        return False
+
+
+def extract_paths(cell: str) -> list[str]:
+    return [p.rstrip("/") for p in PATH_RE.findall(cell or "")]
+
+
+def test_header_and_shape():
+    raw = CSV_PATH.read_text(encoding="utf-8-sig").splitlines()
+    assert raw, "numbers.csv 为空"
+    header = next(csv.reader([raw[0]]))
+    missing = REQUIRED_COLUMNS - set(header)
+    assert not missing, f"表头缺列：{missing}"
+    ncol = len(header)
+    bad = [i + 2 for i, line in enumerate(raw[1:]) if line.strip()
+           and len(next(csv.reader([line]))) != ncol]
+    assert not bad, f"以下行字段数不为 {ncol}，检查未转义逗号：{bad}"
 
 
 def test_no_duplicate_id():
@@ -35,39 +69,62 @@ def test_no_duplicate_id():
     assert not dup, f"编号重复：{dup}"
 
 
-def test_verified_rows_complete():
+def test_output_paths_exist():
+    missing = []
+    for r in load_rows():
+        for p in extract_paths(r.get("输出文件", "")):
+            if not (ROOT / p).exists():
+                missing.append(f"{r['id']}: {p}")
+    assert not missing, "输出路径不存在：\n" + "\n".join(missing)
+
+
+def test_strict_rows_complete():
     problems = []
     for r in load_rows():
-        if (r["状态"] or "").strip() != VERIFIED:
+        status = (r.get("状态") or "").strip()
+        if status not in STRICT_STATUS:
             continue
         rid = r["id"]
-        if not (r["数值"] or "").strip():
-            problems.append(f"{rid}: 数值为空")
-        if not (r["实验脚本"] or "").strip():
-            problems.append(f"{rid}: 实验脚本为空")
-        c = (r["commit"] or "").strip()
-        if not (7 <= len(c) <= 40):
-            problems.append(f"{rid}: commit 哈希不合法({c!r})")
-        out = (r["输出文件"] or "").strip()
-        if not out:
-            problems.append(f"{rid}: 没写输出文件")
-        elif not (ROOT / out).exists():
-            problems.append(f"{rid}: 输出文件不存在 -> {out}")
-    assert not problems, "已复核的行不完整：\n" + "\n".join(problems)
+        for col in ("数值", "实验脚本", "seed", "输出文件", "commit"):
+            if not (r.get(col) or "").strip():
+                problems.append(f"{rid}: {col} 为空")
+        h = (r.get("commit") or "").strip()
+        if h:
+            if not HASH_RE.match(h):
+                problems.append(f"{rid}: commit 格式非法 {h!r}")
+            elif not git_commit_exists(h):
+                problems.append(f"{rid}: commit 在当前 Git 历史中不存在 {h}")
+        for p in extract_paths(r.get("输出文件", "")):
+            if not (ROOT / p).exists():
+                problems.append(f"{rid}: 输出文件不存在 -> {p}")
+    assert not problems, "实测/复核行不完整：\n" + "\n".join(problems)
 
 
-def test_has_progress():
-    """进度提示，不拦人：交报告前这条应该接近 100%。"""
+def test_commit_format_when_present():
+    bad = []
+    for r in load_rows():
+        h = (r.get("commit") or "").strip()
+        if h and not HASH_RE.match(h):
+            bad.append(f"{r['id']}: {h!r}")
+    assert not bad, "commit 列存在非法哈希：\n" + "\n".join(bad)
+
+
+def test_progress_summary(capsys):
     rows = load_rows()
-    done = sum(1 for r in rows if (r["状态"] or "").strip() == VERIFIED)
-    print(f"[进度] 已复核 {done}/{len(rows)} 条")
+    strict = sum(1 for r in rows if (r.get("状态") or "").strip() in STRICT_STATUS)
+    linked = sum(1 for r in rows if HASH_RE.match((r.get("commit") or "").strip()))
+    print(f"[进度] 实测/复核 {strict}/{len(rows)} 条，已关联 commit {linked}/{len(rows)} 条")
 
 
 if __name__ == "__main__":
-    test_header()
-    print("PASS  test_header")
+    test_header_and_shape()
+    print("PASS  test_header_and_shape")
     test_no_duplicate_id()
     print("PASS  test_no_duplicate_id")
-    test_verified_rows_complete()
-    print("PASS  test_verified_rows_complete")
-    test_has_progress()
+    test_output_paths_exist()
+    print("PASS  test_output_paths_exist")
+    test_strict_rows_complete()
+    print("PASS  test_strict_rows_complete")
+    test_commit_format_when_present()
+    print("PASS  test_commit_format_when_present")
+    test_progress_summary()
