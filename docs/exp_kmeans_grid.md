@@ -27,7 +27,11 @@
 | 9 | 0.2831 | 0.0070 | 221.2 |
 | 10 | 0.2838 | 0.0115 | 206.3 |
 
-曲线：`runs/kmeans_grid/curve_silhouette.csv`
+曲线数据：`runs/kmeans_grid/curve_silhouette.csv`（各 k 的轮廓系数均值、标准差与 inertia）。
+
+![K-Means 轮廓系数与 inertia 曲线](../runs/kmeans_grid/curve_selection.png)
+
+说明：逐轮 EM 迭代的 inertia 未单独落盘，搜索阶段的选择依据是各 k 最终轮廓系数、inertia 肘部位置与跨 seed 方差；完整数值同时记录在 `log.txt`。
 
 k=3 的分群结果（同一 seed）：88 / 94 / 138 人，簇心（还原到原始量纲）：
 

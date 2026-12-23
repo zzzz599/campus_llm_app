@@ -26,7 +26,15 @@
 | 100 | 0.01 | 0.2 | 0.8968 | 0.0236 |
 | 1000 | 0.001 | 0.2 | 0.8968 | 0.0236 |
 
-曲线：`runs/lr_grid/curve_grid.csv`（横轴 log10(C)，纵轴 Macro-F1）、`runs/lr_grid/curve_loss.csv`（每条 C 的收敛曲线）。
+曲线数据：`runs/lr_grid/curve_grid.csv`（横轴 log10(C)，纵轴 Macro-F1）、`runs/lr_grid/curve_loss.csv`（每条 C 的收敛损失）。
+
+网格搜索结果（误差棒为 5 折 × 3 个 seed 的标准差，红点为指标最高组，绿星为按 1-SE 选定组）：
+
+![逻辑回归网格搜索结果](../runs/lr_grid/curve_grid.png)
+
+各正则强度下的训练损失收敛曲线（纵轴为对数刻度，C=0.001、0.01 停在高损失区间，对应欠拟合）：
+
+![逻辑回归损失收敛曲线](../runs/lr_grid/curve_loss.png)
 
 ## 4. 结论
 - 指标最高的那组是 **C=1（0.9067±0.0209）**，但**最终选择 C=0.1（0.8964±0.0244）**。

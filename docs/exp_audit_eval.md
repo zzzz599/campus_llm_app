@@ -38,3 +38,15 @@
 ## 6. 复现校验
 - [x] `runs/after_fix/llm.json`、`runs/audit_eval/metrics.json` 两次结果一致
 - [x] `reports/numbers.csv` N13–N16、N19–N20 已填
+
+## 7. 界面展示
+
+违规内容在发布时被拦截，页面直接展示分类、置信度与命中证据片段：
+
+![审核拦截](screenshots/03_audit_block.png)
+
+审核记录列表同时保留放行与拦截结果，证据列与原文片段一致：
+
+![审核记录](screenshots/04_audit_records.png)
+
+推荐侧的可解释理由与异常提示截图见 `docs/screenshots/01_login_fallback.png`、`02_personalized.png`、`05_error_state.png`。
