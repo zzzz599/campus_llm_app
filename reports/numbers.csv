@@ -26,4 +26,5 @@ N24,3.2 基线复核,LR 修正后 Macro-F1（lr=0.2, l2=0.01）,0.8999,ml/train.
 N25,3.3 基线复核,MF P@10（#7 修正后）,0.1791,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,,已实测
 N26,3.3 基线复核,SocialMF P@10（#7 修正后）,0.1856,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,,已实测
 N27,4.3 冷启动,SocialMF 冷启动 P@10（#4+#7 修正后）,0.0250,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,,已实测
-
+N28,3.2 标注一致性,Cohen's Kappa（词表规则器 vs 主标签）,0.782,scripts/label_consistency.py,none,runs/label_consistency/metrics.json,,已实测
+N29,3.2 标注一致性,规则器宏平均 F1,0.8399,scripts/label_consistency.py,none,runs/label_consistency/metrics.json,,已实测
