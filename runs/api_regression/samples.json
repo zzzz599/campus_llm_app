@@ -1,0 +1,53 @@
+{
+  "stats": {
+    "users": 320,
+    "items": 60,
+    "interactions": 5290,
+    "llm_backend": "mock",
+    "llm_model": "mock-rule",
+    "warm_sec": 0.01,
+    "score_sec": 0.0007,
+    "cache_size": 0,
+    "cache_hit": 0,
+    "cache_miss": 0,
+    "timing_p50_ms": null,
+    "timing_p95_ms": null,
+    "timing_n": 0
+  },
+  "recommend_fallback": {
+    "item_id": "i0044",
+    "title": "内容44",
+    "category": "失物招领",
+    "score": 15.5254,
+    "fallback": true,
+    "reason": "你已经看完当前内容池，这里是全站热门，因此为你推荐。"
+  },
+  "recommend_filtered": {
+    "item_id": "i0007",
+    "title": "内容7",
+    "category": "社团活动",
+    "score": 20.1958,
+    "fallback": false,
+    "reason": "与你关注方向相近的《社团活动》内容，因此为你推荐。"
+  },
+  "publish_violation": {
+    "audit": {
+      "label": "ad",
+      "confidence": 0.62,
+      "evidence": [
+        {
+          "span": "第三章课后题资料免费领，加微信 138xx",
+          "start": 0,
+          "end": 21,
+          "reason": "命中线索：第三章课后题资料、免费领、微信"
+        }
+      ],
+      "backend": "mock",
+      "model": "mock-rule",
+      "degraded": false,
+      "attempts": 1
+    },
+    "published": false
+  },
+  "audit_records_count": 3
+}

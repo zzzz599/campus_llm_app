@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-24 01:39:21",
+  "passed": 14,
+  "total": 14,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "服务启动与 /api/stats",
+      "ok": true,
+      "detail": "model=mock-rule，用户 320，内容 60，交互 5290"
+    },
+    {
+      "name": "登录成功",
+      "ok": true,
+      "detail": "HTTP 200，返回 {'user_id': 'u0001', 'name': '用户0001'}"
+    },
+    {
+      "name": "登录未知用户返回 404",
+      "ok": true,
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "已读满用户返回热门兜底",
+      "ok": true,
+      "detail": "HTTP 200，10 条，热门中与历史交互重合 10 条，fallback=True"
+    },
+    {
+      "name": "未读满用户候选过滤",
+      "ok": true,
+      "detail": "u0012 返回 10 条，已交互命中 0 条，fallback=False"
+    },
+    {
+      "name": "topk 参数兼容",
+      "ok": true,
+      "detail": "topk=5 返回 5 条"
+    },
+    {
+      "name": "推荐未知用户返回 404",
+      "ok": true,
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "批量推荐",
+      "ok": true,
+      "detail": "HTTP 200，n=2"
+    },
+    {
+      "name": "正常内容发布放行",
+      "ok": true,
+      "detail": "label=normal，published=True"
+    },
+    {
+      "name": "违规内容拦截且证据可回溯",
+      "ok": true,
+      "detail": "label=ad，证据 ['第三章课后题资料免费领，加微信 138xx']，attempts=1，degraded=False"
+    },
+    {
+      "name": "过短文本返回 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "name": "POST /api/audit 返回审核结果",
+      "ok": true,
+      "detail": "HTTP 200，label=normal"
+    },
+    {
+      "name": "GET /api/audit/records 含本次记录",
+      "ok": true,
+      "detail": "HTTP 200，返回 3 条"
+    },
+    {
+      "name": "GET /api/audit 分页限制",
+      "ok": true,
+      "detail": "limit=5 实际返回 3 条"
+    }
+  ]
+}

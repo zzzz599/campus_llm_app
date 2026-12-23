@@ -105,11 +105,14 @@ def _build_recommend(user_id: str, k: int, S):
 
 
 @app.get("/api/recommend")
-def recommend(user_id: str, k: int = 10, nocache: int = 0):
+def recommend(user_id: str, k: int = 10, nocache: int = 0, topk: int | None = None):
     """给指定用户返回 Top-K 推荐, 并附可核验的理由。
 
     nocache=1 只用于压测对比（绕过缓存），页面和正常调用都走缓存。
+    topk 为接口约定中的参数名，传入时与 k 等价。
     """
+    if topk is not None:
+        k = topk
     t_all = time.perf_counter()
     if user_id not in {u["user_id"] for u in DATA["users"]}:
         raise HTTPException(404, "user not found")
@@ -154,6 +157,23 @@ def recommend_batch(user_ids: str, k: int = 10):
 
 @app.get("/api/audit")
 def audit(limit: int = 20):
+    return ENGINE["audit"][-limit:]
+
+
+@app.post("/api/audit")
+def audit_moderate(body: dict):
+    """只做审核并写入记录，不返回发布标记；返回审核结构化结果。"""
+    text = (body.get("text") or "").strip()
+    if len(text) < 4:
+        raise HTTPException(400, "text too short")
+    res = ENGINE["llm"].moderate(text)
+    ENGINE["audit"].append({"text": text, **res})
+    return res
+
+
+@app.get("/api/audit/records")
+def audit_records(limit: int = 50):
+    """审核历史记录，与 /api/audit 同一数据源，limit 默认 50。"""
     return ENGINE["audit"][-limit:]
 
 

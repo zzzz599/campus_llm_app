@@ -1,0 +1,18 @@
+INFO:     Started server process [44976]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63185 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63188 - "POST /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63189 - "POST /api/login HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63190 - "GET /api/recommend?user_id=u0001&k=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63191 - "GET /api/recommend?user_id=u0012&k=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63192 - "GET /api/recommend?user_id=u0001&topk=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63193 - "GET /api/recommend?user_id=u9999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63194 - "GET /api/recommend_batch?user_ids=u0001,u0002&k=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63195 - "POST /api/publish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63196 - "POST /api/publish HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63197 - "POST /api/publish HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:63198 - "POST /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63199 - "GET /api/audit/records?limit=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63200 - "GET /api/audit?limit=5 HTTP/1.1" 200 OK
