@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-23T22:38:36",
+  "python": "3.14.6",
+  "base_url": null,
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "check": "data_D1",
+      "ok": true,
+      "detail": "data\\interactions.csv 行数=5290 期望≈5290"
+    },
+    {
+      "check": "data_D2",
+      "ok": true,
+      "detail": "data\\texts.csv 行数=900 期望≈900"
+    },
+    {
+      "check": "data_D3",
+      "ok": true,
+      "detail": "data\\social.csv 行数=971 期望≈971"
+    },
+    {
+      "check": "data_D4",
+      "ok": true,
+      "detail": "data\\context.csv 行数=5290 期望≈5290"
+    },
+    {
+      "check": "import_ml.train",
+      "ok": true,
+      "detail": "train.py 可导入"
+    },
+    {
+      "check": "import_app.main",
+      "ok": true,
+      "detail": "main.py 可导入"
+    }
+  ]
+}
