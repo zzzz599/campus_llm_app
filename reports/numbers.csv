@@ -15,8 +15,8 @@ N13,4.4 审核,审核 Accuracy（修复后）,0.8700,ml/train.py --llm,42,runs/a
 N14,4.4 审核,审核 Macro-F1（修复后）,0.8618,ml/train.py --llm,42,runs/after_fix/llm.json,45ccdbb,已实测
 N15,4.4 审核,证据可回溯条数（修复前）,96/200,ml/train.py --llm,42,runs/baseline_repro/llm.json,45ccdbb,已实测
 N16,4.4 审核,证据可回溯条数（修复后）,200/200,ml/train.py --llm,42,runs/after_fix/llm.json,45ccdbb,已实测
-N17,5.1 性能,推荐接口优化前 P95（服务端，score+过滤+理由）(ms),0.503,scripts/bench.py,42,runs/bench/,3f42ac1,已实测
-N18,5.1 性能,推荐接口优化后 P95（服务端，命中缓存）(ms),0.114,scripts/bench.py,42,runs/bench/,3f42ac1,已实测
+N17,5.1 性能,每请求重算打分路径服务端 P95（recompute 阶段，ms）,0.879,scripts/bench.py,42,runs/bench/,c41f460,已实测
+N18,5.1 性能,缓存命中请求内处理 P95（cache_hit 阶段，不含响应序列化，ms）,0.001,scripts/bench.py,42,runs/bench/,c41f460,已实测
 N19,4.4 审核,审核 Accuracy（修复前）,0.8250,ml/train.py --llm,42,runs/baseline_repro/llm.json,45ccdbb,已实测
 N20,4.4 审核,审核 Macro-F1（修复前）,0.8091,ml/train.py --llm,42,runs/baseline_repro/llm.json,45ccdbb,已实测
 N21,3.2 基线复核,本机复现差异汇总（LR/KNN/MF/SocialMF 与给定不符）,,ml/train.py --all,42,runs/baseline_repro/,45ccdbb,见 docs/06 第四节
