@@ -30,9 +30,9 @@ conda activate campus_rec
 python -m pip install -r requirements-dev.txt
 ```
 
-每次运行前先执行 `conda activate campus_rec`。`requirements.txt` 是服务与训练所需的最小运行依赖；`requirements-dev.txt` 额外包含测试与曲线绘制依赖。只需重新生成界面截图时，再安装 `playwright` 并执行 `python -m playwright install chromium`。
+每次运行前先执行 `conda activate campus_rec`。`requirements.txt` 是服务与训练所需的最小运行依赖；`requirements-dev.txt` 额外包含测试与曲线绘制依赖。界面自动化测试优先调用系统已安装的 Edge，其次使用 Playwright 自带 Chromium，两者都不可用时浏览器用例自动跳过；需要使用自带 Chromium 时，再安装 `playwright` 并执行 `python -m playwright install chromium`。
 
-上述依赖版本以各文件中的下限为准。本次仓库验收使用 Python 3.14.6 + NumPy 2.4.6 的已有 Anaconda 环境完成，`pytest` 的 14 项测试全部通过；CI 另在 Python 3.11 上执行同一套测试。
+上述依赖版本以各文件中的下限为准。本次仓库验收使用 Python 3.14.6 + NumPy 2.4.6 的已有 Anaconda 环境完成，`pytest` 的 27 项测试全部通过；CI 在 Python 3.11 与 3.12 两个版本上执行同一套测试。
 
 ---
 

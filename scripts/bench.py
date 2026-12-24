@@ -9,7 +9,8 @@
     A. recompute：优化前等价路径，每条请求重新计算一次打分矩阵 score(R) 并构建推荐；
     B. compute  ：打分矩阵复用预热结果，但结果缓存未命中，仍需候选过滤与理由生成；
     C. cache_hit：结果缓存命中，直接返回；
-    D. batch    ：一次请求为 10 个未缓存用户批量构建（整批耗时，不与单用户直接比较）。
+    D. batch    ：一次请求为 10 个用户整批构建（请求带 nocache=1 强制绕过结果
+                  缓存，重复使用同一用户组也仍是构建耗时；不与单用户直接比较）。
 - 客户端时延通过复用 TCP 连接测量，是含 HTTP、序列化与本地回环的端到端数字，
   只能作为接口整体响应参考，不能替代服务端阶段 P95。
 - 进程内单独测得的 score(R) 耗时只用于解释“打分本身”的量级，不与在线 P95 相加。
@@ -163,15 +164,18 @@ def main() -> int:
             lambda i: f"/api/recommend?user_id={uid(i)}&k=10", a.n)
         print("B:", phase_b)
 
-        # C. 批处理：每轮取一组未缓存的 10 个用户，测整批构建
+        # C. 批处理：每轮 10 个用户并带 nocache=1，强制整批实际构建。
+        # 用户组按 t%20 轮转只是为了分散取样；“是否构建”由 nocache 保证，
+        # 因此调大 --n 重复用到同一用户组时，batch 计时与 cache_miss 口径仍成立，
+        # 不会出现重复命中缓存却仍被标成“未缓存”的情况。
         n_batch = max(20, a.n // 10)
 
         def batch_path(t: int) -> str:
             start = 41 + (t % 20) * 10
             ids = ",".join(f"u{j:04d}" for j in range(start, start + 10))
-            return f"/api/recommend_batch?user_ids={ids}&k=10"
+            return f"/api/recommend_batch?user_ids={ids}&k=10&nocache=1"
 
-        phase_c = run_phase(client, "C_batch(10个未缓存用户/请求)", batch_path, n_batch)
+        phase_c = run_phase(client, "C_batch(10用户整批构建/强制绕过缓存)", batch_path, n_batch)
         print("C:", phase_c)
 
         stats = json.loads(client.get("/api/stats")[0])
@@ -214,7 +218,7 @@ def main() -> int:
             f"| A recompute | {fmt(rec,'n')} | {fmt(rec,'p50_ms')} | **{fmt(rec,'p95_ms')}** | 优化前等价：每请求重算 score(R) 并构建 |",
             f"| compute | {fmt(stage_row(stages,'compute'),'n')} | {fmt(stage_row(stages,'compute'),'p50_ms')} | {fmt(stage_row(stages,'compute'),'p95_ms')} | 复用打分矩阵、缓存未命中的构建 |",
             f"| B cache_hit | {fmt(hit,'n')} | {fmt(hit,'p50_ms')} | **{fmt(hit,'p95_ms')}** | 结果缓存命中直接返回 |",
-            f"| C batch | {fmt(stage_row(stages,'batch'),'n')} | {fmt(stage_row(stages,'batch'),'p50_ms')} | {fmt(stage_row(stages,'batch'),'p95_ms')} | 10 个未缓存用户整批耗时，不与单用户直接比较 |",
+            f"| C batch | {fmt(stage_row(stages,'batch'),'n')} | {fmt(stage_row(stages,'batch'),'p50_ms')} | {fmt(stage_row(stages,'batch'),'p95_ms')} | 10 个用户整批构建耗时（nocache 强制绕过缓存），不与单用户直接比较 |",
             "",
         ]
         if rec and hit:
@@ -248,12 +252,15 @@ def main() -> int:
             f"P50 {score_only['p50_ms']}ms / P95 {score_only['p95_ms']}ms。",
             f"- 预热时整矩阵打分一次耗时 {stats.get('score_sec')}s，优化后该成本只在启动/物品池变更时发生。",
             f"- 缓存命中 {stats.get('cache_hit')} 次 / 未命中 {stats.get('cache_miss')} 次"
-            "（recompute 对照、普通冷请求与 batch 未命中均计入；cache_hit 阶段只含请求内查表）。",
+            "（recompute 对照、普通冷请求与 batch 构建均计入；batch 带 nocache=1，"
+            "按组内每个实际构建的用户计一次 miss；cache_hit 阶段只含请求内查表）。",
             "",
             "## 4. 口径与局限",
             "",
             "- recompute 与 cache_hit 均为单个推荐请求在服务端对应阶段的计时，可直接比较；",
             "  batch 为 10 个用户的整批计时，按用户折算时需除以 10。",
+            "- batch 阶段固定传 nocache=1 强制构建，不依赖用户组首次未缓存；",
+            "  因此增大 --n 导致用户组重复时，测到的仍是整批构建而非缓存命中。",
             "- 理由生成在默认 mock 后端为本地规则，未计入真实大模型网络延迟；接入在线模型后，",
             "  未命中路径会额外包含模型调用耗时，缓存收益会更明显。",
             "- 进一步降低端到端抖动可使用多 worker 与连接池，本报告不据此宣称端到端 P95 同比例下降。",

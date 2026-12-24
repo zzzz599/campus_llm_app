@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:02:08",
+  "generated_at": "2026-12-25T02:07:53",
   "env": {
     "python": "3.14.6",
     "platform": "Windows-11-10.0.26200-SP0"
@@ -13,44 +13,44 @@
     {
       "phase": "A_recompute(每请求重算打分)",
       "n": 200,
-      "p50_ms": 1.699,
-      "p95_ms": 2.234,
-      "mean_ms": 1.738,
-      "max_ms": 3.179,
-      "min_ms": 1.19,
+      "p50_ms": 1.547,
+      "p95_ms": 1.966,
+      "mean_ms": 1.589,
+      "max_ms": 2.323,
+      "min_ms": 1.231,
       "first_items": 10
     },
     {
       "phase": "B_cache_hit(结果缓存命中)",
       "n": 200,
-      "p50_ms": 0.939,
-      "p95_ms": 1.22,
-      "mean_ms": 0.927,
-      "max_ms": 1.41,
-      "min_ms": 0.563,
+      "p50_ms": 0.85,
+      "p95_ms": 1.076,
+      "mean_ms": 0.853,
+      "max_ms": 1.127,
+      "min_ms": 0.618,
       "first_items": 10
     },
     {
-      "phase": "C_batch(10个未缓存用户/请求)",
+      "phase": "C_batch(10用户整批构建/强制绕过缓存)",
       "n": 20,
-      "p50_ms": 2.283,
-      "p95_ms": 2.566,
-      "mean_ms": 2.312,
-      "max_ms": 2.863,
-      "min_ms": 1.977,
+      "p50_ms": 2.423,
+      "p95_ms": 3.056,
+      "mean_ms": 2.456,
+      "max_ms": 3.123,
+      "min_ms": 2.063,
       "first_items": 2
     }
   ],
   "server_stages": {
     "recompute": {
       "n": 240,
-      "p50_ms": 0.642,
-      "p95_ms": 0.944
+      "p50_ms": 0.6,
+      "p95_ms": 0.869
     },
     "compute": {
       "n": 40,
-      "p50_ms": 0.275,
-      "p95_ms": 0.408
+      "p50_ms": 0.263,
+      "p95_ms": 0.36
     },
     "cache_hit": {
       "n": 200,
@@ -59,8 +59,8 @@
     },
     "batch": {
       "n": 20,
-      "p50_ms": 1.402,
-      "p95_ms": 1.629
+      "p50_ms": 1.421,
+      "p95_ms": 1.695
     }
   },
   "cache": {
@@ -69,11 +69,11 @@
   },
   "score_only_microbench": {
     "repeats": 200,
-    "p50_ms": 0.426,
-    "p95_ms": 0.537
+    "p50_ms": 0.298,
+    "p95_ms": 0.499
   },
   "warm": {
-    "score_sec": 0.001,
+    "score_sec": 0.0008,
     "warm_sec": 0.01
   }
 }

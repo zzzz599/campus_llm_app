@@ -152,3 +152,47 @@ def test_cold_request_increments_cache_miss():
     _body(webapp.recommend(uid, k=k, nocache=0))
     assert webapp.ENGINE["cache_hit"] - hit1 == 1
     assert webapp.ENGINE["cache_miss"] == miss1
+
+
+def test_recompute_path_does_not_advance_selection_count(pool_rollback):
+    """recompute 是压测对照路径，重复构建不应推进新鲜内容的选中计数。"""
+    ids = _publish_n(2, "社团活动", "对照计数探针")
+    metas = {f["item_id"]: f for f in webapp.ENGINE["fresh"]}
+
+    def total_selected():
+        return sum(metas[i]["selection_count"] for i in ids)
+
+    before = total_selected()
+    for _ in range(3):
+        _body(webapp.recommend("u0001", k=10, recompute=1))
+    assert total_selected() == before, "recompute 对照请求不应递增 selection_count"
+
+    # nocache 对应一次实际按需构建，仍应正常计数
+    _body(webapp.recommend("u0002", k=10, nocache=1))
+    assert total_selected() > before
+
+
+def test_batch_nocache_forces_build_and_miss():
+    """batch 带 nocache=1 时，重复请求同一组用户也逐用户构建并计 miss。"""
+    webapp.ENGINE["cache"].clear()
+    ids = "u0003,u0004"
+
+    hit0 = webapp.ENGINE["cache_hit"]
+    miss0 = webapp.ENGINE["cache_miss"]
+    r1 = _body(webapp.recommend_batch(ids, k=10, nocache=1))
+    assert r1["n"] == 2
+    assert webapp.ENGINE["cache_miss"] - miss0 == 2
+    assert webapp.ENGINE["cache_hit"] - hit0 == 0
+
+    miss1 = webapp.ENGINE["cache_miss"]
+    hit1 = webapp.ENGINE["cache_hit"]
+    r2 = _body(webapp.recommend_batch(ids, k=10, nocache=1))
+    assert r2["n"] == 2
+    assert webapp.ENGINE["cache_miss"] - miss1 == 2
+    assert webapp.ENGINE["cache_hit"] - hit1 == 0
+
+    # nocache 构建结果会写缓存，随后不带 nocache 的同组请求应全部命中
+    hit2 = webapp.ENGINE["cache_hit"]
+    r3 = _body(webapp.recommend_batch(ids, k=10))
+    assert r3["n"] == 2
+    assert webapp.ENGINE["cache_hit"] - hit2 == 2

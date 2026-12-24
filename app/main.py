@@ -107,25 +107,31 @@ def _fresh_slots(k: int) -> int:
     return min(FRESH_MAX_SLOTS, max(1, k // 5))
 
 
-def _pick_one_fresh(top_cat, used: set):
-    """选一条曝光最少的新内容，选中后立即给它的曝光计数加一。
+def _pick_one_fresh(top_cat, used: set, count_selection: bool = True):
+    """选一条累计被选入推荐构建次数最少的新内容。
 
-    排序依次为：累计曝光次数少、与用户高频类别一致、发布时间更早。
-    曝光计数让连续发布的多条内容在不同用户间轮转，避免最新一条长期
-    垄断唯一新鲜位；类别与时间只在曝光相同（公平）时作为次序依据。
+    排序依次为：累计选中次数少、与用户高频类别一致、发布时间更早。
+    selection_count 是服务端“探索位分配次数”，只在实际构建推荐时递增，
+    让连续发布的多条内容在不同用户间轮转，避免最新一条长期垄断新鲜位；
+    类别与时间只在选中次数相同（公平）时作为次序依据。
+
+    它不是客户端真实曝光埋点：结果缓存命中时直接返回、不重新选择，同一批
+    结果被重复请求不会累加。recompute 是压测对照路径，传
+    count_selection=False，避免重复计时请求推进轮转状态；nocache 对应一次
+    实际按需构建，仍正常计数。
     """
     best = None
     best_key = None
     for f in ENGINE.get("fresh") or []:
         if f["col"] in used:
             continue
-        key = (f.get("exposures", 0),
+        key = (f.get("selection_count", 0),
                0 if f.get("category") == top_cat else 1,
                f["published_at"])
         if best_key is None or key < best_key:
             best_key, best = key, f
-    if best is not None:
-        best["exposures"] = best.get("exposures", 0) + 1
+    if best is not None and count_selection:
+        best["selection_count"] = best.get("selection_count", 0) + 1
     return best
 
 
@@ -183,11 +189,13 @@ def _reason_for(i: int, j: int, fallback: bool, is_fresh: bool,
     return ENGINE["llm"].explain(f"u{i + 1:04d}", item["title"], fact), evidence, fact
 
 
-def _build_recommend(user_id: str, k: int, S):
+def _build_recommend(user_id: str, k: int, S, count_selection: bool = True):
     """组装 Top-K：新鲜探索位 + 个性化老候选 + 剩余新内容 + 热门逐条补位。
 
     只有最后用全站热门补足的位置标记 fallback=true；新内容与个性化候选
     均不是兜底。任何情况下都尽量返回满 k 条（物品总数不足除外）。
+    count_selection=False 时只按当前选中计数排序、不递增，供 recompute
+    压测对照路径使用，避免计时请求改变线上探索轮转状态。
     """
     i = int(user_id[1:]) - 1
     profile = _user_profile(i)
@@ -208,7 +216,7 @@ def _build_recommend(user_id: str, k: int, S):
     used: set[int] = set()
 
     def add_fresh() -> bool:
-        f = _pick_one_fresh(top_cat, used)
+        f = _pick_one_fresh(top_cat, used, count_selection)
         if f is None:
             return False
         used.add(f["col"])
@@ -229,7 +237,7 @@ def _build_recommend(user_id: str, k: int, S):
         used.add(j)
         seq.append((j, "normal", None))
 
-    # 3) 老候选不足（例如读满老内容池）：把其余新内容也补入，给它们曝光机会
+    # 3) 老候选不足（例如读满老内容池）：把其余新内容也补入，给它们进入结果的机会
     while len(seq) < k:
         if not add_fresh():
             break
@@ -325,7 +333,7 @@ def publish(body: dict):
 
     meta = {"col": col, "item_id": item_id, "category": category,
             "title": title, "text": text, "published_at": time.time(),
-            "exposures": 0}
+            "selection_count": 0}
     ENGINE["fresh"].append(meta)
     ENGINE["cache"].clear()       # 物品池变化，旧推荐结果全部失效
     return {"audit": res, "published": True, "item_id": item_id, "category": category}
@@ -358,7 +366,8 @@ def recommend(user_id: str, k: int = 10, nocache: int = 0, topk: int | None = No
         ENGINE["cache_miss"] += 1
         t0 = time.perf_counter()
         S = ENGINE["rec"].score(R)          # 优化前路径：每请求重算打分矩阵
-        out = _build_recommend(user_id, k, S)
+        # 纯计时对照：不推进新鲜内容的探索选中计数，避免压测请求污染轮转
+        out = _build_recommend(user_id, k, S, count_selection=False)
         _record_timing("recompute", t0, {"user": user_id})
         return JSONResponse(out)
 
@@ -373,8 +382,12 @@ def recommend(user_id: str, k: int = 10, nocache: int = 0, topk: int | None = No
 
 
 @app.get("/api/recommend_batch")
-def recommend_batch(user_ids: str, k: int = 10):
-    """批处理：一次请求算多个用户，打分矩阵只取一次、理由生成共享缓存。"""
+def recommend_batch(user_ids: str, k: int = 10, nocache: int = 0):
+    """批处理：一次请求算多个用户，打分矩阵只取一次、理由生成共享缓存。
+
+    nocache=1 时不读结果缓存，组内每个用户都实际构建一次并逐用户计入
+    cache_miss，供压测对同一批用户重复测量整批构建耗时。
+    """
     t_all = time.perf_counter()
     ids = [x.strip() for x in user_ids.split(",") if x.strip()]
     bad = [x for x in ids if x not in _known_users()]
@@ -383,7 +396,7 @@ def recommend_batch(user_ids: str, k: int = 10):
     result = {}
     for uid in ids:
         ck = f"{uid}:{k}"
-        if ck in ENGINE["cache"]:
+        if not nocache and ck in ENGINE["cache"]:
             ENGINE["cache_hit"] += 1
             result[uid] = ENGINE["cache"][ck]
             continue
