@@ -1,5 +1,7 @@
 # 校园社群大模型推荐与审核平台
 
+[![tests](https://github.com/zzzz599/campus_llm_app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zzzz599/campus_llm_app/actions/workflows/ci.yml)
+
 本仓库为人工智能课程综合项目成果，主题为面向校园社群的大模型推荐与内容审核平台。`ml/`、`app/`、`data/`、`scripts/gen_data.py` 为教师给定基线，目录结构与文件名称保持原样；`configs/`、`runs/`、`reports/`、`docs/`、`tools/` 为本组新增内容。
 
 ---
@@ -14,21 +16,23 @@ python ml/train.py --all --out runs/baseline_repro    # 复现基线，结果写
 
 `verify_issues.py` 按「文件位置、注释描述、实际实现」三项输出核验结果，同时写入 `runs/issue_check/report.json`。8 条问题的完整记录与修正依据见 `docs/06_注释不一致记录表.md`。
 
-`reports/` 内为教师给定的基线数字，本组未覆盖；所有重跑结果通过 `--out` 参数写入 `runs/`。
+`reports/` 内教师给定的基线报告（`*.json`、`*.md`）保持原样，本组未覆盖；新增的 `reports/numbers.csv` 是报告数字追溯表。所有重跑结果通过 `--out` 参数写入 `runs/`。
 
 ---
 
 ## 二、运行环境
 
-本机系统 Python 为 3.13，缺少 numpy 与 scikit-learn，因此使用独立 conda 环境，不修改系统解释器：
+运行只依赖 CPU，默认使用离线 `mock` 后端，不需要 GPU、网络或模型权重。仓库不提交虚拟环境；建议使用独立 conda 环境安装依赖，不要改动系统解释器：
 
 ```powershell
 conda create -n campus_rec python=3.11 -y
 conda activate campus_rec
-pip install numpy pandas scikit-learn fastapi "uvicorn[standard]" pytest
+python -m pip install -r requirements-dev.txt
 ```
 
-每次运行前先执行 `conda activate campus_rec`。任务书要求无 GPU、无网络可离线运行，系统默认使用 mock 后端，不依赖外部服务。
+每次运行前先执行 `conda activate campus_rec`。`requirements.txt` 是服务与训练所需的最小运行依赖；`requirements-dev.txt` 额外包含测试与曲线绘制依赖。只需重新生成界面截图时，再安装 `playwright` 并执行 `python -m playwright install chromium`。
+
+上述依赖版本以各文件中的下限为准。本次仓库验收使用 Python 3.14.6 + NumPy 2.4.6 的已有 Anaconda 环境完成，`pytest` 的 14 项测试全部通过；CI 另在 Python 3.11 上执行同一套测试。
 
 ---
 
@@ -74,7 +78,7 @@ python scripts/repro.py --config configs\lr_grid.json
 # 3. 产物写入 runs\<exp_id>\，并将结果数字登记到 reports\numbers.csv
 ```
 
-`repro.py` 依次完成固定随机种子、保存本次配置、执行实验、写入 `metrics.json` 与 `log.txt` 四项工作。实验函数在该文件顶部的 `EXPERIMENTS` 中注册，新增实验按相同结构接入。
+`repro.py` 依次完成固定随机种子、保存本次配置、执行实验、写入 `metrics.json` 与 `log.txt` 四项工作。实验函数在该文件顶部的 `EXPERIMENTS` 中注册，新增实验按相同结构接入。已有配置文件可直接运行，例如 `python scripts/repro.py --config configs/lr_grid.json`；只有新增实验时才需要复制模板。
 
 ---
 

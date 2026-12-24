@@ -1,0 +1,9 @@
+# 开发、测试与实验图表依赖（运行服务的最小依赖见 requirements.txt）
+-r requirements.txt
+
+pytest>=8.0
+httpx>=0.27
+matplotlib>=3.7
+
+# 可选：只有重新生成 docs/screenshots/ 时才需要
+# playwright>=1.40

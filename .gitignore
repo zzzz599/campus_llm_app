@@ -9,6 +9,28 @@ __pycache__/
 venv/
 env/
 
+# 本地密钥与配置（不要提交真实 API Key）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+config.local.json
+secrets/
+
+# 测试与构建缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+playwright-report/
+test-results/
+*.egg-info/
+build/
+dist/
+
 # 大文件：模型权重、原始大语料、数据库文件
 *.pth
 *.pt
