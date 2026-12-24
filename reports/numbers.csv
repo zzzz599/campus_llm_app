@@ -1,30 +1,30 @@
 id,报告位置,指标名称,数值,实验脚本,seed,输出文件,commit,状态
-N01,3.2 基线复核,KNN(k=3) Macro-F1,0.8711,ml/train.py --all,42,reports/supervised.json,22bca16,给定基线
-N02,3.2 基线复核,有监督最优 Macro-F1（logreg l2=0.01）,0.8999,ml/train.py --all,42,reports/supervised.json,22bca16,给定基线
-N03,3.2 基线复核,K-Means 最优轮廓系数(k=2),0.1432,ml/train.py --all,42,reports/cluster.json,22bca16,给定基线
-N04,3.3 基线复核,ItemKNN P@10,0.2153,ml/train.py --all,42,reports/recommend.json,22bca16,给定基线
-N05,3.3 基线复核,MF P@10,0.1659,ml/train.py --all,42,reports/recommend.json,22bca16,给定基线
-N06,3.3 基线复核,SocialMF P@10,0.1569,ml/train.py --all,42,reports/recommend.json,22bca16,给定基线
-N07,4.1 超参数,LR 选定 C（1-SE 规则）及 Macro-F1,C=0.1（0.8964±0.0244）；最高为 C=1（0.9067±0.0209）,scripts/repro.py configs/lr_grid.json,42,runs/lr_grid/,a0598d7,已实测
-N08,4.2 超参数,K-Means 选定 k（1-SE 规则）及轮廓系数,k=3（0.2954±0.0027）；最高为 k=7（0.3076±0.0126）,scripts/repro.py configs/kmeans_grid.json,42,runs/kmeans_grid/,a0598d7,已实测
-N09,4.3 冷启动,冷启动 ItemKNN P@10（温启动模型打冷用户）,0.0430,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,a0598d7,已实测
-N10,4.3 冷启动,冷启动 SocialMF P@10（基线，5 seed 均值）,0.0360,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,a0598d7,已实测
-N11,4.3 冷启动,改进方案一（社交邻居隐向量初始化）P@10,0.0700,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,a0598d7,已实测
-N12,4.3 冷启动,改进方案二（item-item 相似度扩散）P@10,0.0870,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,a0598d7,已实测
-N13,4.4 审核,审核 Accuracy（修复后）,0.8700,ml/train.py --llm,42,runs/after_fix/llm.json,22bca16,已实测
-N14,4.4 审核,审核 Macro-F1（修复后）,0.8618,ml/train.py --llm,42,runs/after_fix/llm.json,22bca16,已实测
-N15,4.4 审核,证据可回溯条数（修复前）,96/200,ml/train.py --llm,42,runs/baseline_repro/llm.json,22bca16,已实测
-N16,4.4 审核,证据可回溯条数（修复后）,200/200,ml/train.py --llm,42,runs/after_fix/llm.json,22bca16,已实测
-N17,5.1 性能,推荐接口优化前 P95（服务端，score+过滤+理由）(ms),0.503,scripts/bench.py,42,runs/bench/,1d7ca5b,已实测
-N18,5.1 性能,推荐接口优化后 P95（服务端，命中缓存）(ms),0.114,scripts/bench.py,42,runs/bench/,1d7ca5b,已实测
-N19,4.4 审核,审核 Accuracy（修复前）,0.8250,ml/train.py --llm,42,runs/baseline_repro/llm.json,22bca16,已实测
-N20,4.4 审核,审核 Macro-F1（修复前）,0.8091,ml/train.py --llm,42,runs/baseline_repro/llm.json,22bca16,已实测
-N21,3.2 基线复核,本机复现差异汇总（LR/KNN/MF/SocialMF 与给定不符）,,ml/train.py --all,42,runs/baseline_repro/,22bca16,见 docs/06 第四节
-N22,3.2 特征工程,二元特征消融 Macro-F1（unigram→bigram）,0.8999→0.8999,ml/train.py --supervised --no-bigram --out runs/ablation_nobigram,42,runs/fix7_supervised/supervised.json ∪ runs/ablation_nobigram/supervised.json,1cda71b,已实测
-N23,3.2 特征工程,词表维度（unigram→bigram）,153→453,ml/train.py --supervised --out runs/fix7_supervised,42,runs/fix7_supervised/supervised.json,1cda71b,已实测
-N24,3.2 基线复核,"LR 修正后 Macro-F1（lr=0.2, l2=0.01）",0.8999,ml/train.py --supervised --out runs/fix7_supervised,42,runs/fix7_supervised/supervised.json,1cda71b,已实测
-N25,3.3 基线复核,MF P@10（#7 修正后）,0.1791,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,c50cd94,已实测
-N26,3.3 基线复核,SocialMF P@10（#7 修正后）,0.1856,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,c50cd94,已实测
-N27,4.3 冷启动,SocialMF 冷启动 P@10（#4+#7 修正后）,0.0250,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,c50cd94,已实测
-N28,3.2 标注一致性,Cohen's Kappa（词表规则器 vs 主标签）,0.782,scripts/label_consistency.py,none,runs/label_consistency/metrics.json,a1d5ab8,已实测
-N29,3.2 标注一致性,规则器宏平均 F1,0.8399,scripts/label_consistency.py,none,runs/label_consistency/metrics.json,a1d5ab8,已实测
+N01,3.2 基线复核,KNN(k=3) Macro-F1,0.8711,ml/train.py --all,42,reports/supervised.json,45ccdbb,给定基线
+N02,3.2 基线复核,有监督最优 Macro-F1（logreg l2=0.01）,0.8999,ml/train.py --all,42,reports/supervised.json,45ccdbb,给定基线
+N03,3.2 基线复核,K-Means 最优轮廓系数(k=2),0.1432,ml/train.py --all,42,reports/cluster.json,45ccdbb,给定基线
+N04,3.3 基线复核,ItemKNN P@10,0.2153,ml/train.py --all,42,reports/recommend.json,45ccdbb,给定基线
+N05,3.3 基线复核,MF P@10,0.1659,ml/train.py --all,42,reports/recommend.json,45ccdbb,给定基线
+N06,3.3 基线复核,SocialMF P@10,0.1569,ml/train.py --all,42,reports/recommend.json,45ccdbb,给定基线
+N07,4.1 超参数,LR 选定 C（1-SE 规则）及 Macro-F1,C=0.1（0.8964±0.0244）；最高为 C=1（0.9067±0.0209）,scripts/repro.py configs/lr_grid.json,42,runs/lr_grid/,62697bc,已实测
+N08,4.2 超参数,K-Means 选定 k（1-SE 规则）及轮廓系数,k=3（0.2954±0.0027）；最高为 k=7（0.3076±0.0126）,scripts/repro.py configs/kmeans_grid.json,42,runs/kmeans_grid/,62697bc,已实测
+N09,4.3 冷启动,冷启动 ItemKNN P@10（温启动模型打冷用户）,0.0430,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,62697bc,已实测
+N10,4.3 冷启动,冷启动 SocialMF P@10（基线，5 seed 均值）,0.0360,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,62697bc,已实测
+N11,4.3 冷启动,改进方案一（社交邻居隐向量初始化）P@10,0.0700,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,62697bc,已实测
+N12,4.3 冷启动,改进方案二（item-item 相似度扩散）P@10,0.0870,scripts/repro.py configs/socialmf.json,42,runs/socialmf_cold/,62697bc,已实测
+N13,4.4 审核,审核 Accuracy（修复后）,0.8700,ml/train.py --llm,42,runs/after_fix/llm.json,45ccdbb,已实测
+N14,4.4 审核,审核 Macro-F1（修复后）,0.8618,ml/train.py --llm,42,runs/after_fix/llm.json,45ccdbb,已实测
+N15,4.4 审核,证据可回溯条数（修复前）,96/200,ml/train.py --llm,42,runs/baseline_repro/llm.json,45ccdbb,已实测
+N16,4.4 审核,证据可回溯条数（修复后）,200/200,ml/train.py --llm,42,runs/after_fix/llm.json,45ccdbb,已实测
+N17,5.1 性能,推荐接口优化前 P95（服务端，score+过滤+理由）(ms),0.503,scripts/bench.py,42,runs/bench/,3f42ac1,已实测
+N18,5.1 性能,推荐接口优化后 P95（服务端，命中缓存）(ms),0.114,scripts/bench.py,42,runs/bench/,3f42ac1,已实测
+N19,4.4 审核,审核 Accuracy（修复前）,0.8250,ml/train.py --llm,42,runs/baseline_repro/llm.json,45ccdbb,已实测
+N20,4.4 审核,审核 Macro-F1（修复前）,0.8091,ml/train.py --llm,42,runs/baseline_repro/llm.json,45ccdbb,已实测
+N21,3.2 基线复核,本机复现差异汇总（LR/KNN/MF/SocialMF 与给定不符）,,ml/train.py --all,42,runs/baseline_repro/,45ccdbb,见 docs/06 第四节
+N22,3.2 特征工程,二元特征消融 Macro-F1（unigram→bigram）,0.8999→0.8999,ml/train.py --supervised --no-bigram --out runs/ablation_nobigram,42,runs/fix7_supervised/supervised.json ∪ runs/ablation_nobigram/supervised.json,12a3989,已实测
+N23,3.2 特征工程,词表维度（unigram→bigram）,153→453,ml/train.py --supervised --out runs/fix7_supervised,42,runs/fix7_supervised/supervised.json,12a3989,已实测
+N24,3.2 基线复核,"LR 修正后 Macro-F1（lr=0.2, l2=0.01）",0.8999,ml/train.py --supervised --out runs/fix7_supervised,42,runs/fix7_supervised/supervised.json,12a3989,已实测
+N25,3.3 基线复核,MF P@10（#7 修正后）,0.1791,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,a6b1c99,已实测
+N26,3.3 基线复核,SocialMF P@10（#7 修正后）,0.1856,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,a6b1c99,已实测
+N27,4.3 冷启动,SocialMF 冷启动 P@10（#4+#7 修正后）,0.0250,ml/train.py --recommend --out runs/fix7_recommend,42,runs/fix7_recommend/recommend.json,a6b1c99,已实测
+N28,3.2 标注一致性,Cohen's Kappa（词表规则器 vs 主标签）,0.782,scripts/label_consistency.py,none,runs/label_consistency/metrics.json,238ac58,已实测
+N29,3.2 标注一致性,规则器宏平均 F1,0.8399,scripts/label_consistency.py,none,runs/label_consistency/metrics.json,238ac58,已实测
