@@ -180,9 +180,6 @@ def main() -> int:
 
         rec = stage_row(stages, "recompute")
         hit = stage_row(stages, "cache_hit")
-        speedup = None
-        if rec and hit and hit["p95_ms"] > 0:
-            speedup = round(rec["p95_ms"] / hit["p95_ms"], 2)
 
         result = {
             "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -198,7 +195,6 @@ def main() -> int:
             "cache": {"hit": stats.get("cache_hit"), "miss": stats.get("cache_miss")},
             "score_only_microbench": score_only,
             "warm": {"score_sec": stats.get("score_sec"), "warm_sec": stats.get("warm_sec")},
-            "speedup_server_p95_recompute_vs_cache": speedup,
         }
         (out / "bench.json").write_text(
             json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -251,8 +247,8 @@ def main() -> int:
             f"- 独立进程内重复 {score_only['repeats']} 次 `score(R)`："
             f"P50 {score_only['p50_ms']}ms / P95 {score_only['p95_ms']}ms。",
             f"- 预热时整矩阵打分一次耗时 {stats.get('score_sec')}s，优化后该成本只在启动/物品池变更时发生。",
-            f"- 缓存命中 {stats.get('cache_hit')} 次 / 未命中（含 recompute、nocache）"
-            f"{stats.get('cache_miss')} 次。",
+            f"- 缓存命中 {stats.get('cache_hit')} 次 / 未命中 {stats.get('cache_miss')} 次"
+            "（recompute 对照、普通冷请求与 batch 未命中均计入；cache_hit 阶段只含请求内查表）。",
             "",
             "## 4. 口径与局限",
             "",

@@ -44,7 +44,8 @@ ENGINE = {"rec": None, "llm": llm_client.LLMClient(), "cache": {}, "audit": [],
           "timing": [], "cache_hit": 0, "cache_miss": 0,
           "fresh": []}      # 审核通过后运行时入池的新发布物品（矩阵新列的元信息）
 TIMING_MAX = 5000
-FRESH_SLOT_K = 5           # k>=5 时为新发布内容保留 1 个新鲜位
+FRESH_MIN_K = 5            # k<5 时不安排新内容探索位
+FRESH_MAX_SLOTS = 3        # 单次推荐前置新鲜探索位上限
 SIM_EPS = 1e-9
 
 
@@ -99,16 +100,33 @@ def _most_similar_read(i: int, j: int, read: np.ndarray):
     return r, round(s, 4)
 
 
-def _pick_fresh(top_cat):
-    """从运行时新发布物品中选一条：优先命中该用户高频类别，否则取最新。"""
-    fresh = ENGINE.get("fresh") or []
-    if not fresh:
-        return None
+def _fresh_slots(k: int) -> int:
+    """前置新鲜探索位数量：k=5 给 1 个，k=10 给 2 个，k>=15 最多 3 个；k<5 不展示。"""
+    if k < FRESH_MIN_K:
+        return 0
+    return min(FRESH_MAX_SLOTS, max(1, k // 5))
 
-    def rank(f):
-        return (1 if f.get("category") == top_cat else 0, f["published_at"])
 
-    return max(fresh, key=rank)
+def _pick_one_fresh(top_cat, used: set):
+    """选一条曝光最少的新内容，选中后立即给它的曝光计数加一。
+
+    排序依次为：累计曝光次数少、与用户高频类别一致、发布时间更早。
+    曝光计数让连续发布的多条内容在不同用户间轮转，避免最新一条长期
+    垄断唯一新鲜位；类别与时间只在曝光相同（公平）时作为次序依据。
+    """
+    best = None
+    best_key = None
+    for f in ENGINE.get("fresh") or []:
+        if f["col"] in used:
+            continue
+        key = (f.get("exposures", 0),
+               0 if f.get("category") == top_cat else 1,
+               f["published_at"])
+        if best_key is None or key < best_key:
+            best_key, best = key, f
+    if best is not None:
+        best["exposures"] = best.get("exposures", 0) + 1
+    return best
 
 
 def _reason_for(i: int, j: int, fallback: bool, is_fresh: bool,
@@ -166,54 +184,82 @@ def _reason_for(i: int, j: int, fallback: bool, is_fresh: bool,
 
 
 def _build_recommend(user_id: str, k: int, S):
-    """核心推荐逻辑：候选过滤 + 热门兜底 + 新发布新鲜位 + 可核验理由（与缓存无关）。"""
+    """组装 Top-K：新鲜探索位 + 个性化老候选 + 剩余新内容 + 热门逐条补位。
+
+    只有最后用全站热门补足的位置标记 fallback=true；新内容与个性化候选
+    均不是兜底。任何情况下都尽量返回满 k 条（物品总数不足除外）。
+    """
     i = int(user_id[1:]) - 1
     profile = _user_profile(i)
     _, _, top_cat = profile
 
-    cand = [j for j in np.argsort(S[i])[::-1] if R[i, j] == 0][:k]
-    fallback = False
-    fresh_meta = None
-    fresh_col = None
-    if k >= FRESH_SLOT_K:
-        fresh_meta = _pick_fresh(top_cat)
-        if fresh_meta is not None:
-            fresh_col = fresh_meta["col"]
+    fresh_cols = {f["col"] for f in (ENGINE.get("fresh") or [])}
 
-    if not cand and fresh_col is None:
-        # 老内容池被读完：回退全站热门，避免空页面
-        pop = R.sum(axis=0)
-        cand = list(np.argsort(pop)[::-1][:k])
-        fallback = True
+    # 老内容候选：未交互且不是运行时新发布列（新内容统一由探索逻辑安排）
+    cand = []
+    for j in np.argsort(S[i])[::-1]:
+        j = int(j)
+        if R[i, j] == 0 and j not in fresh_cols:
+            cand.append(j)
+        if len(cand) >= k:
+            break
 
-    seq: list[tuple[int, bool, object]] = []
-    if fresh_col is not None and not fallback:
-        seq.append((fresh_col, True, fresh_meta))
-        for j in cand:
-            if j != fresh_col:
-                seq.append((j, False, None))
-            if len(seq) >= k:
-                break
-    else:
-        for j in cand[:k]:
-            seq.append((j, False, None))
+    seq: list[tuple[int, str, object]] = []   # (列号, 类型, 新内容元信息)
+    used: set[int] = set()
 
-    out = []
-    used = set()
-    for j, is_fresh, fmeta in seq[:k]:
+    def add_fresh() -> bool:
+        f = _pick_one_fresh(top_cat, used)
+        if f is None:
+            return False
+        used.add(f["col"])
+        seq.append((f["col"], "fresh", f))
+        return True
+
+    # 1) 有限的前置新鲜探索位
+    for _ in range(_fresh_slots(k)):
+        if len(seq) >= k or not add_fresh():
+            break
+
+    # 2) 个性化老候选
+    for j in cand:
+        if len(seq) >= k:
+            break
         if j in used:
             continue
         used.add(j)
+        seq.append((j, "normal", None))
+
+    # 3) 老候选不足（例如读满老内容池）：把其余新内容也补入，给它们曝光机会
+    while len(seq) < k:
+        if not add_fresh():
+            break
+
+    # 4) 仍不足 k：用全站热门补足，这些补位项逐条标记 fallback
+    if len(seq) < k:
+        pop_order = np.argsort(R.sum(axis=0))[::-1]
+        for j in pop_order:
+            if len(seq) >= k:
+                break
+            j = int(j)
+            if j in used or j in fresh_cols:
+                continue
+            used.add(j)
+            seq.append((j, "popular", None))
+
+    out = []
+    for j, kind, fmeta in seq[:k]:
         it = DATA["items"][j]
+        is_fresh = kind == "fresh"
+        is_popular = kind == "popular"
         score_val = 0.0 if is_fresh else float(S[i, j])
         reason, evidence, _ = _reason_for(
-            i, j, fallback and not is_fresh, is_fresh, score_val, profile, fmeta)
+            i, j, is_popular, is_fresh, score_val, profile, fmeta)
         out.append({
             "item_id": it["item_id"],
             "title": it["title"],
             "category": it["category"],
             "score": round(score_val, 4),
-            "fallback": fallback and not is_fresh,
+            "fallback": is_popular,
             "reason": reason,
             "evidence": evidence,
         })
@@ -278,7 +324,8 @@ def publish(body: dict):
         ENGINE["S"] = np.pad(ENGINE["S"], ((0, 0), (0, 1)))
 
     meta = {"col": col, "item_id": item_id, "category": category,
-            "title": title, "text": text, "published_at": time.time()}
+            "title": title, "text": text, "published_at": time.time(),
+            "exposures": 0}
     ENGINE["fresh"].append(meta)
     ENGINE["cache"].clear()       # 物品池变化，旧推荐结果全部失效
     return {"audit": res, "published": True, "item_id": item_id, "category": category}
@@ -315,8 +362,9 @@ def recommend(user_id: str, k: int = 10, nocache: int = 0, topk: int | None = No
         _record_timing("recompute", t0, {"user": user_id})
         return JSONResponse(out)
 
-    if nocache:
-        ENGINE["cache_miss"] += 1
+    # 能走到这里说明结果缓存未命中且不是 recompute 对照路径；
+    # 无论是否带 nocache，只要实际构建一次就计一次 cache_miss。
+    ENGINE["cache_miss"] += 1
     t0 = time.perf_counter()
     out = _build_recommend(user_id, k, ENGINE["S"])
     _record_timing("compute", t0, {"user": user_id})

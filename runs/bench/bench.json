@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:30:12",
+  "generated_at": "2026-12-25T01:02:08",
   "env": {
     "python": "3.14.6",
     "platform": "Windows-11-10.0.26200-SP0"
@@ -13,44 +13,44 @@
     {
       "phase": "A_recompute(每请求重算打分)",
       "n": 200,
-      "p50_ms": 1.549,
-      "p95_ms": 2.017,
-      "mean_ms": 1.585,
-      "max_ms": 2.908,
-      "min_ms": 1.251,
+      "p50_ms": 1.699,
+      "p95_ms": 2.234,
+      "mean_ms": 1.738,
+      "max_ms": 3.179,
+      "min_ms": 1.19,
       "first_items": 10
     },
     {
       "phase": "B_cache_hit(结果缓存命中)",
       "n": 200,
-      "p50_ms": 0.852,
-      "p95_ms": 1.078,
-      "mean_ms": 0.868,
-      "max_ms": 1.361,
-      "min_ms": 0.622,
+      "p50_ms": 0.939,
+      "p95_ms": 1.22,
+      "mean_ms": 0.927,
+      "max_ms": 1.41,
+      "min_ms": 0.563,
       "first_items": 10
     },
     {
       "phase": "C_batch(10个未缓存用户/请求)",
       "n": 20,
-      "p50_ms": 2.386,
-      "p95_ms": 2.934,
-      "mean_ms": 2.453,
-      "max_ms": 3.162,
-      "min_ms": 2.193,
+      "p50_ms": 2.283,
+      "p95_ms": 2.566,
+      "mean_ms": 2.312,
+      "max_ms": 2.863,
+      "min_ms": 1.977,
       "first_items": 2
     }
   ],
   "server_stages": {
     "recompute": {
       "n": 240,
-      "p50_ms": 0.583,
-      "p95_ms": 0.879
+      "p50_ms": 0.642,
+      "p95_ms": 0.944
     },
     "compute": {
       "n": 40,
-      "p50_ms": 0.225,
-      "p95_ms": 0.3
+      "p50_ms": 0.275,
+      "p95_ms": 0.408
     },
     "cache_hit": {
       "n": 200,
@@ -59,22 +59,21 @@
     },
     "batch": {
       "n": 20,
-      "p50_ms": 1.452,
-      "p95_ms": 1.805
+      "p50_ms": 1.402,
+      "p95_ms": 1.629
     }
   },
   "cache": {
     "hit": 200,
-    "miss": 440
+    "miss": 480
   },
   "score_only_microbench": {
     "repeats": 200,
-    "p50_ms": 0.39,
-    "p95_ms": 0.504
+    "p50_ms": 0.426,
+    "p95_ms": 0.537
   },
   "warm": {
-    "score_sec": 0.0009,
+    "score_sec": 0.001,
     "warm_sec": 0.01
-  },
-  "speedup_server_p95_recompute_vs_cache": 879.0
+  }
 }

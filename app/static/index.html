@@ -23,6 +23,8 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)
 .card .t{font-weight:600;margin-bottom:4px}
 .card .m{font-size:12px;color:var(--dim)}
 .card .r{font-size:13px;margin-top:8px;color:#cfd6e2;border-left:2px solid var(--acc);padding-left:8px}
+.card .ev{margin-top:6px;padding-left:8px;border-left:2px solid var(--line)}
+.card .evline{font-size:12px;color:var(--dim);margin-top:2px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--dim);font-weight:600}
@@ -62,7 +64,7 @@ th{color:var(--dim);font-weight:600}
     <div class="row" style="margin-bottom:12px">
       <select id="k"><option>5</option><option selected>10</option><option>20</option></select>
       <button onclick="rec()">刷新推荐</button>
-      <span class="muted">每条推荐都附带可核验的理由</span>
+      <span class="muted">每条推荐都附带可核验的理由与结构化依据</span>
     </div>
     <div class="cards" id="recs"></div>
   </section>
@@ -74,15 +76,156 @@ th{color:var(--dim);font-weight:600}
   </section>
 </main>
 <script>
-const $=s=>document.querySelector(s);
-async function api(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error((await r.json()).detail||r.status);return r.json();}
-function evText(e){return (e||[]).map(x=>'「'+x.span+'」').join(' ')||'—';}
-async function stats(){const s=await api('/api/stats');$('#stat').textContent=`${s.users} 用户 · ${s.items} 内容 · ${s.interactions} 交互 · ${s.llm_model}`;}
-async function login(){const uid=$('#uid').value.trim();try{const r=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:uid})});$('#who').textContent='当前：'+r.name;rec();}catch(e){alert(e.message);}}
-async function publish(){const t=$('#txt').value.trim();if(!t)return;try{const r=await api('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});$('#auditBox').innerHTML=`审核结果 <span class="tag ${r.audit.label}">${r.audit.label}</span> 置信度 ${r.audit.confidence} · 证据 ${evText(r.audit.evidence)} · ${r.published?'已发布':'已拦截'}${r.audit.degraded?'（降级）':''}`;$('#txt').value='';logs();}catch(e){alert(e.message);}}
-async function rec(){const uid=$('#uid').value.trim(),k=$('#k').value;try{const list=await api(`/api/recommend?user_id=${uid}&k=${k}`);$('#recs').innerHTML=list.length?list.map(x=>`<div class="card"><div class="t">${x.title}</div><div class="m">${x.category} · 分数 ${x.score}</div><div class="r">${x.reason}</div></div>`).join(''):'<div class="muted">暂无推荐</div>';}catch(e){$('#recs').innerHTML=`<div class="muted">${e.message}</div>`;}}
-async function logs(){const l=await api('/api/audit?limit=15');$('#logs').innerHTML=l.slice().reverse().map(x=>`<tr><td>${x.text.slice(0,26)}</td><td><span class="tag ${x.label}">${x.label}</span></td><td>${x.confidence}</td><td class="muted">${evText(x.evidence)}</td></tr>`).join('');}
-stats();logs();setInterval(stats,15000);
+const $ = s => document.querySelector(s);
+
+async function api(u, o) {
+  const r = await fetch(u, o);
+  if (!r.ok) throw new Error((await r.json()).detail || r.status);
+  return r.json();
+}
+
+// 所有后端/用户文本都通过 textContent 或 append(文本节点) 渲染，
+// 不拼进 innerHTML，避免发布文本中的 HTML/脚本被当作标记执行（存储型 XSS）。
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function auditSpans(evidence) {
+  if (!Array.isArray(evidence)) return '—';
+  const spans = evidence.map(x => (x && x.span) || '').filter(Boolean);
+  return spans.length ? spans.map(s => '「' + s + '」').join(' ') : '—';
+}
+
+// 把结构化 evidence 转成可直接核对的事实行；不依赖大模型改写后的 reason。
+function evidenceLines(ev) {
+  if (!ev || typeof ev !== 'object') return [];
+  const lines = [];
+  if (ev.basis === 'fresh') {
+    lines.push('依据：新发布内容' + (ev.item_id ? ' ' + ev.item_id : '') +
+      '，类别《' + ev.category + '》');
+    if (ev.user_category_interactions > 0) {
+      lines.push('你历史有 ' + ev.user_category_interactions + ' 次同类交互');
+    }
+    if (ev.published_at) {
+      lines.push('发布时间 ' + new Date(ev.published_at * 1000).toLocaleString());
+    }
+  } else if (ev.basis === 'item_knn') {
+    lines.push('依据：与你交互过的《' + ev.matched_title + '》相似度 ' + ev.similarity);
+  } else if (ev.basis === 'category') {
+    lines.push('依据：《' + ev.category + '》同类交互 ' +
+      ev.user_category_interactions + ' 次');
+  } else if (ev.basis === 'popularity') {
+    lines.push('依据：全站累计交互 ' + ev.popularity + ' 次，按热门补位');
+  } else if (ev.basis === 'model_score') {
+    lines.push('依据：协同过滤预测分 ' + ev.score);
+  }
+  return lines;
+}
+
+function renderRecs(list) {
+  const box = $('#recs');
+  box.replaceChildren();
+  if (!list || !list.length) {
+    box.appendChild(el('div', 'muted', '暂无推荐'));
+    return;
+  }
+  list.forEach(x => {
+    const card = el('div', 'card');
+    card.appendChild(el('div', 't', x.title));
+    const meta = x.category + ' · 分数 ' + x.score + (x.fallback ? ' · 热门补位' : '');
+    card.appendChild(el('div', 'm', meta));
+    card.appendChild(el('div', 'r', x.reason));
+    const lines = evidenceLines(x.evidence);
+    if (lines.length) {
+      const evBox = el('div', 'ev');
+      lines.forEach(t => evBox.appendChild(el('div', 'evline', t)));
+      card.appendChild(evBox);
+    }
+    box.appendChild(card);
+  });
+}
+
+async function stats() {
+  const s = await api('/api/stats');
+  $('#stat').textContent =
+    s.users + ' 用户 · ' + s.items + ' 内容 · ' + s.interactions +
+    ' 交互 · ' + s.llm_model;
+}
+
+async function login() {
+  const uid = $('#uid').value.trim();
+  try {
+    const r = await api('/api/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({user_id: uid})
+    });
+    $('#who').textContent = '当前：' + r.name;
+    rec();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function publish() {
+  const t = $('#txt').value.trim();
+  if (!t) return;
+  try {
+    const r = await api('/api/publish', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: t})
+    });
+    const box = $('#auditBox');
+    box.replaceChildren();
+    box.append('审核结果 ');
+    box.appendChild(el('span', 'tag ' + r.audit.label, r.audit.label));
+    box.append(' 置信度 ' + r.audit.confidence +
+      ' · 证据 ' + auditSpans(r.audit.evidence) +
+      ' · ' + (r.published ? '已发布' : '已拦截') +
+      (r.audit.degraded ? '（降级）' : ''));
+    $('#txt').value = '';
+    logs();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function rec() {
+  const uid = $('#uid').value.trim();
+  const k = $('#k').value;
+  const box = $('#recs');
+  try {
+    const list = await api('/api/recommend?user_id=' + encodeURIComponent(uid) + '&k=' + k);
+    renderRecs(list);
+  } catch (e) {
+    box.replaceChildren();
+    box.appendChild(el('div', 'muted', e.message));
+  }
+}
+
+async function logs() {
+  const rows = await api('/api/audit?limit=15');
+  const tb = $('#logs');
+  tb.replaceChildren();
+  rows.slice().reverse().forEach(x => {
+    const tr = el('tr');
+    tr.appendChild(el('td', null, (x.text || '').slice(0, 26)));
+    const labelTd = el('td');
+    labelTd.appendChild(el('span', 'tag ' + x.label, x.label));
+    tr.appendChild(labelTd);
+    tr.appendChild(el('td', null, String(x.confidence)));
+    tr.appendChild(el('td', 'muted', auditSpans(x.evidence)));
+    tb.appendChild(tr);
+  });
+}
+
+stats();
+logs();
+setInterval(stats, 15000);
 </script>
 </body>
 </html>
