@@ -1,18 +1,25 @@
-"""推荐接口压测：优化前后 P95 + 分阶段耗时分解（报告 5.1）。
+"""推荐接口压测：服务端同口径 P95 + keep-alive 端到端时延（报告 5.1）。
 
 用法：
     python scripts/bench.py --out runs/bench --n 200
 
-三个阶段（同一进程、同一批用户，保证可比）：
-    A. nocache=1     优化前路径：每条请求重算 score(R)，不查缓存
-    B. 缓存命中       预热时算好 S，请求直接命中内存缓存
-    C. 批处理         /api/recommend_batch 一次算 10 个用户
+口径说明（避免把不同测量相加）：
+- 服务端阶段耗时由 app/main.py 在请求内用 perf_counter 记录，/api/stats 的
+  stages 按 recompute / compute / cache_hit / batch 分别给 P50/P95：
+    A. recompute：优化前等价路径，每条请求重新计算一次打分矩阵 score(R) 并构建推荐；
+    B. compute  ：打分矩阵复用预热结果，但结果缓存未命中，仍需候选过滤与理由生成；
+    C. cache_hit：结果缓存命中，直接返回；
+    D. batch    ：一次请求为 10 个未缓存用户批量构建（整批耗时，不与单用户直接比较）。
+- 客户端时延通过复用 TCP 连接测量，是含 HTTP、序列化与本地回环的端到端数字，
+  只能作为接口整体响应参考，不能替代服务端阶段 P95。
+- 进程内单独测得的 score(R) 耗时只用于解释“打分本身”的量级，不与在线 P95 相加。
 
-产物：<out>/bench.json 与 <out>/bench.md，报告 P95 取自该文件。
+产物：<out>/bench.json 与 <out>/bench.md。
 """
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import platform
 import statistics
@@ -24,150 +31,241 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "http://127.0.0.1:8765"
+BASE_HOST = "127.0.0.1"
+BASE_PORT = 8765
 
 
-def get(path: str, timeout: float = 10.0):
-    t0 = time.perf_counter()
-    with urllib.request.urlopen(BASE + path, timeout=timeout) as r:
-        body = r.read()
-    return body, (time.perf_counter() - t0) * 1000
-
-
-def wait_up(tries: int = 60) -> dict:
+def wait_up(port: int, tries: int = 60) -> dict:
     for _ in range(tries):
         try:
-            body, _ = get("/api/stats")
-            return json.loads(body)
+            with urllib.request.urlopen(
+                    f"http://{BASE_HOST}:{port}/api/stats", timeout=2) as r:
+                return json.loads(r.read())
         except Exception:  # noqa: BLE001
             time.sleep(0.5)
-    raise SystemExit("服务 30 秒内未起来，检查端口 8765 是否被占用")
+    raise SystemExit("服务 30 秒内未起来，检查端口是否被占用")
 
 
 def pct(xs: list[float], q: float) -> float:
-    xs = sorted(xs)
     if not xs:
         return 0.0
+    xs = sorted(xs)
     i = min(len(xs) - 1, int(round(q * (len(xs) - 1))))
     return round(xs[i], 3)
 
 
-def run_phase(name: str, path_fn, n: int, users: list[str]) -> dict:
-    lat = []
+class KeepAliveClient:
+    """复用同一条 TCP 连接，避免每请求新建连接的握手抖动主导本地回环时延。"""
+
+    def __init__(self, port: int):
+        self.port = port
+        self.conn = None
+        self._connect()
+
+    def _connect(self):
+        self.conn = http.client.HTTPConnection(BASE_HOST, self.port, timeout=10)
+
+    def get(self, path: str):
+        t0 = time.perf_counter()
+        try:
+            self.conn.request("GET", path)
+            resp = self.conn.getresponse()
+            body = resp.read()
+        except Exception:  # noqa: BLE001
+            try:
+                self.conn.close()
+            finally:
+                self._connect()
+            t0 = time.perf_counter()
+            self.conn.request("GET", path)
+            resp = self.conn.getresponse()
+            body = resp.read()
+        return body, (time.perf_counter() - t0) * 1000
+
+
+def run_phase(client: KeepAliveClient, name: str, path_fn, n: int) -> dict:
+    lat, first_items = [], None
     for i in range(n):
-        uid = users[i % len(users)]
-        body, ms = get(path_fn(uid))
+        body, ms = client.get(path_fn(i))
         lat.append(ms)
         if i == 0:
-            first_len = len(json.loads(body)) if "batch" not in path_fn("x") else None
-    return {"phase": name, "n": n, "p50_ms": pct(lat, 0.50), "p95_ms": pct(lat, 0.95),
-            "mean_ms": round(statistics.fmean(lat), 3), "max_ms": round(max(lat), 3),
-            "min_ms": round(min(lat), 3), "first_recommend_items": first_len}
+            try:
+                first_items = len(json.loads(body))
+            except (ValueError, TypeError):
+                first_items = None
+    return {"phase": name, "n": n,
+            "p50_ms": pct(lat, 0.50), "p95_ms": pct(lat, 0.95),
+            "mean_ms": round(statistics.fmean(lat), 3),
+            "max_ms": round(max(lat), 3), "min_ms": round(min(lat), 3),
+            "first_items": first_items}
+
+
+def score_only_microbench(repeats: int = 200) -> dict:
+    """独立进程内的打分矩阵微基准，仅说明 score(R) 自身耗时，不与请求 P95 相加。"""
+    sys.path.insert(0, str(ROOT / "ml"))
+    import data as D  # noqa: E402
+    import recommend as RC  # noqa: E402
+
+    d = D.load_all(str(ROOT / "data"))
+    r_mat = D.build_matrix(d["inter"], len(d["users"]), len(d["items"]))
+    eng = RC.ItemKNN(topk=30).fit(r_mat)
+    eng.score(r_mat)  # 预热
+    xs = []
+    for _ in range(repeats):
+        t0 = time.perf_counter()
+        eng.score(r_mat)
+        xs.append((time.perf_counter() - t0) * 1000)
+    return {"repeats": repeats, "p50_ms": pct(xs, 0.50), "p95_ms": pct(xs, 0.95)}
+
+
+def stage_row(stages: dict, name: str):
+    s = stages.get(name)
+    if not s:
+        return None
+    return {"n": s["n"], "p50_ms": s["p50_ms"], "p95_ms": s["p95_ms"]}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="runs/bench")
     ap.add_argument("--n", type=int, default=200)
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=BASE_PORT)
     a = ap.parse_args()
-    global BASE
-    BASE = f"http://127.0.0.1:{a.port}"
 
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
 
     proc = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1",
+        [sys.executable, "-m", "uvicorn", "app.main:app", "--host", BASE_HOST,
          "--port", str(a.port), "--log-level", "warning"],
         cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        st = wait_up()
-        print("服务已就绪:", {k: st[k] for k in ("warm_sec", "score_sec", "llm_model")})
-        users = [f"u{i:04d}" for i in range(1, 41)]      # 40 个用户轮转，覆盖缓存命中/未命中
+        st = wait_up(a.port)
+        print("服务已就绪:", {k: st.get(k) for k in ("warm_sec", "score_sec", "llm_model")})
+        client = KeepAliveClient(a.port)
 
-        before = run_phase("A_nocache(优化前等价)", lambda u: f"/api/recommend?user_id={u}&k=10&nocache=1", a.n, users)
-        print("A:", before)
+        def uid(i: int) -> str:
+            return f"u{(i % 40) + 1:04d}"
 
-        # 先给 40 个用户各打一次，把缓存填满，B 阶段测的才是「命中」路径
-        cold = []
-        t_cold = []
-        for u in users:
-            _, ms = get(f"/api/recommend?user_id={u}&k=10&nocache=1")
-            cold.append(ms)
-            get(f"/api/recommend?user_id={u}&k=10")     # 写缓存，不计入时延
-        print(f"冷缓存首请求 P95={pct(cold, 0.95)}ms（这就是未命中的计算成本）")
+        # A. 优化前等价：每请求重算 score(R)，且不读写结果缓存
+        for i in range(40):  # 预热，避免首轮 numpy/连接初始化计入
+            client.get(f"/api/recommend?user_id={uid(i)}&k=10&recompute=1")
+        phase_a = run_phase(
+            client, "A_recompute(每请求重算打分)",
+            lambda i: f"/api/recommend?user_id={uid(i)}&k=10&recompute=1", a.n)
+        print("A:", phase_a)
 
-        after = run_phase("B_cache(优化后)", lambda u: f"/api/recommend?user_id={u}&k=10", a.n, users)
-        print("B:", after)
+        # B. 优化后缓存命中：先为 40 个用户填满缓存，再测命中
+        for i in range(40):
+            client.get(f"/api/recommend?user_id={uid(i)}&k=10")
+        phase_b = run_phase(
+            client, "B_cache_hit(结果缓存命中)",
+            lambda i: f"/api/recommend?user_id={uid(i)}&k=10", a.n)
+        print("B:", phase_b)
 
-        batch_path = lambda u: (f"/api/recommend_batch?user_ids=" + ",".join(
-            f"u{i:04d}" for i in range(41, 51)))
-        batch = run_phase("C_batch(10用户/请求)", batch_path, max(20, a.n // 10), ["batch"])
-        print("C:", batch)
+        # C. 批处理：每轮取一组未缓存的 10 个用户，测整批构建
+        n_batch = max(20, a.n // 10)
 
-        stats = json.loads(get("/api/stats")[0])
+        def batch_path(t: int) -> str:
+            start = 41 + (t % 20) * 10
+            ids = ",".join(f"u{j:04d}" for j in range(start, start + 10))
+            return f"/api/recommend_batch?user_ids={ids}&k=10"
 
-        # 优化前每条请求都要重算一次 score(R)，这里单独测它的耗时，用于做 P95 分解
-        sys.path.insert(0, str(ROOT / "ml"))
-        import data as D  # noqa: E402
-        import recommend as RC  # noqa: E402
+        phase_c = run_phase(client, "C_batch(10个未缓存用户/请求)", batch_path, n_batch)
+        print("C:", phase_c)
 
-        d = D.load_all(str(ROOT / "data"))
-        Rm = D.build_matrix(d["inter"], len(d["users"]), len(d["items"]))
-        eng = RC.ItemKNN(topk=30).fit(Rm)
-        eng.score(Rm)                                  # 先跑一次预热
-        score_lat = []
-        for _ in range(200):
-            t0 = time.perf_counter()
-            eng.score(Rm)
-            score_lat.append((time.perf_counter() - t0) * 1000)
-        breakdown_server = {
-            "score_per_request_p50_ms": pct(score_lat, 0.50),
-            "score_per_request_p95_ms": pct(score_lat, 0.95),
-            "filter_reason_p95_ms": stats.get("timing_p95_ms"),
-            "cache_hit_p95_ms": stats.get("timing_p95_ms"),
-            "note": ("优化前每条请求 = score(R) + 过滤/理由；优化后 score 只在预热算一次，"
-                     "命中缓存只剩过滤/理由（0.1ms 量级）"),
-        }
+        stats = json.loads(client.get("/api/stats")[0])
+        stages = stats.get("stages", {})
+        score_only = score_only_microbench()
+
+        rec = stage_row(stages, "recompute")
+        hit = stage_row(stages, "cache_hit")
+        speedup = None
+        if rec and hit and hit["p95_ms"] > 0:
+            speedup = round(rec["p95_ms"] / hit["p95_ms"], 2)
 
         result = {
             "generated_at": datetime.now().isoformat(timespec="seconds"),
             "env": {"python": sys.version.split()[0], "platform": platform.platform()},
-            "server_stats": stats,
-            "phases": [before, after, batch],
-            "speedup_p95": round(before["p95_ms"] / max(after["p95_ms"], 1e-9), 2),
-            "speedup_batch_p95": round(before["p95_ms"] / max(batch["p95_ms"], 1e-9), 2),
-            "cold_first_p95_ms": pct(cold, 0.95),
-            "breakdown": {
-                "score_sec_预热一次": stats.get("score_sec"),
-                "服务端计时样本数": stats.get("timing_n"),
-                "服务端P95_ms": stats.get("timing_p95_ms"),
-                "缓存命中": stats.get("cache_hit"),
-                "缓存未命中": stats.get("cache_miss"),
-                "服务端分解": breakdown_server,
+            "method": {
+                "client": "http.client keep-alive 复用连接",
+                "server_timing": "请求内 perf_counter，按 stage 分组，见 /api/stats",
+                "warning": "客户端端到端 P95 含 HTTP/序列化/回环，不与服务端阶段 P95 相加或混用",
             },
+            "client_phases": [phase_a, phase_b, phase_c],
+            "server_stages": {k: stage_row(stages, k)
+                              for k in ("recompute", "compute", "cache_hit", "batch")},
+            "cache": {"hit": stats.get("cache_hit"), "miss": stats.get("cache_miss")},
+            "score_only_microbench": score_only,
+            "warm": {"score_sec": stats.get("score_sec"), "warm_sec": stats.get("warm_sec")},
+            "speedup_server_p95_recompute_vs_cache": speedup,
         }
-        (out / "bench.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-        (out / "bench.md").write_text(
-            "# 推荐接口压测（优化前后）\n\n"
-            "## 1. 客户端整轮时延\n\n"
-            "| 阶段 | 请求数 | P50(ms) | P95(ms) | 均值(ms) |\n|---|---|---|---|---|\n"
-            + "\n".join(f"| {p['phase']} | {p['n']} | {p['p50_ms']} | **{p['p95_ms']}** | {p['mean_ms']} |"
-                        for p in result["phases"])
-            + f"\n\n> 同一用户连打 30 次时 min 只有 0.84ms、P50 却是 15ms，本地回环上"
-              f"每请求新建 TCP 连接的抖动主导了客户端数字，**不能直接当「优化收益」讲**。\n"
-            + "\n## 2. 服务端 P95 分解（报告里引用这一张）\n\n"
-              "| 组成 | 优化前（每条请求） | 优化后 |\n|---|---|---|\n"
-              f"| 打分矩阵 score(R) | **{breakdown_server['score_per_request_p95_ms']} ms**（每条都算） | 0（预热时算一次，{stats.get('score_sec')}s） |\n"
-              f"| 候选过滤 + 理由生成 + 序列化 | {stats.get('timing_p95_ms')} ms | {stats.get('timing_p95_ms')} ms |\n"
-              f"| 合计 P95 | ≈ {round(breakdown_server['score_per_request_p95_ms'] + float(stats.get('timing_p95_ms') or 0), 3)} ms | {stats.get('timing_p95_ms')} ms |\n"
-            + f"\n- 服务端 P50/P95：{stats.get('timing_p50_ms')} / {stats.get('timing_p95_ms')} ms（样本 {stats.get('timing_n')} 条）\n"
-              f"- 缓存命中 {stats.get('cache_hit')} 次 / 未命中 {stats.get('cache_miss')} 次；冷缓存首请求 P95 = {result['cold_first_p95_ms']} ms\n"
-              f"- 批处理：一次请求 10 个用户，P50 {batch['p50_ms']} ms（相当于单用户 {round(batch['p50_ms'] / 10, 3)} ms）\n"
-              f"- 进一步根治客户端抖动：连接复用（keep-alive）+ uvicorn 多 worker\n",
-            encoding="utf-8")
-        print("产物:", (out / "bench.json").relative_to(ROOT), (out / "bench.md").relative_to(ROOT))
+        (out / "bench.json").write_text(
+            json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        def fmt(row, key):
+            return "—" if not row or row.get(key) is None else row[key]
+
+        md = [
+            "# 推荐接口压测（同口径服务端耗时 + 端到端参考）",
+            "",
+            f"生成时间：{result['generated_at']}；Python {result['env']['python']}；{result['env']['platform']}",
+            "",
+            "## 1. 服务端分阶段耗时（报告 5.1 主引用）",
+            "",
+            "| 阶段 | 样本数 | P50(ms) | P95(ms) | 含义 |",
+            "|---|---:|---:|---:|---|",
+            f"| A recompute | {fmt(rec,'n')} | {fmt(rec,'p50_ms')} | **{fmt(rec,'p95_ms')}** | 优化前等价：每请求重算 score(R) 并构建 |",
+            f"| compute | {fmt(stage_row(stages,'compute'),'n')} | {fmt(stage_row(stages,'compute'),'p50_ms')} | {fmt(stage_row(stages,'compute'),'p95_ms')} | 复用打分矩阵、缓存未命中的构建 |",
+            f"| B cache_hit | {fmt(hit,'n')} | {fmt(hit,'p50_ms')} | **{fmt(hit,'p95_ms')}** | 结果缓存命中直接返回 |",
+            f"| C batch | {fmt(stage_row(stages,'batch'),'n')} | {fmt(stage_row(stages,'batch'),'p50_ms')} | {fmt(stage_row(stages,'batch'),'p95_ms')} | 10 个未缓存用户整批耗时，不与单用户直接比较 |",
+            "",
+        ]
+        if rec and hit:
+            md += [
+                f"- 请求内计时绝对值：每请求重算 {rec['p95_ms']}ms、"
+                f"缓存查表 {hit['p95_ms']}ms。",
+                "- cache_hit 阶段只包含缓存查找与计时记录，JSON 序列化在计时之外，"
+                "因此不用两者比值作为端到端加速倍数；用户实际响应请看第 2 节。",
+                "",
+            ]
+        md += [
+            "## 2. 客户端 keep-alive 端到端时延（参考）",
+            "",
+            "| 阶段 | 请求数 | P50(ms) | P95(ms) | 均值(ms) |",
+            "|---|---:|---:|---:|---:|",
+        ]
+        for p in result["client_phases"]:
+            md.append(f"| {p['phase']} | {p['n']} | {p['p50_ms']} | **{p['p95_ms']}** | {p['mean_ms']} |")
+        ca, cb = phase_a["p95_ms"], phase_b["p95_ms"]
+        e2e_ratio = round(ca / cb, 2) if cb > 0 else None
+        md += [
+            "",
+            f"- 复用连接的端到端 P95：A 重算路径 {ca}ms → B 缓存命中 {cb}ms"
+            + (f"（本机约 {e2e_ratio}×，含 HTTP 与序列化，仅作本机参考）。" if e2e_ratio else "。"),
+            "客户端数字包含本地回环 HTTP、uvicorn 调度与 JSON 序列化，单 worker 下仍有抖动，",
+            "**不能等同于服务端计算 P95，也不与离线打分耗时相加**。",
+            "",
+            "## 3. 打分矩阵单独微基准（仅量级分解）",
+            "",
+            f"- 独立进程内重复 {score_only['repeats']} 次 `score(R)`："
+            f"P50 {score_only['p50_ms']}ms / P95 {score_only['p95_ms']}ms。",
+            f"- 预热时整矩阵打分一次耗时 {stats.get('score_sec')}s，优化后该成本只在启动/物品池变更时发生。",
+            f"- 缓存命中 {stats.get('cache_hit')} 次 / 未命中（含 recompute、nocache）"
+            f"{stats.get('cache_miss')} 次。",
+            "",
+            "## 4. 口径与局限",
+            "",
+            "- recompute 与 cache_hit 均为单个推荐请求在服务端对应阶段的计时，可直接比较；",
+            "  batch 为 10 个用户的整批计时，按用户折算时需除以 10。",
+            "- 理由生成在默认 mock 后端为本地规则，未计入真实大模型网络延迟；接入在线模型后，",
+            "  未命中路径会额外包含模型调用耗时，缓存收益会更明显。",
+            "- 进一步降低端到端抖动可使用多 worker 与连接池，本报告不据此宣称端到端 P95 同比例下降。",
+            "",
+        ]
+        (out / "bench.md").write_text("\n".join(md), encoding="utf-8")
+        print("产物:", (out / "bench.json").relative_to(ROOT),
+              (out / "bench.md").relative_to(ROOT))
     finally:
         proc.terminate()
         try:

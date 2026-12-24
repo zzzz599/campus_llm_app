@@ -1,71 +1,80 @@
 {
-  "generated_at": "2026-12-22T20:48:23",
+  "generated_at": "2026-12-25T00:30:12",
   "env": {
     "python": "3.14.6",
     "platform": "Windows-11-10.0.26200-SP0"
   },
-  "server_stats": {
-    "users": 320,
-    "items": 60,
-    "interactions": 5290,
-    "llm_backend": "mock",
-    "llm_model": "mock-rule",
-    "warm_sec": 0.01,
-    "score_sec": 0.0007,
-    "cache_size": 50,
-    "cache_hit": 430,
-    "cache_miss": 250,
-    "timing_p50_ms": 0.053,
-    "timing_p95_ms": 0.114,
-    "timing_n": 500
+  "method": {
+    "client": "http.client keep-alive 复用连接",
+    "server_timing": "请求内 perf_counter，按 stage 分组，见 /api/stats",
+    "warning": "客户端端到端 P95 含 HTTP/序列化/回环，不与服务端阶段 P95 相加或混用"
   },
-  "phases": [
+  "client_phases": [
     {
-      "phase": "A_nocache(优化前等价)",
+      "phase": "A_recompute(每请求重算打分)",
       "n": 200,
-      "p50_ms": 14.104,
-      "p95_ms": 16.081,
-      "mean_ms": 9.618,
-      "max_ms": 26.536,
-      "min_ms": 0.848,
-      "first_recommend_items": 10
+      "p50_ms": 1.549,
+      "p95_ms": 2.017,
+      "mean_ms": 1.585,
+      "max_ms": 2.908,
+      "min_ms": 1.251,
+      "first_items": 10
     },
     {
-      "phase": "B_cache(优化后)",
+      "phase": "B_cache_hit(结果缓存命中)",
       "n": 200,
-      "p50_ms": 1.049,
-      "p95_ms": 17.643,
-      "mean_ms": 3.645,
-      "max_ms": 26.822,
-      "min_ms": 0.949,
-      "first_recommend_items": 10
+      "p50_ms": 0.852,
+      "p95_ms": 1.078,
+      "mean_ms": 0.868,
+      "max_ms": 1.361,
+      "min_ms": 0.622,
+      "first_items": 10
     },
     {
-      "phase": "C_batch(10用户/请求)",
+      "phase": "C_batch(10个未缓存用户/请求)",
       "n": 20,
-      "p50_ms": 1.005,
-      "p95_ms": 2.645,
-      "mean_ms": 2.369,
-      "max_ms": 26.569,
-      "min_ms": 0.931,
-      "first_recommend_items": null
+      "p50_ms": 2.386,
+      "p95_ms": 2.934,
+      "mean_ms": 2.453,
+      "max_ms": 3.162,
+      "min_ms": 2.193,
+      "first_items": 2
     }
   ],
-  "speedup_p95": 0.91,
-  "speedup_batch_p95": 6.08,
-  "cold_first_p95_ms": 15.907,
-  "breakdown": {
-    "score_sec_预热一次": 0.0007,
-    "服务端计时样本数": 500,
-    "服务端P95_ms": 0.114,
-    "缓存命中": 430,
-    "缓存未命中": 250,
-    "服务端分解": {
-      "score_per_request_p50_ms": 0.368,
-      "score_per_request_p95_ms": 0.389,
-      "filter_reason_p95_ms": 0.114,
-      "cache_hit_p95_ms": 0.114,
-      "note": "优化前每条请求 = score(R) + 过滤/理由；优化后 score 只在预热算一次，命中缓存只剩过滤/理由（0.1ms 量级）"
+  "server_stages": {
+    "recompute": {
+      "n": 240,
+      "p50_ms": 0.583,
+      "p95_ms": 0.879
+    },
+    "compute": {
+      "n": 40,
+      "p50_ms": 0.225,
+      "p95_ms": 0.3
+    },
+    "cache_hit": {
+      "n": 200,
+      "p50_ms": 0.001,
+      "p95_ms": 0.001
+    },
+    "batch": {
+      "n": 20,
+      "p50_ms": 1.452,
+      "p95_ms": 1.805
     }
-  }
+  },
+  "cache": {
+    "hit": 200,
+    "miss": 440
+  },
+  "score_only_microbench": {
+    "repeats": 200,
+    "p50_ms": 0.39,
+    "p95_ms": 0.504
+  },
+  "warm": {
+    "score_sec": 0.0009,
+    "warm_sec": 0.01
+  },
+  "speedup_server_p95_recompute_vs_cache": 879.0
 }
