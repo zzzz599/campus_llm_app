@@ -209,7 +209,8 @@ def exp_lr_grid(cfg: dict, log) -> dict:
                      "macro_f1_mean": round(mean, 4),
                      "macro_f1_std": round(std, 4), "n_runs": len(scores)})
         log(f"C={C:<8} l2={l2:<10.4f} lr={lr_eff:<8.4f} macro_f1={mean:.4f}±{std:.4f}")
-        # 每组 C 各留一条全量训练收敛曲线（只看 loss 是否单调下降）
+        # 每组 C 各留一条全量训练损失曲线，用于观察总体下降与轻微振荡；
+        # 注意记录口径为“更新前预测的交叉熵 + 更新后权重的 L2”，不保证逐轮严格单调
         full = SV.LogisticRegression(lr=lr_eff, epochs=epochs, l2=l2, log_every=1).fit(X, y)
         curves.append((C, full.history_))
 
