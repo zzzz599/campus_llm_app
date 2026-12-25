@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/zzzz599/campus_llm_app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zzzz599/campus_llm_app/actions/workflows/ci.yml)
 
-本仓库为人工智能课程综合项目成果，主题为面向校园社群的大模型推荐与内容审核平台。`ml/`、`app/`、`data/`、`scripts/gen_data.py` 为教师给定基线，目录结构与文件名称保持原样；`configs/`、`runs/`、`reports/`、`docs/`、`tools/` 为本组新增内容。
+本仓库为人工智能课程综合项目成果，主题为面向校园社群的大模型推荐与内容审核平台。`ml/`、`app/`、`data/`、`scripts/gen_data.py` 来源于教师给定基线，目录结构与文件名称保持不变；其中按任务书要求修正的“注释与实现不一致”问题逐条记录在 `docs/06_注释不一致记录表.md`，其余功能、实验与测试改动均可在 Git 提交历史中追溯。`configs/`、`runs/`、`reports/`、`docs/`、`tools/` 为本组新增内容。
 
 ---
 
