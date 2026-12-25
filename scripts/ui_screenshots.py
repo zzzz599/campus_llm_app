@@ -54,8 +54,11 @@ async def run(base_url: str) -> None:
         await page.fill("#uid", "u0001")
         await identity_sec.get_by_role("button", name="进入社群").click()
         await page.wait_for_selector("#recs .card")
+        # u0001 候选已读满，走热门补位；同时等待结构化依据行 .evline 渲染完成。
         await page.wait_for_function(
-            "document.querySelector('#recs').innerText.includes('全站热门')"
+            "(() => { const b = document.querySelector('#recs');"
+            "return b && b.querySelectorAll('.evline').length > 0 &&"
+            " b.innerText.includes('热门'); })()"
         )
         await save(rec_sec, "01_login_fallback.png")
 
@@ -81,8 +84,11 @@ async def run(base_url: str) -> None:
         # 02 未读满用户：个性化推荐
         await page.fill("#uid", "u0012")
         await identity_sec.get_by_role("button", name="进入社群").click()
+        # u0012 以物品协同过滤近邻为主，依据行展示“相似度”。
         await page.wait_for_function(
-            "document.querySelector('#recs').innerText.includes('关注方向相近')"
+            "(() => { const b = document.querySelector('#recs');"
+            "return b && b.querySelectorAll('.evline').length > 0 &&"
+            " b.innerText.includes('相似度'); })()"
         )
         await save(rec_sec, "02_personalized.png")
 

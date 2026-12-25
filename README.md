@@ -22,7 +22,15 @@ python ml/train.py --all --out runs/baseline_repro    # 复现基线，结果写
 
 ## 二、运行环境
 
-运行只依赖 CPU，默认使用离线 `mock` 后端，不需要 GPU、网络或模型权重。仓库不提交虚拟环境；建议使用独立 conda 环境安装依赖，不要改动系统解释器：
+运行只依赖 CPU，默认使用离线 `mock` 规则后端，不需要 GPU、网络或模型权重。
+
+> **大模型口径：** 验收中的 Accuracy 0.87、Macro-F1 0.8618、证据回溯 200/200 等均为 `mock`
+> 离线规则后端在固定样本上的结果，**不是 Qwen 等在线大模型的成绩**；仓库未使用真实 API Key
+> 完成联网实测，不能表述为“已接入并验证真实大模型”。代码保留 OpenAI 兼容切换入口
+> （`LLM_BACKEND/LLM_BASE_URL/LLM_MODEL/LLM_API_KEY`），接入真实服务后需另行采样评测。
+> 重试与降级在正常 mock 路径下触发次数为 0，相关行为由构造非法输出的异常单元测试覆盖。
+
+仓库不提交虚拟环境；建议使用独立 conda 环境安装依赖，不要改动系统解释器：
 
 ```powershell
 conda create -n campus_rec python=3.11 -y
@@ -32,7 +40,7 @@ python -m pip install -r requirements-dev.txt
 
 每次运行前先执行 `conda activate campus_rec`。`requirements.txt` 是服务与训练所需的最小运行依赖；`requirements-dev.txt` 额外包含测试与曲线绘制依赖。界面自动化测试优先调用系统已安装的 Edge，其次使用 Playwright 自带 Chromium，两者都不可用时浏览器用例自动跳过；需要使用自带 Chromium 时，再安装 `playwright` 并执行 `python -m playwright install chromium`。
 
-上述依赖版本以各文件中的下限为准。本次仓库验收使用 Python 3.14.6 + NumPy 2.4.6 的已有 Anaconda 环境完成，`pytest` 的 27 项测试全部通过；CI 在 Python 3.11 与 3.12 两个版本上执行同一套测试。
+上述依赖版本以各文件中的下限为准。本次仓库验收使用 Python 3.14.6 + NumPy 2.4.6 的已有 Anaconda 环境完成，`pytest` 的 36 项测试全部通过；CI 在 Python 3.11 与 3.12 两个版本上执行同一套测试。
 
 ---
 
@@ -64,6 +72,21 @@ python app/main.py                         # 访问 http://127.0.0.1:8000
 python scripts/smoke_test.py
 ```
 
+### 运行时数据限制与演示闭环
+
+服务是**单机内存原型**：运行时新发布的物品、审核记录、推荐缓存与计时样本只保存在进程内存
+（`app/main.py` 的 `ENGINE`），重启即清空，不回写 `data/*.csv`，也没有数据库，不能称为
+带持久化存储的生产系统。字段与 `selection_count` 口径见 [docs/02_模块图.md](docs/02_模块图.md)。
+
+课堂演示建议按下面的真实链路操作（推荐接口使用默认 `k=10`，含 2 个新鲜探索位）：
+
+1. **登录**：输入 `u0001` 进入；输入不存在的用户时显示错误态。
+2. **发布被拦截**：粘贴违规广告文本，页面展示“已拦截”、分类、置信度与命中证据，该内容不进入推荐池。
+3. **发布放行并进入推荐**：发布一条正常内容，审核通过后物品即时扩列、推荐缓存失效；重新请求推荐时，新内容以“新鲜”理由出现，证据中带 `basis=fresh`、`item_id` 与发布时间。
+4. **审核记录**：审核列表同时保留放行与拦截记录，证据片段可在原文回溯。
+
+界面截图可在启动服务后用 `python scripts/ui_screenshots.py` 在干净进程中重新生成到 `docs/screenshots/`。
+
 ---
 
 ## 五、运行单个实验
@@ -79,6 +102,13 @@ python scripts/repro.py --config configs\lr_grid.json
 ```
 
 `repro.py` 依次完成固定随机种子、保存本次配置、执行实验、写入 `metrics.json` 与 `log.txt` 四项工作。实验函数在该文件顶部的 `EXPERIMENTS` 中注册，新增实验按相同结构接入。已有配置文件可直接运行，例如 `python scripts/repro.py --config configs/lr_grid.json`；只有新增实验时才需要复制模板。
+
+### 选做拓展实验（与必做指标分开）
+
+以下两项为选做内容，独立脚本、独立产物与独立文档，**不计入四项必做实验成绩**，引用时不要与必做指标混写：
+
+- 推荐多样性：`python scripts/exp_diversity.py`，说明见 [docs/exp_diversity.md](docs/exp_diversity.md)，产物在 `runs/diversity/`。
+- 审核对抗鲁棒性：`python scripts/exp_adversarial_audit.py`，说明见 [docs/exp_adversarial_audit.md](docs/exp_adversarial_audit.md)，产物在 `runs/adversarial_audit/`。
 
 ---
 
