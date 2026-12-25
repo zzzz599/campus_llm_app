@@ -1,0 +1,49 @@
+{
+  "exp_id": "diversity",
+  "seed": 42,
+  "k": 10,
+  "generated_at": "2026-12-25T13:08:30",
+  "n_users_total": 320,
+  "n_eval_users": 317,
+  "n_items": 60,
+  "n_categories": 5,
+  "protocol": "按用户 8:2 留出；仅评估留出正例用户；候选排除训练已交互；random 仅作多样性参照上界，不是可上线策略。",
+  "strategies": {
+    "popular": {
+      "users_with_full_k": 317,
+      "avg_list_size": 10.0,
+      "coverage": 0.9,
+      "distinct_categories": 2.8549,
+      "category_entropy_bits": 1.3075,
+      "category_entropy_norm": 0.5631,
+      "ild": 0.5759,
+      "novelty_self_info": 5.633,
+      "precision_at_k": 0.1287,
+      "recall_at_k": 0.4206
+    },
+    "itemknn": {
+      "users_with_full_k": 317,
+      "avg_list_size": 10.0,
+      "coverage": 1.0,
+      "distinct_categories": 2.6562,
+      "category_entropy_bits": 1.1831,
+      "category_entropy_norm": 0.5095,
+      "ild": 0.5058,
+      "novelty_self_info": 5.8465,
+      "precision_at_k": 0.2174,
+      "recall_at_k": 0.7103
+    },
+    "random": {
+      "users_with_full_k": 317,
+      "avg_list_size": 10.0,
+      "coverage": 1.0,
+      "distinct_categories": 4.4101,
+      "category_entropy_bits": 1.9654,
+      "category_entropy_norm": 0.8464,
+      "ild": 0.6225,
+      "novelty_self_info": 5.9547,
+      "precision_at_k": 0.1107,
+      "recall_at_k": 0.3619
+    }
+  }
+}

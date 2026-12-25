@@ -14,14 +14,16 @@
       "default": "mock",
       "fallback_chain": [
         "mock"
-      ]
+      ],
+      "scope_note": "默认 mock 为离线规则替身，0.87/0.8618 是规则器在给定 200 条样本上的结果，不代表真实在线大模型准确率"
     },
     "retry": {
       "max_attempts": 3,
+      "backoff_type": "linear",
       "backoff_sec": [
-        0.5,
-        1.0,
-        2.0
+        0.2,
+        0.4,
+        0.6
       ],
       "on_fail": "fallback_to_mock"
     },
@@ -33,7 +35,7 @@
           "span": "原文中的连续子串（必须能在原文 index 找到，找不到即判失败）",
           "start": "int 起止下标",
           "end": "int",
-          "reason": "为什么这段能支撑该标签"
+          "reason": "证据来源：命中线索 / normal 表态 / 词表未命中回退首段"
         }
       ],
       "model": "实际调用的后端名",
@@ -48,16 +50,16 @@
       ]
     },
     "must_record": [
-      "Accuracy / Macro-F1 / 证据可回溯条数（基线 0.825 / 0.8091 / 96/200）",
+      "Accuracy / Macro-F1 / 证据可回溯条数（修复前 0.825 / 0.8091 / 96/200）",
       "修复前后证据抽取的可回溯率对比",
-      "解析失败重试与离线降级的触发次数（日志里数）"
+      "区分违规命中片段、normal 表态片段与首段回退片段，不把字符串可回溯等同于违规证据充分",
+      "解析失败重试与离线降级的触发次数（mock 正常路径为 0，异常路径由单元测试覆盖）"
     ]
   },
   "config_file": "llm_audit.json",
   "env": {
     "python": "3.14.6",
     "platform": "Windows-11-10.0.26200-SP0",
-    "cwd": "C:\\Users\\1\\Doubao\\chats\\2026-12-22\\new-chat\\campus_llm_app",
     "numpy": "2.4.6",
     "pandas": "3.0.6",
     "sklearn": "1.9.0",

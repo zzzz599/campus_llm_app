@@ -4,8 +4,8 @@
   "seed": 42,
   "status": "ok",
   "error": null,
-  "elapsed_sec": 8.655,
-  "finished_at": "2026-12-22T20:46:31",
+  "elapsed_sec": 8.926,
+  "finished_at": "2026-12-25T13:13:11",
   "metrics": {
     "summary": {
       "baseline_socialmf": {
@@ -54,6 +54,8 @@
       }
     },
     "cold_users": 20,
-    "protocol": "20 用户交互置零、只留社交边；同 seed 重复 5 次报均值±标准差；P@10 在留出集上算"
+    "protocol": "强制全冷协议：每轮随机选 20 个用户，将其训练交互全部置零、只保留社交边；同 seed 重复 5 次（42-46）报均值±样本标准差；P@10 在这些用户的留出测试集上计算。",
+    "natural_cold_reference": "另一套是自然冷启动协议：不人为清零，按训练交互数<3 识别冷用户，见 reports/recommend.json 的 cold_p@10（其中 socialmf=0.01、itemknn=0.045，cold_users=20）。两套协议人群与处理不同，数值不可直接互换。",
+    "itemknn_zero_history_note": "强制清零后冷用户没有任何交互，ItemKNN 对这些用户的打分恒为 0，baseline_itemknn_warm 实际退化为按物品编号的固定列表，其 P@10=0.043 只反映该固定列表与留出集的偶然重合，不能解释为温启动协同过滤的推荐效果；温启动 ItemKNN 水平应参考未清零的全用户 P@10（reports/recommend.json 为 0.2153）。"
   }
 }

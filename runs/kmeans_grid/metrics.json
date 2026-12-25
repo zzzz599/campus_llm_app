@@ -4,108 +4,120 @@
   "seed": 42,
   "status": "ok",
   "error": null,
-  "elapsed_sec": 0.815,
-  "finished_at": "2026-12-22T20:46:02",
+  "elapsed_sec": 0.905,
+  "finished_at": "2026-12-25T13:05:26",
   "metrics": {
     "grid": [
       {
         "k": 2,
-        "silhouette_mean": 0.2396,
-        "silhouette_std": 0.0123,
-        "inertia_mean": 744.9
+        "silhouette_mean": 0.2485,
+        "silhouette_std": 0.069,
+        "inertia_mean": 1002.1
       },
       {
         "k": 3,
-        "silhouette_mean": 0.2954,
-        "silhouette_std": 0.0027,
-        "inertia_mean": 540.6
+        "silhouette_mean": 0.26,
+        "silhouette_std": 0.0273,
+        "inertia_mean": 816.6
       },
       {
         "k": 4,
-        "silhouette_mean": 0.2866,
-        "silhouette_std": 0.0238,
-        "inertia_mean": 431.6
+        "silhouette_mean": 0.2989,
+        "silhouette_std": 0.0029,
+        "inertia_mean": 644.8
       },
       {
         "k": 5,
-        "silhouette_mean": 0.2858,
-        "silhouette_std": 0.0159,
-        "inertia_mean": 363.6
+        "silhouette_mean": 0.2819,
+        "silhouette_std": 0.0106,
+        "inertia_mean": 566.6
       },
       {
         "k": 6,
-        "silhouette_mean": 0.2892,
-        "silhouette_std": 0.0199,
-        "inertia_mean": 312.6
+        "silhouette_mean": 0.2826,
+        "silhouette_std": 0.0173,
+        "inertia_mean": 509.1
       },
       {
         "k": 7,
-        "silhouette_mean": 0.3076,
-        "silhouette_std": 0.0126,
-        "inertia_mean": 264.8
+        "silhouette_mean": 0.2742,
+        "silhouette_std": 0.0079,
+        "inertia_mean": 456.4
       },
       {
         "k": 8,
-        "silhouette_mean": 0.295,
-        "silhouette_std": 0.0179,
-        "inertia_mean": 247.1
+        "silhouette_mean": 0.2851,
+        "silhouette_std": 0.0104,
+        "inertia_mean": 409.4
       },
       {
         "k": 9,
-        "silhouette_mean": 0.2831,
-        "silhouette_std": 0.007,
-        "inertia_mean": 221.2
+        "silhouette_mean": 0.2742,
+        "silhouette_std": 0.0157,
+        "inertia_mean": 381.1
       },
       {
         "k": 10,
-        "silhouette_mean": 0.2838,
-        "silhouette_std": 0.0115,
-        "inertia_mean": 206.3
+        "silhouette_mean": 0.2901,
+        "silhouette_std": 0.0171,
+        "inertia_mean": 342.2
       }
     ],
     "best": {
-      "k": 7,
-      "silhouette_mean": 0.3076,
-      "silhouette_std": 0.0126,
-      "inertia_mean": 264.8
+      "k": 4,
+      "silhouette_mean": 0.2989,
+      "silhouette_std": 0.0029,
+      "inertia_mean": 644.8
     },
     "chosen": {
-      "k": 3,
-      "silhouette_mean": 0.2954,
-      "silhouette_std": 0.0027,
-      "inertia_mean": 540.6
+      "k": 4,
+      "silhouette_mean": 0.2989,
+      "silhouette_std": 0.0029,
+      "inertia_mean": 644.8
     },
     "features": [
       "active_degree",
       "avg_dwell",
       "evening_ratio",
-      "device_pc_ratio"
+      "device_web_ratio"
     ],
     "chosen_k_sizes": {
-      "0": 88,
-      "1": 94,
-      "2": 138
+      "0": 111,
+      "1": 52,
+      "2": 91,
+      "3": 66
     },
     "chosen_k_centroids_raw": {
       "0": {
-        "active_degree": 8.42,
-        "avg_dwell": 158.804,
-        "evening_ratio": 0.451,
-        "device_pc_ratio": 0.0
+        "active_degree": 12.91,
+        "avg_dwell": 157.526,
+        "evening_ratio": 0.261,
+        "device_web_ratio": 1.0
       },
       "1": {
-        "active_degree": 34.372,
-        "avg_dwell": 154.132,
-        "evening_ratio": 0.254,
-        "device_pc_ratio": 0.0
+        "active_degree": 42.154,
+        "avg_dwell": 148.79,
+        "evening_ratio": 0.241,
+        "device_web_ratio": 0.25
       },
       "2": {
-        "active_degree": 9.551,
-        "avg_dwell": 149.296,
-        "evening_ratio": 0.138,
-        "device_pc_ratio": 0.0
+        "active_degree": 10.198,
+        "avg_dwell": 140.188,
+        "evening_ratio": 0.141,
+        "device_web_ratio": 0.011
+      },
+      "3": {
+        "active_degree": 11.167,
+        "avg_dwell": 167.977,
+        "evening_ratio": 0.428,
+        "device_web_ratio": 0.015
       }
     },
-    "note": "D1 无评分字段，avg_score 用平均停留时长 avg_dwell 代替"
+    "convergence_seed": 42,
+    "curves": {
+      "silhouette": "curve_silhouette.csv",
+      "convergence": "curve_convergence.csv"
+    },
+    "note": "4 维为 active_degree/avg_dwell/evening_ratio/device_web_ratio；D1 无评分字段，停留维度使用 avg_dwell，设备维度按真实取值 web 统计"
   }
 }

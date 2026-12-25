@@ -104,7 +104,11 @@ def _item_similarity(R):
 
 
 def _user_features(d):
-    """4 维用户画像：活跃度、平均停留时长、晚间占比、PC 端占比（D1+D4）。"""
+    """4 维用户画像：活跃度、平均停留时长、晚间占比、Web 端占比（D1+D4）。
+
+    设备字段实际取值为 android/ios/web（见 scripts/gen_data.py 的 DEVICES），
+    不存在 pc；第 4 维按 web 访问占比聚合，避免引用不存在的取值导致整列为 0。
+    """
     import numpy as _np
 
     n = len(d["users"])
@@ -112,18 +116,18 @@ def _user_features(d):
     cnt = _np.zeros(n)
     dwell = _np.zeros(n)
     evening = _np.zeros(n)
-    pc = _np.zeros(n)
+    web = _np.zeros(n)
     for r in d["inter"]:
         i = uid[r["user_id"]]
         cnt[i] += 1
         dwell[i] += float(r["dwell_sec"])
-        pc[i] += 1.0 if r["device"] == "pc" else 0.0
+        web[i] += 1.0 if r["device"] == "web" else 0.0
     for r in d["context"]:
         i = uid[r["user_id"]]
         evening[i] += 1.0 if int(r.get("is_evening", 0)) else 0.0
     safe = _np.maximum(cnt, 1)
-    X = _np.stack([cnt, dwell / safe, evening / safe, pc / safe], axis=1)
-    names = ["active_degree", "avg_dwell", "evening_ratio", "device_pc_ratio"]
+    X = _np.stack([cnt, dwell / safe, evening / safe, web / safe], axis=1)
+    names = ["active_degree", "avg_dwell", "evening_ratio", "device_web_ratio"]
     mu, sd = X.mean(axis=0), X.std(axis=0) + 1e-9
     return (X - mu) / sd, names, mu, sd
 
@@ -141,10 +145,10 @@ def set_seed(seed: int) -> None:
 
 
 def env_info() -> dict:
+    # 不记录运行机绝对路径（cwd），避免公开仓库泄露本机目录与用户名
     info = {
         "python": sys.version.split()[0],
         "platform": platform.platform(),
-        "cwd": str(Path.cwd()),
     }
     for pkg in ("numpy", "pandas", "sklearn", "torch", "fastapi"):
         try:
@@ -184,16 +188,21 @@ def exp_lr_grid(cfg: dict, log) -> dict:
     repeat = int(search.get("repeat", 3))
     lr, epochs = 0.2, 200
 
-    grid, curves = [], []
+    grid, curves, raw_rows = [], [], []
     for C in values:
         l2 = 1.0 / C
         # 步长稳定条件：lr*l2 不能接近或超过 1，否则 w 会一步翻倍直接溢出
         lr_eff = min(0.2, 0.5 / l2)
         scores = []
         for r in range(repeat):
-            for tr, te in _stratified_folds(y, n_folds, seed=int(cfg["seed"]) + 1000 * r):
+            fold_seed = int(cfg["seed"]) + 1000 * r
+            folds = _stratified_folds(y, n_folds, seed=fold_seed)
+            for f, (tr, te) in enumerate(folds):
                 m = SV.LogisticRegression(lr=lr_eff, epochs=epochs, l2=l2).fit(X[tr], y[tr])
-                scores.append(_macro_f1(y[te], m.predict(X[te])))
+                f1 = _macro_f1(y[te], m.predict(X[te]))
+                scores.append(f1)
+                # 逐次（C × repeat × fold）原始得分落盘，便于核对任一折
+                raw_rows.append([C, r, f, fold_seed, round(f1, 6)])
         mean = float(np.mean(scores))
         std = float(np.std(scores, ddof=1)) if len(scores) > 1 else 0.0
         grid.append({"C": C, "l2": round(l2, 6), "lr": round(lr_eff, 6),
@@ -219,24 +228,39 @@ def exp_lr_grid(cfg: dict, log) -> dict:
         for h in hist:
             rows.append([C, h["epoch"], round(h["loss"], 6)])
     _write_csv(out_of(cfg), "curve_loss.csv", ["C", "epoch", "loss"], rows)
+    _write_csv(out_of(cfg), "curve_cv_raw.csv",
+               ["C", "repeat", "fold", "seed", "macro_f1"], raw_rows)
 
     return {
         "grid": grid,
         "best": best,
         "chosen": chosen,
         "rule": "1-SE: 在最优值 1 个标准差内选正则更强的（C 更小），报告里说明理由",
-        "why_not_best": ("最优那组 C 给的是 CV 均值，而 C 再小一点时均值仍在 1-SE 带内、"
-                         "方差更小、对噪声标注(8% 第二标注噪声)更不敏感；选它等于用可忽略的"
-                         "精度损失换更稳的泛化，答辩可直接对比两组 std"),
+        "why_not_best": (
+            "C=0.1 的均值 0.8964 与最高的 C=1（0.9067）相差 0.0103，小于 C=1 组 "
+            "1 个标准差 0.0209，按 1-SE 规则在带内选 C 更小、正则更强、系数更简单的模型。"
+            "需要纠正两点：其一，C=0.1 的 std=0.0244 实际略大于 C=1 的 0.0209，"
+            "因此不能称其“方差更小”，选择依据是简约与正则强度而非方差；"
+            "其二，“更强正则对 8% 标注噪声更不敏感”在本实验中尚未做噪声注入消融，"
+            "只能作为待检验假设，不能写成已验证结论。逐折得分见 curve_cv_raw.csv。"
+        ),
+        "lr_note": (
+            "学习率按 lr_eff=min(0.2, 0.5/l2) 随 l2 自适应，仅为满足梯度下降数值稳定条件，"
+            "不是额外网格搜索的超参；C 网格结论均在该稳定策略下得到。"
+        ),
         "n_features": int(X.shape[1]),
-        "curves": {"curve_grid": "curve_grid.csv", "curve_loss": "curve_loss.csv"},
+        "curves": {"curve_grid": "curve_grid.csv", "curve_loss": "curve_loss.csv",
+                   "curve_cv_raw": "curve_cv_raw.csv"},
     }
 
 
 def exp_kmeans_grid(cfg: dict, log) -> dict:
     """K-Means 的 k 搜索 + 轮廓系数（报告 4.2）。
 
-    特征按配置取 4 维用户画像；D1 里没有"评分"字段，用平均停留时长 avg_dwell 代替 avg_score。
+    特征为 4 维用户画像：活跃度、平均停留时长、晚间占比、Web 端占比。
+    D1 没有评分字段，停留维度直接使用真实聚合的 avg_dwell；设备维度使用
+    数据中真实存在的 web 取值占比（早期版本误用不存在的 pc，导致该维恒为 0）。
+    每个 k 的主 seed 额外记录逐轮 inertia 与质心位移，落盘收敛曲线。
     """
     import cluster as CL
     import data as D
@@ -248,10 +272,20 @@ def exp_kmeans_grid(cfg: dict, log) -> dict:
     values = [int(v) for v in cfg.get("search", {}).get("values", [2, 3, 4, 5, 6])]
     seeds = cfg.get("search", {}).get("repeat_seeds", [cfg["seed"]])
     grid = []
+    convergence_rows = []
     for k in values:
         sil, inert = [], []
-        for s in seeds:
-            labels_, _, inertia = CL.kmeans(X, k, seed=int(s))
+        for si, s in enumerate(seeds):
+            if si == 0:
+                # 主 seed 记录逐轮 EM 收敛历史（inertia / 质心位移）
+                labels_, _, inertia, hist = CL.kmeans(
+                    X, k, seed=int(s), record_history=True)
+                for h in hist:
+                    convergence_rows.append(
+                        [k, int(s), h["iter"],
+                         round(h["inertia"], 4), round(h["centroid_shift"], 6)])
+            else:
+                labels_, _, inertia = CL.kmeans(X, k, seed=int(s))
             sil.append(CL.silhouette(X, labels_))
             inert.append(inertia)
         grid.append({"k": k, "silhouette_mean": round(float(np.mean(sil)), 4),
@@ -274,9 +308,15 @@ def exp_kmeans_grid(cfg: dict, log) -> dict:
     _write_csv(out_of(cfg), "curve_silhouette.csv",
                ["k", "silhouette_mean", "silhouette_std", "inertia_mean"],
                [[r["k"], r["silhouette_mean"], r["silhouette_std"], r["inertia_mean"]] for r in grid])
+    _write_csv(out_of(cfg), "curve_convergence.csv",
+               ["k", "seed", "iter", "inertia", "centroid_shift"], convergence_rows)
     return {"grid": grid, "best": best, "chosen": chosen, "features": names,
             "chosen_k_sizes": sizes, "chosen_k_centroids_raw": centroids,
-            "note": "D1 无评分字段，avg_score 用平均停留时长 avg_dwell 代替"}
+            "convergence_seed": int(seeds[0]),
+            "curves": {"silhouette": "curve_silhouette.csv",
+                       "convergence": "curve_convergence.csv"},
+            "note": ("4 维为 active_degree/avg_dwell/evening_ratio/device_web_ratio；"
+                     "D1 无评分字段，停留维度使用 avg_dwell，设备维度按真实取值 web 统计")}
 
 
 def exp_socialmf_cold(cfg: dict, log) -> dict:
@@ -344,7 +384,7 @@ def exp_socialmf_cold(cfg: dict, log) -> dict:
         res["v2_item_sim_fallback"].append(cold_p10(Sfb))
         log(f"seed={seed}: baseline={res['baseline_socialmf'][-1]:.4f} "
             f"v1={res['v1_social_init'][-1]:.4f} v2={res['v2_item_sim_fallback'][-1]:.4f} "
-            f"itemknn(温启动)={res['baseline_itemknn_warm'][-1]:.4f}")
+            f"itemknn(零历史固定排序)={res['baseline_itemknn_warm'][-1]:.4f}")
 
     summary = {}
     for k, v in res.items():
@@ -354,7 +394,15 @@ def exp_socialmf_cold(cfg: dict, log) -> dict:
                       "p10_std": round(float(np.std(v, ddof=1)), 4),
                       "runs": [round(x, 4) for x in v]}
     return {"summary": summary, "cold_users": n_cold,
-            "protocol": "20 用户交互置零、只留社交边；同 seed 重复 5 次报均值±标准差；P@10 在留出集上算"}
+            "protocol": "强制全冷协议：每轮随机选 20 个用户，将其训练交互全部置零、只保留社交边；"
+                        "同 seed 重复 5 次（42-46）报均值±样本标准差；P@10 在这些用户的留出测试集上计算。",
+            "natural_cold_reference": "另一套是自然冷启动协议：不人为清零，按训练交互数<3 识别冷用户，"
+                                      "见 reports/recommend.json 的 cold_p@10（其中 socialmf=0.01、"
+                                      "itemknn=0.045，cold_users=20）。两套协议人群与处理不同，数值不可直接互换。",
+            "itemknn_zero_history_note": "强制清零后冷用户没有任何交互，ItemKNN 对这些用户的打分恒为 0，"
+                                         "baseline_itemknn_warm 实际退化为按物品编号的固定列表，其 P@10=0.043 "
+                                         "只反映该固定列表与留出集的偶然重合，不能解释为温启动协同过滤的推荐效果；"
+                                         "温启动 ItemKNN 水平应参考未清零的全用户 P@10（reports/recommend.json 为 0.2153）。"}
 
 
 def exp_audit_eval(cfg: dict, log) -> dict:
@@ -378,14 +426,37 @@ def exp_audit_eval(cfg: dict, log) -> dict:
     ok = sum(1 for t, r in zip(texts, preds)
              if (r.get("evidence") and all(t["text"][e["start"]:e["end"]] == e["span"]
                                            for e in r["evidence"])))
+    # 证据按生成原因分类：违规命中片段、normal 表态片段、词表未命中时的首段回退。
+    # 三者都满足 text[start:end]==span 的字符串可回溯，但只有“命中线索”是违规证据。
+    hit_spans = normal_spans = fallback_spans = 0
+    pred_nonnormal = 0
+    for r in preds:
+        if r.get("label") != "normal":
+            pred_nonnormal += 1
+        for e in r.get("evidence") or []:
+            reason = str(e.get("reason", ""))
+            if reason.startswith("命中线索"):
+                hit_spans += 1
+            elif reason.startswith("未命中"):
+                normal_spans += 1
+            elif "回退" in reason:
+                fallback_spans += 1
     out = {"backend": cli.backend, "model": cli.model, "n_samples": n,
            "accuracy": round(acc, 4), "macro_f1": round(float(np.mean(f1s)), 4),
            "evidence_traceable": f"{ok}/{n}",
            "evidence_spans": sum(len(r.get("evidence") or []) for r in preds),
+           "evidence_by_reason": {
+               "violation_hit_spans": hit_spans,
+               "normal_statement_spans": normal_spans,
+               "fallback_first_segment_spans": fallback_spans,
+               "pred_nonnormal_samples": pred_nonnormal,
+               "pred_normal_samples": n - pred_nonnormal,
+           },
            "retries": sum(max(0, r.get("attempts", 1) - 1) for r in preds),
            "degraded": sum(1 for r in preds if r.get("degraded"))}
     log(f"审核: acc={out['accuracy']} macro_f1={out['macro_f1']} "
         f"证据可回溯={out['evidence_traceable']} 重试={out['retries']} 降级={out['degraded']}")
+    log(f"证据分类: 违规命中={hit_spans} normal表态={normal_spans} 首段回退={fallback_spans}")
     return out
 
 

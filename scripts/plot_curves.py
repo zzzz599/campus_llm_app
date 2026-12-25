@@ -135,10 +135,53 @@ def plot_kmeans() -> None:
     print("saved", out.relative_to(ROOT))
 
 
+def plot_kmeans_convergence() -> None:
+    """curve_convergence.csv -> curve_convergence.png：固定 k 的 EM 迭代收敛。"""
+    path = ROOT / "runs" / "kmeans_grid" / "curve_convergence.csv"
+    if not path.exists():
+        print("skip curve_convergence.png（缺少 curve_convergence.csv）")
+        return
+    rows = read_csv(path)
+    series: dict[int, list[tuple[int, float, float]]] = defaultdict(list)
+    for r in rows:
+        try:
+            series[int(r["k"])].append((
+                int(r["iter"]), float(r["inertia"]), float(r["centroid_shift"])))
+        except (ValueError, KeyError):
+            continue
+
+    ks = sorted(series)
+    cmap = plt.cm.viridis
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.6), dpi=150)
+    for idx, k in enumerate(ks):
+        pts = sorted(series[k])
+        iters = [p[0] for p in pts]
+        color = cmap(idx / max(1, len(ks) - 1))
+        ax1.plot(iters, [p[1] for p in pts], marker="o", ms=3, lw=1.3,
+                 color=color, label=f"k={k}")
+        ax2.plot(iters, [p[2] for p in pts], marker="o", ms=3, lw=1.3,
+                 color=color, label=f"k={k}")
+    ax1.set_xlabel("EM 迭代轮数")
+    ax1.set_ylabel("inertia（簇内平方和）")
+    ax1.set_title("K-Means 逐轮 inertia 收敛（主 seed）")
+    ax1.grid(alpha=0.3)
+    ax2.set_xlabel("EM 迭代轮数")
+    ax2.set_ylabel("质心位移  $\\|C_t-C_{t-1}\\|$")
+    ax2.set_title("每轮质心更新幅度")
+    ax2.grid(alpha=0.3)
+    ax1.legend(fontsize=7, ncol=2)
+    fig.tight_layout()
+    out = path.with_name("curve_convergence.png")
+    fig.savefig(out)
+    plt.close(fig)
+    print("saved", out.relative_to(ROOT))
+
+
 def main() -> None:
     plot_lr_loss()
     plot_lr_grid()
     plot_kmeans()
+    plot_kmeans_convergence()
 
 
 if __name__ == "__main__":

@@ -4,8 +4,8 @@
   "seed": 42,
   "status": "ok",
   "error": null,
-  "elapsed_sec": 0.035,
-  "finished_at": "2026-12-23T17:53:32",
+  "elapsed_sec": 0.032,
+  "finished_at": "2026-12-25T13:06:23",
   "metrics": {
     "backend": "mock",
     "model": "mock-rule",
@@ -14,6 +14,13 @@
     "macro_f1": 0.8618,
     "evidence_traceable": "200/200",
     "evidence_spans": 200,
+    "evidence_by_reason": {
+      "violation_hit_spans": 124,
+      "normal_statement_spans": 76,
+      "fallback_first_segment_spans": 0,
+      "pred_nonnormal_samples": 124,
+      "pred_normal_samples": 76
+    },
     "retries": 0,
     "degraded": 0
   }

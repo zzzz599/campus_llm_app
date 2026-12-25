@@ -169,7 +169,7 @@ class LLMClient:
                         "attempts": attempt}
             except (ValueError, KeyError, TypeError) as e:
                 last_err = e
-                time.sleep(0.2 * attempt)      # 指数退避，避免连续打满后端
+                time.sleep(0.2 * attempt)      # 线性递增等待 0.2/0.4/0.6s，避免连续打满后端
 
         label = _rule_label(text)
         return {"label": label, "confidence": 0.0,

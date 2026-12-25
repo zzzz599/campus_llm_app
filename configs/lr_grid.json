@@ -3,7 +3,11 @@
   "module": "supervised_lr",
   "desc": "第 6-8 天：逻辑回归 L2 网格搜索（对应报告 4.1）",
   "seed": 42,
-  "dataset": { "name": "D1", "path": "data/d1_interactions.csv" },
+  "dataset": {
+    "name": "D2",
+    "path": "data/texts.csv",
+    "task": "四分类文本审核（normal/ad/abuse/privacy），特征为一元加相邻二元词袋"
+  },
   "search": {
     "method": "grid",
     "param": "C",
@@ -13,8 +17,9 @@
     "repeat": 3
   },
   "must_record": [
-    "每组 C 的 macro_f1 均值与标准差",
-    "收敛曲线（横轴 log10(C)，纵轴 macro_f1）",
-    "最终选择的一组 + 为什么不是指标最高那组"
+    "每组 C 的 macro_f1 均值与标准差（curve_grid.csv）",
+    "C × repeat × fold 逐次原始得分（curve_cv_raw.csv）",
+    "每组 C 的训练损失收敛曲线（curve_loss.csv）",
+    "最终选择的一组 + 按 1-SE 规则说明为什么不是均值最高那组"
   ]
 }

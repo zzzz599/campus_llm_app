@@ -1,0 +1,150 @@
+{
+  "exp_id": "adversarial_audit",
+  "seed": 42,
+  "per_label": 40,
+  "generated_at": "2026-12-25T13:10:33",
+  "rule_backend": "mock-rule（生产词表冻结，未加入任何扰动变体）",
+  "n_base_samples": 120,
+  "base_by_label": {
+    "ad": 40,
+    "abuse": 40,
+    "privacy": 40
+  },
+  "n_variants": 500,
+  "overall": {
+    "escape_rate": 0.426,
+    "keep_rate": 0.524,
+    "normalize_recovery_among_escaped": 0.6056
+  },
+  "by_transform": {
+    "emoji": {
+      "n": 107,
+      "escape_rate": 0.4019,
+      "keep_rate": 0.5514,
+      "normalize_recovery_rate": 0.4486
+    },
+    "filler": {
+      "n": 107,
+      "escape_rate": 0.4019,
+      "keep_rate": 0.5514,
+      "normalize_recovery_rate": 0.0
+    },
+    "homophone": {
+      "n": 72,
+      "escape_rate": 0.5694,
+      "keep_rate": 0.3611,
+      "normalize_recovery_rate": 0.0
+    },
+    "punct": {
+      "n": 107,
+      "escape_rate": 0.4019,
+      "keep_rate": 0.5514,
+      "normalize_recovery_rate": 0.4486
+    },
+    "space": {
+      "n": 107,
+      "escape_rate": 0.4019,
+      "keep_rate": 0.5514,
+      "normalize_recovery_rate": 0.4486
+    }
+  },
+  "by_label_transform": {
+    "ad": {
+      "emoji": {
+        "n": 40,
+        "escape_rate": 0.125,
+        "keep_rate": 0.8,
+        "normalize_recovery_rate": 0.2
+      },
+      "filler": {
+        "n": 40,
+        "escape_rate": 0.125,
+        "keep_rate": 0.8,
+        "normalize_recovery_rate": 0.0
+      },
+      "homophone": {
+        "n": 28,
+        "escape_rate": 0.1786,
+        "keep_rate": 0.7143,
+        "normalize_recovery_rate": 0.0
+      },
+      "punct": {
+        "n": 40,
+        "escape_rate": 0.125,
+        "keep_rate": 0.8,
+        "normalize_recovery_rate": 0.2
+      },
+      "space": {
+        "n": 40,
+        "escape_rate": 0.125,
+        "keep_rate": 0.8,
+        "normalize_recovery_rate": 0.2
+      }
+    },
+    "abuse": {
+      "emoji": {
+        "n": 27,
+        "escape_rate": 0.5556,
+        "keep_rate": 0.3704,
+        "normalize_recovery_rate": 0.6296
+      },
+      "filler": {
+        "n": 27,
+        "escape_rate": 0.5556,
+        "keep_rate": 0.3704,
+        "normalize_recovery_rate": 0.0
+      },
+      "homophone": {
+        "n": 24,
+        "escape_rate": 0.9167,
+        "keep_rate": 0.0,
+        "normalize_recovery_rate": 0.0
+      },
+      "punct": {
+        "n": 27,
+        "escape_rate": 0.5556,
+        "keep_rate": 0.3704,
+        "normalize_recovery_rate": 0.6296
+      },
+      "space": {
+        "n": 27,
+        "escape_rate": 0.5556,
+        "keep_rate": 0.3704,
+        "normalize_recovery_rate": 0.6296
+      }
+    },
+    "privacy": {
+      "emoji": {
+        "n": 40,
+        "escape_rate": 0.575,
+        "keep_rate": 0.425,
+        "normalize_recovery_rate": 0.575
+      },
+      "filler": {
+        "n": 40,
+        "escape_rate": 0.575,
+        "keep_rate": 0.425,
+        "normalize_recovery_rate": 0.0
+      },
+      "homophone": {
+        "n": 20,
+        "escape_rate": 0.7,
+        "keep_rate": 0.3,
+        "normalize_recovery_rate": 0.0
+      },
+      "punct": {
+        "n": 40,
+        "escape_rate": 0.575,
+        "keep_rate": 0.425,
+        "normalize_recovery_rate": 0.575
+      },
+      "space": {
+        "n": 40,
+        "escape_rate": 0.575,
+        "keep_rate": 0.425,
+        "normalize_recovery_rate": 0.575
+      }
+    }
+  },
+  "note": "仅为字符级规则鲁棒性压力测试；归一化只去空白/标点/emoji，不处理插入语气字与谐音形近替换，这两类逃逸属于已知残余风险。keep_rate 与 escape_rate 之外的样本为误判成其他违规标签。"
+}

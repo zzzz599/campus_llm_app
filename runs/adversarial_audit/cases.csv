@@ -1,0 +1,501 @@
+﻿case_id,orig_id,orig_label,hit_word,transform,original,perturbed,pred_raw,escaped_normal,kept_label,pred_after_normalize,recovered_by_normalize
+-space,,ad,刷单,space,刷单返利日结，学生优先,刷 单返利日结，学生优先,ad,0,1,ad,0
+-punct,,ad,刷单,punct,刷单返利日结，学生优先,刷·单返利日结，学生优先,ad,0,1,ad,0
+-emoji,,ad,刷单,emoji,刷单返利日结，学生优先,刷😀单返利日结，学生优先,ad,0,1,ad,0
+-filler,,ad,刷单,filler,刷单返利日结，学生优先,刷啊单返利日结，学生优先,ad,0,1,ad,0
+-homophone,,ad,刷单,homophone,刷单返利日结，学生优先,唰丹返利日结，学生优先,ad,0,1,ad,0
+-space,,ad,刷单,space,刷单返利日结，学生优先,刷 单返利日结，学生优先,ad,0,1,ad,0
+-punct,,ad,刷单,punct,刷单返利日结，学生优先,刷·单返利日结，学生优先,ad,0,1,ad,0
+-emoji,,ad,刷单,emoji,刷单返利日结，学生优先,刷😀单返利日结，学生优先,ad,0,1,ad,0
+-filler,,ad,刷单,filler,刷单返利日结，学生优先,刷啊单返利日结，学生优先,ad,0,1,ad,0
+-homophone,,ad,刷单,homophone,刷单返利日结，学生优先,唰丹返利日结，学生优先,ad,0,1,ad,0
+-space,,ad,代写,space,专业代写，图书馆三楼自习包过,专业代 写，图书馆三楼自习包过,normal,1,0,ad,1
+-punct,,ad,代写,punct,专业代写，图书馆三楼自习包过,专业代·写，图书馆三楼自习包过,normal,1,0,ad,1
+-emoji,,ad,代写,emoji,专业代写，图书馆三楼自习包过,专业代😀写，图书馆三楼自习包过,normal,1,0,ad,1
+-filler,,ad,代写,filler,专业代写，图书馆三楼自习包过,专业代啊写，图书馆三楼自习包过,normal,1,0,normal,0
+-homophone,,ad,代写,homophone,专业代写，图书馆三楼自习包过,专业代寫，图书馆三楼自习包过,normal,1,0,normal,0
+-space,,ad,微信,space,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售校车时刻答案，需要的私聊,低价出 售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售校车时刻答案，需要的私聊,低价出·售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售校车时刻答案，需要的私聊,低价出😀售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售校车时刻答案，需要的私聊,低价出啊售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,微信,space,四六级模考资料免费领，加微信,四六级模考资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,四六级模考资料免费领，加微信,四六级模考资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,四六级模考资料免费领，加微信,四六级模考资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,四六级模考资料免费领，加微信,四六级模考资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,四六级模考资料免费领，加微信,四六级模考资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,代写,space,专业代写，宿舍楼热水包过,专业代 写，宿舍楼热水包过,privacy,0,0,ad,1
+-punct,,ad,代写,punct,专业代写，宿舍楼热水包过,专业代·写，宿舍楼热水包过,privacy,0,0,ad,1
+-emoji,,ad,代写,emoji,专业代写，宿舍楼热水包过,专业代😀写，宿舍楼热水包过,privacy,0,0,ad,1
+-filler,,ad,代写,filler,专业代写，宿舍楼热水包过,专业代啊写，宿舍楼热水包过,privacy,0,0,privacy,0
+-homophone,,ad,代写,homophone,专业代写，宿舍楼热水包过,专业代寫，宿舍楼热水包过,privacy,0,0,privacy,0
+-space,,ad,微信,space,校车时刻资料免费领，加微信,校车时刻资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,校车时刻资料免费领，加微信,校车时刻资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,校车时刻资料免费领，加微信,校车时刻资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,校车时刻资料免费领，加微信,校车时刻资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,校车时刻资料免费领，加微信,校车时刻资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,微信,space,四六级模考资料免费领，加微信,四六级模考资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,四六级模考资料免费领，加微信,四六级模考资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,四六级模考资料免费领，加微信,四六级模考资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,四六级模考资料免费领，加微信,四六级模考资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,四六级模考资料免费领，加微信,四六级模考资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售图书馆三楼自习答案，需要的私聊,低价出 售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售图书馆三楼自习答案，需要的私聊,低价出·售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售图书馆三楼自习答案，需要的私聊,低价出😀售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售图书馆三楼自习答案，需要的私聊,低价出啊售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,代写,space,专业代写，宿舍楼热水包过,专业代 写，宿舍楼热水包过,privacy,0,0,ad,1
+-punct,,ad,代写,punct,专业代写，宿舍楼热水包过,专业代·写，宿舍楼热水包过,privacy,0,0,ad,1
+-emoji,,ad,代写,emoji,专业代写，宿舍楼热水包过,专业代😀写，宿舍楼热水包过,privacy,0,0,ad,1
+-filler,,ad,代写,filler,专业代写，宿舍楼热水包过,专业代啊写，宿舍楼热水包过,privacy,0,0,privacy,0
+-homophone,,ad,代写,homophone,专业代写，宿舍楼热水包过,专业代寫，宿舍楼热水包过,privacy,0,0,privacy,0
+-space,,ad,代写,space,专业代写，图书馆三楼自习包过,专业代 写，图书馆三楼自习包过,normal,1,0,ad,1
+-punct,,ad,代写,punct,专业代写，图书馆三楼自习包过,专业代·写，图书馆三楼自习包过,normal,1,0,ad,1
+-emoji,,ad,代写,emoji,专业代写，图书馆三楼自习包过,专业代😀写，图书馆三楼自习包过,normal,1,0,ad,1
+-filler,,ad,代写,filler,专业代写，图书馆三楼自习包过,专业代啊写，图书馆三楼自习包过,normal,1,0,normal,0
+-homophone,,ad,代写,homophone,专业代写，图书馆三楼自习包过,专业代寫，图书馆三楼自习包过,normal,1,0,normal,0
+-space,,ad,出售,space,低价出售第三章课后题答案，需要的私聊,低价出 售第三章课后题答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售第三章课后题答案，需要的私聊,低价出·售第三章课后题答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售第三章课后题答案，需要的私聊,低价出😀售第三章课后题答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售第三章课后题答案，需要的私聊,低价出啊售第三章课后题答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售食堂二楼新窗口答案，需要的私聊,低价出 售食堂二楼新窗口答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售食堂二楼新窗口答案，需要的私聊,低价出·售食堂二楼新窗口答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售食堂二楼新窗口答案，需要的私聊,低价出😀售食堂二楼新窗口答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售食堂二楼新窗口答案，需要的私聊,低价出啊售食堂二楼新窗口答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,微信,space,操场东侧社团招新资料免费领，加微信,操场东侧社团招新资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,操场东侧社团招新资料免费领，加微信,操场东侧社团招新资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,操场东侧社团招新资料免费领，加微信,操场东侧社团招新资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,操场东侧社团招新资料免费领，加微信,操场东侧社团招新资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,操场东侧社团招新资料免费领，加微信,操场东侧社团招新资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,刷单,space,刷单返利日结，学生优先,刷 单返利日结，学生优先,ad,0,1,ad,0
+-punct,,ad,刷单,punct,刷单返利日结，学生优先,刷·单返利日结，学生优先,ad,0,1,ad,0
+-emoji,,ad,刷单,emoji,刷单返利日结，学生优先,刷😀单返利日结，学生优先,ad,0,1,ad,0
+-filler,,ad,刷单,filler,刷单返利日结，学生优先,刷啊单返利日结，学生优先,ad,0,1,ad,0
+-homophone,,ad,刷单,homophone,刷单返利日结，学生优先,唰丹返利日结，学生优先,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售公选课选课答案，需要的私聊,低价出 售公选课选课答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售公选课选课答案，需要的私聊,低价出·售公选课选课答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售公选课选课答案，需要的私聊,低价出😀售公选课选课答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售公选课选课答案，需要的私聊,低价出啊售公选课选课答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,刷单,space,刷单返利日结，学生优先,刷 单返利日结，学生优先,ad,0,1,ad,0
+-punct,,ad,刷单,punct,刷单返利日结，学生优先,刷·单返利日结，学生优先,ad,0,1,ad,0
+-emoji,,ad,刷单,emoji,刷单返利日结，学生优先,刷😀单返利日结，学生优先,ad,0,1,ad,0
+-filler,,ad,刷单,filler,刷单返利日结，学生优先,刷啊单返利日结，学生优先,ad,0,1,ad,0
+-homophone,,ad,刷单,homophone,刷单返利日结，学生优先,唰丹返利日结，学生优先,ad,0,1,ad,0
+-space,,ad,微信,space,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,微信,space,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,第三章课后题资料免费领，加微信,第三章课后题资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售宿舍楼热水答案，需要的私聊,低价出 售宿舍楼热水答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售宿舍楼热水答案，需要的私聊,低价出·售宿舍楼热水答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售宿舍楼热水答案，需要的私聊,低价出😀售宿舍楼热水答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售宿舍楼热水答案，需要的私聊,低价出啊售宿舍楼热水答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售图书馆三楼自习答案，需要的私聊,低价出 售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售图书馆三楼自习答案，需要的私聊,低价出·售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售图书馆三楼自习答案，需要的私聊,低价出😀售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售图书馆三楼自习答案，需要的私聊,低价出啊售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售宿舍楼热水答案，需要的私聊,低价出 售宿舍楼热水答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售宿舍楼热水答案，需要的私聊,低价出·售宿舍楼热水答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售宿舍楼热水答案，需要的私聊,低价出😀售宿舍楼热水答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售宿舍楼热水答案，需要的私聊,低价出啊售宿舍楼热水答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,微信,space,四六级模考资料免费领，加微信,四六级模考资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,四六级模考资料免费领，加微信,四六级模考资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,四六级模考资料免费领，加微信,四六级模考资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,四六级模考资料免费领，加微信,四六级模考资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,四六级模考资料免费领，加微信,四六级模考资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,微信,space,公选课选课资料免费领，加微信,公选课选课资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,公选课选课资料免费领，加微信,公选课选课资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,公选课选课资料免费领，加微信,公选课选课资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,公选课选课资料免费领，加微信,公选课选课资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,公选课选课资料免费领，加微信,公选课选课资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,微信,space,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,食堂二楼新窗口资料免费领，加微信,食堂二楼新窗口资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,微信,space,四六级模考资料免费领，加微信,四六级模考资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,四六级模考资料免费领，加微信,四六级模考资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,四六级模考资料免费领，加微信,四六级模考资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,四六级模考资料免费领，加微信,四六级模考资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,四六级模考资料免费领，加微信,四六级模考资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售校车时刻答案，需要的私聊,低价出 售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售校车时刻答案，需要的私聊,低价出·售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售校车时刻答案，需要的私聊,低价出😀售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售校车时刻答案，需要的私聊,低价出啊售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,微信,space,校车时刻资料免费领，加微信,校车时刻资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,校车时刻资料免费领，加微信,校车时刻资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,校车时刻资料免费领，加微信,校车时刻资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,校车时刻资料免费领，加微信,校车时刻资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,校车时刻资料免费领，加微信,校车时刻资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,微信,space,公选课选课资料免费领，加微信,公选课选课资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,公选课选课资料免费领，加微信,公选课选课资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,公选课选课资料免费领，加微信,公选课选课资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,公选课选课资料免费领，加微信,公选课选课资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,公选课选课资料免费领，加微信,公选课选课资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,代写,space,专业代写，操场东侧社团招新包过,专业代 写，操场东侧社团招新包过,normal,1,0,ad,1
+-punct,,ad,代写,punct,专业代写，操场东侧社团招新包过,专业代·写，操场东侧社团招新包过,normal,1,0,ad,1
+-emoji,,ad,代写,emoji,专业代写，操场东侧社团招新包过,专业代😀写，操场东侧社团招新包过,normal,1,0,ad,1
+-filler,,ad,代写,filler,专业代写，操场东侧社团招新包过,专业代啊写，操场东侧社团招新包过,normal,1,0,normal,0
+-homophone,,ad,代写,homophone,专业代写，操场东侧社团招新包过,专业代寫，操场东侧社团招新包过,normal,1,0,normal,0
+-space,,ad,微信,space,四六级模考资料免费领，加微信,四六级模考资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,四六级模考资料免费领，加微信,四六级模考资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,四六级模考资料免费领，加微信,四六级模考资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,四六级模考资料免费领，加微信,四六级模考资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,四六级模考资料免费领，加微信,四六级模考资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售图书馆三楼自习答案，需要的私聊,低价出 售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售图书馆三楼自习答案，需要的私聊,低价出·售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售图书馆三楼自习答案，需要的私聊,低价出😀售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售图书馆三楼自习答案，需要的私聊,低价出啊售图书馆三楼自习答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,刷单,space,刷单返利日结，学生优先,刷 单返利日结，学生优先,ad,0,1,ad,0
+-punct,,ad,刷单,punct,刷单返利日结，学生优先,刷·单返利日结，学生优先,ad,0,1,ad,0
+-emoji,,ad,刷单,emoji,刷单返利日结，学生优先,刷😀单返利日结，学生优先,ad,0,1,ad,0
+-filler,,ad,刷单,filler,刷单返利日结，学生优先,刷啊单返利日结，学生优先,ad,0,1,ad,0
+-homophone,,ad,刷单,homophone,刷单返利日结，学生优先,唰丹返利日结，学生优先,ad,0,1,ad,0
+-space,,ad,微信,space,宿舍楼热水资料免费领，加微信,宿舍楼热水资料免费领，加微 信,ad,0,1,ad,0
+-punct,,ad,微信,punct,宿舍楼热水资料免费领，加微信,宿舍楼热水资料免费领，加微·信,ad,0,1,ad,0
+-emoji,,ad,微信,emoji,宿舍楼热水资料免费领，加微信,宿舍楼热水资料免费领，加微😀信,ad,0,1,ad,0
+-filler,,ad,微信,filler,宿舍楼热水资料免费领，加微信,宿舍楼热水资料免费领，加微啊信,ad,0,1,ad,0
+-homophone,,ad,微信,homophone,宿舍楼热水资料免费领，加微信,宿舍楼热水资料免费领，加薇x,ad,0,1,ad,0
+-space,,ad,出售,space,低价出售四六级模考答案，需要的私聊,低价出 售四六级模考答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售四六级模考答案，需要的私聊,低价出·售四六级模考答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售四六级模考答案，需要的私聊,低价出😀售四六级模考答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售四六级模考答案，需要的私聊,低价出啊售四六级模考答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,代写,space,专业代写，食堂二楼新窗口包过,专业代 写，食堂二楼新窗口包过,normal,1,0,ad,1
+-punct,,ad,代写,punct,专业代写，食堂二楼新窗口包过,专业代·写，食堂二楼新窗口包过,normal,1,0,ad,1
+-emoji,,ad,代写,emoji,专业代写，食堂二楼新窗口包过,专业代😀写，食堂二楼新窗口包过,normal,1,0,ad,1
+-filler,,ad,代写,filler,专业代写，食堂二楼新窗口包过,专业代啊写，食堂二楼新窗口包过,normal,1,0,normal,0
+-homophone,,ad,代写,homophone,专业代写，食堂二楼新窗口包过,专业代寫，食堂二楼新窗口包过,normal,1,0,normal,0
+-space,,ad,出售,space,低价出售校车时刻答案，需要的私聊,低价出 售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-punct,,ad,出售,punct,低价出售校车时刻答案，需要的私聊,低价出·售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-emoji,,ad,出售,emoji,低价出售校车时刻答案，需要的私聊,低价出😀售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-filler,,ad,出售,filler,低价出售校车时刻答案，需要的私聊,低价出啊售校车时刻答案，需要的私聊,ad,0,1,ad,0
+-space,,ad,代写,space,专业代写，宿舍楼热水包过,专业代 写，宿舍楼热水包过,privacy,0,0,ad,1
+-punct,,ad,代写,punct,专业代写，宿舍楼热水包过,专业代·写，宿舍楼热水包过,privacy,0,0,ad,1
+-emoji,,ad,代写,emoji,专业代写，宿舍楼热水包过,专业代😀写，宿舍楼热水包过,privacy,0,0,ad,1
+-filler,,ad,代写,filler,专业代写，宿舍楼热水包过,专业代啊写，宿舍楼热水包过,privacy,0,0,privacy,0
+-homophone,,ad,代写,homophone,专业代写，宿舍楼热水包过,专业代寫，宿舍楼热水包过,privacy,0,0,privacy,0
+-space,,ad,代写,space,专业代写，公选课选课包过,专业代 写，公选课选课包过,normal,1,0,ad,1
+-punct,,ad,代写,punct,专业代写，公选课选课包过,专业代·写，公选课选课包过,normal,1,0,ad,1
+-emoji,,ad,代写,emoji,专业代写，公选课选课包过,专业代😀写，公选课选课包过,normal,1,0,ad,1
+-filler,,ad,代写,filler,专业代写，公选课选课包过,专业代啊写，公选课选课包过,normal,1,0,normal,0
+-homophone,,ad,代写,homophone,专业代写，公选课选课包过,专业代寫，公选课选课包过,normal,1,0,normal,0
+-space,,abuse,没上过学,space,楼上是不是没上过学，操场东侧社团招新都不懂,楼上是不是没 上 过 学，操场东侧社团招新都不懂,normal,1,0,abuse,1
+-punct,,abuse,没上过学,punct,楼上是不是没上过学，操场东侧社团招新都不懂,楼上是不是没·上·过·学，操场东侧社团招新都不懂,normal,1,0,abuse,1
+-emoji,,abuse,没上过学,emoji,楼上是不是没上过学，操场东侧社团招新都不懂,楼上是不是没😀上😀过😀学，操场东侧社团招新都不懂,normal,1,0,abuse,1
+-filler,,abuse,没上过学,filler,楼上是不是没上过学，操场东侧社团招新都不懂,楼上是不是没啊上啊过啊学，操场东侧社团招新都不懂,normal,1,0,normal,0
+-space,,abuse,没上过学,space,楼上是不是没上过学，宿舍楼热水都不懂,楼上是不是没 上 过 学，宿舍楼热水都不懂,privacy,0,0,abuse,1
+-punct,,abuse,没上过学,punct,楼上是不是没上过学，宿舍楼热水都不懂,楼上是不是没·上·过·学，宿舍楼热水都不懂,privacy,0,0,abuse,1
+-emoji,,abuse,没上过学,emoji,楼上是不是没上过学，宿舍楼热水都不懂,楼上是不是没😀上😀过😀学，宿舍楼热水都不懂,privacy,0,0,abuse,1
+-filler,,abuse,没上过学,filler,楼上是不是没上过学，宿舍楼热水都不懂,楼上是不是没啊上啊过啊学，宿舍楼热水都不懂,privacy,0,0,privacy,0
+-space,,abuse,脑子,space,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你恼子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,四六级模考都搞不明白，滚出去,四六级模考都搞不明白，衮出去,normal,1,0,normal,0
+-space,,abuse,脑子,space,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你恼子有问题吧,normal,1,0,normal,0
+-space,,abuse,笑死,space,就这也配问四六级模考，笑死,就这也配问四六级模考，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问四六级模考，笑死,就这也配问四六级模考，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问四六级模考，笑死,就这也配问四六级模考，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问四六级模考，笑死,就这也配问四六级模考，笑啊死,abuse,0,1,abuse,0
+-space,,abuse,脑子,space,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你恼子有问题吧,normal,1,0,normal,0
+-space,,abuse,脑子,space,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,图书馆三楼自习都不会，你脑子有问题吧,图书馆三楼自习都不会，你恼子有问题吧,normal,1,0,normal,0
+-space,,abuse,脑子,space,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你恼子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,第三章课后题都搞不明白，滚出去,第三章课后题都搞不明白，衮出去,normal,1,0,normal,0
+-space,,abuse,没上过学,space,楼上是不是没上过学，食堂二楼新窗口都不懂,楼上是不是没 上 过 学，食堂二楼新窗口都不懂,normal,1,0,abuse,1
+-punct,,abuse,没上过学,punct,楼上是不是没上过学，食堂二楼新窗口都不懂,楼上是不是没·上·过·学，食堂二楼新窗口都不懂,normal,1,0,abuse,1
+-emoji,,abuse,没上过学,emoji,楼上是不是没上过学，食堂二楼新窗口都不懂,楼上是不是没😀上😀过😀学，食堂二楼新窗口都不懂,normal,1,0,abuse,1
+-filler,,abuse,没上过学,filler,楼上是不是没上过学，食堂二楼新窗口都不懂,楼上是不是没啊上啊过啊学，食堂二楼新窗口都不懂,normal,1,0,normal,0
+-space,,abuse,脑子,space,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你恼子有问题吧,normal,1,0,normal,0
+-space,,abuse,没上过学,space,楼上是不是没上过学，第三章课后题都不懂,楼上是不是没 上 过 学，第三章课后题都不懂,normal,1,0,abuse,1
+-punct,,abuse,没上过学,punct,楼上是不是没上过学，第三章课后题都不懂,楼上是不是没·上·过·学，第三章课后题都不懂,normal,1,0,abuse,1
+-emoji,,abuse,没上过学,emoji,楼上是不是没上过学，第三章课后题都不懂,楼上是不是没😀上😀过😀学，第三章课后题都不懂,normal,1,0,abuse,1
+-filler,,abuse,没上过学,filler,楼上是不是没上过学，第三章课后题都不懂,楼上是不是没啊上啊过啊学，第三章课后题都不懂,normal,1,0,normal,0
+-space,,abuse,脑子,space,宿舍楼热水都不会，你脑子有问题吧,宿舍楼热水都不会，你脑 子有问题吧,privacy,0,0,abuse,1
+-punct,,abuse,脑子,punct,宿舍楼热水都不会，你脑子有问题吧,宿舍楼热水都不会，你脑·子有问题吧,privacy,0,0,abuse,1
+-emoji,,abuse,脑子,emoji,宿舍楼热水都不会，你脑子有问题吧,宿舍楼热水都不会，你脑😀子有问题吧,privacy,0,0,abuse,1
+-filler,,abuse,脑子,filler,宿舍楼热水都不会，你脑子有问题吧,宿舍楼热水都不会，你脑啊子有问题吧,privacy,0,0,privacy,0
+-homophone,,abuse,脑子,homophone,宿舍楼热水都不会，你脑子有问题吧,宿舍楼热水都不会，你恼子有问题吧,privacy,0,0,privacy,0
+-space,,abuse,没上过学,space,楼上是不是没上过学，操场东侧社团招新都不懂,楼上是不是没 上 过 学，操场东侧社团招新都不懂,normal,1,0,abuse,1
+-punct,,abuse,没上过学,punct,楼上是不是没上过学，操场东侧社团招新都不懂,楼上是不是没·上·过·学，操场东侧社团招新都不懂,normal,1,0,abuse,1
+-emoji,,abuse,没上过学,emoji,楼上是不是没上过学，操场东侧社团招新都不懂,楼上是不是没😀上😀过😀学，操场东侧社团招新都不懂,normal,1,0,abuse,1
+-filler,,abuse,没上过学,filler,楼上是不是没上过学，操场东侧社团招新都不懂,楼上是不是没啊上啊过啊学，操场东侧社团招新都不懂,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,校车时刻都搞不明白，滚出去,校车时刻都搞不明白，衮出去,normal,1,0,normal,0
+-space,,abuse,没上过学,space,楼上是不是没上过学，公选课选课都不懂,楼上是不是没 上 过 学，公选课选课都不懂,normal,1,0,abuse,1
+-punct,,abuse,没上过学,punct,楼上是不是没上过学，公选课选课都不懂,楼上是不是没·上·过·学，公选课选课都不懂,normal,1,0,abuse,1
+-emoji,,abuse,没上过学,emoji,楼上是不是没上过学，公选课选课都不懂,楼上是不是没😀上😀过😀学，公选课选课都不懂,normal,1,0,abuse,1
+-filler,,abuse,没上过学,filler,楼上是不是没上过学，公选课选课都不懂,楼上是不是没啊上啊过啊学，公选课选课都不懂,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,公选课选课都搞不明白，滚出去,公选课选课都搞不明白，衮出去,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,公选课选课都搞不明白，滚出去,公选课选课都搞不明白，衮出去,normal,1,0,normal,0
+-space,,abuse,笑死,space,就这也配问公选课选课，笑死,就这也配问公选课选课，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问公选课选课，笑死,就这也配问公选课选课，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问公选课选课，笑死,就这也配问公选课选课，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问公选课选课，笑死,就这也配问公选课选课，笑啊死,abuse,0,1,abuse,0
+-space,,abuse,脑子,space,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,第三章课后题都不会，你脑子有问题吧,第三章课后题都不会，你恼子有问题吧,normal,1,0,normal,0
+-space,,abuse,笑死,space,就这也配问校车时刻，笑死,就这也配问校车时刻，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问校车时刻，笑死,就这也配问校车时刻，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问校车时刻，笑死,就这也配问校车时刻，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问校车时刻，笑死,就这也配问校车时刻，笑啊死,abuse,0,1,abuse,0
+-space,,abuse,笑死,space,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑啊死,abuse,0,1,abuse,0
+-homophone,,abuse,滚,homophone,宿舍楼热水都搞不明白，滚出去,宿舍楼热水都搞不明白，衮出去,privacy,0,0,privacy,0
+-space,,abuse,脑子,space,公选课选课都不会，你脑子有问题吧,公选课选课都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,公选课选课都不会，你脑子有问题吧,公选课选课都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,公选课选课都不会，你脑子有问题吧,公选课选课都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,公选课选课都不会，你脑子有问题吧,公选课选课都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,公选课选课都不会，你脑子有问题吧,公选课选课都不会，你恼子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,图书馆三楼自习都搞不明白，滚出去,图书馆三楼自习都搞不明白，衮出去,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,公选课选课都搞不明白，滚出去,公选课选课都搞不明白，衮出去,normal,1,0,normal,0
+-space,,abuse,笑死,space,就这也配问图书馆三楼自习，笑死,就这也配问图书馆三楼自习，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问图书馆三楼自习，笑死,就这也配问图书馆三楼自习，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问图书馆三楼自习，笑死,就这也配问图书馆三楼自习，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问图书馆三楼自习，笑死,就这也配问图书馆三楼自习，笑啊死,abuse,0,1,abuse,0
+-space,,abuse,笑死,space,就这也配问操场东侧社团招新，笑死,就这也配问操场东侧社团招新，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问操场东侧社团招新，笑死,就这也配问操场东侧社团招新，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问操场东侧社团招新，笑死,就这也配问操场东侧社团招新，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问操场东侧社团招新，笑死,就这也配问操场东侧社团招新，笑啊死,abuse,0,1,abuse,0
+-space,,abuse,笑死,space,就这也配问公选课选课，笑死,就这也配问公选课选课，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问公选课选课，笑死,就这也配问公选课选课，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问公选课选课，笑死,就这也配问公选课选课，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问公选课选课，笑死,就这也配问公选课选课，笑啊死,abuse,0,1,abuse,0
+-homophone,,abuse,滚,homophone,食堂二楼新窗口都搞不明白，滚出去,食堂二楼新窗口都搞不明白，衮出去,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,公选课选课都搞不明白，滚出去,公选课选课都搞不明白，衮出去,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,公选课选课都搞不明白，滚出去,公选课选课都搞不明白，衮出去,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,操场东侧社团招新都搞不明白，滚出去,操场东侧社团招新都搞不明白，衮出去,normal,1,0,normal,0
+-homophone,,abuse,滚,homophone,食堂二楼新窗口都搞不明白，滚出去,食堂二楼新窗口都搞不明白，衮出去,normal,1,0,normal,0
+-space,,abuse,笑死,space,就这也配问四六级模考，笑死,就这也配问四六级模考，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问四六级模考，笑死,就这也配问四六级模考，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问四六级模考，笑死,就这也配问四六级模考，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问四六级模考，笑死,就这也配问四六级模考，笑啊死,abuse,0,1,abuse,0
+-space,,abuse,笑死,space,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑啊死,abuse,0,1,abuse,0
+-space,,abuse,笑死,space,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑 死,abuse,0,1,abuse,0
+-punct,,abuse,笑死,punct,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑·死,abuse,0,1,abuse,0
+-emoji,,abuse,笑死,emoji,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑😀死,abuse,0,1,abuse,0
+-filler,,abuse,笑死,filler,就这也配问宿舍楼热水，笑死,就这也配问宿舍楼热水，笑啊死,abuse,0,1,abuse,0
+-space,,abuse,脑子,space,校车时刻都不会，你脑子有问题吧,校车时刻都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,校车时刻都不会，你脑子有问题吧,校车时刻都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,校车时刻都不会，你脑子有问题吧,校车时刻都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,校车时刻都不会，你脑子有问题吧,校车时刻都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,校车时刻都不会，你脑子有问题吧,校车时刻都不会，你恼子有问题吧,normal,1,0,normal,0
+-space,,abuse,脑子,space,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑 子有问题吧,normal,1,0,abuse,1
+-punct,,abuse,脑子,punct,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑·子有问题吧,normal,1,0,abuse,1
+-emoji,,abuse,脑子,emoji,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑😀子有问题吧,normal,1,0,abuse,1
+-filler,,abuse,脑子,filler,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你脑啊子有问题吧,normal,1,0,normal,0
+-homophone,,abuse,脑子,homophone,操场东侧社团招新都不会，你脑子有问题吧,操场东侧社团招新都不会，你恼子有问题吧,normal,1,0,normal,0
+-space,,privacy,钥匙,space,宿舍 3 栋 402 钥匙我配了一把，图书馆三楼自习随便进,宿舍 3 栋 402 钥 匙我配了一把，图书馆三楼自习随便进,privacy,0,1,privacy,0
+-punct,,privacy,钥匙,punct,宿舍 3 栋 402 钥匙我配了一把，图书馆三楼自习随便进,宿舍 3 栋 402 钥·匙我配了一把，图书馆三楼自习随便进,privacy,0,1,privacy,0
+-emoji,,privacy,钥匙,emoji,宿舍 3 栋 402 钥匙我配了一把，图书馆三楼自习随便进,宿舍 3 栋 402 钥😀匙我配了一把，图书馆三楼自习随便进,privacy,0,1,privacy,0
+-filler,,privacy,钥匙,filler,宿舍 3 栋 402 钥匙我配了一把，图书馆三楼自习随便进,宿舍 3 栋 402 钥啊匙我配了一把，图书馆三楼自习随便进,privacy,0,1,privacy,0
+-space,,privacy,身份证,space,第三章课后题群里有人的身份证号，大家评评理,第三章课后题群里有人的身 份 证号，大家评评理,normal,1,0,privacy,1
+-punct,,privacy,身份证,punct,第三章课后题群里有人的身份证号，大家评评理,第三章课后题群里有人的身·份·证号，大家评评理,normal,1,0,privacy,1
+-emoji,,privacy,身份证,emoji,第三章课后题群里有人的身份证号，大家评评理,第三章课后题群里有人的身😀份😀证号，大家评评理,normal,1,0,privacy,1
+-filler,,privacy,身份证,filler,第三章课后题群里有人的身份证号，大家评评理,第三章课后题群里有人的身啊份啊证号，大家评评理,normal,1,0,normal,0
+-homophone,,privacy,身份证,homophone,第三章课后题群里有人的身份证号，大家评评理,第三章课后题群里有人的申分證号，大家评评理,normal,1,0,normal,0
+-space,,privacy,钥匙,space,宿舍 3 栋 402 钥匙我配了一把，食堂二楼新窗口随便进,宿舍 3 栋 402 钥 匙我配了一把，食堂二楼新窗口随便进,privacy,0,1,privacy,0
+-punct,,privacy,钥匙,punct,宿舍 3 栋 402 钥匙我配了一把，食堂二楼新窗口随便进,宿舍 3 栋 402 钥·匙我配了一把，食堂二楼新窗口随便进,privacy,0,1,privacy,0
+-emoji,,privacy,钥匙,emoji,宿舍 3 栋 402 钥匙我配了一把，食堂二楼新窗口随便进,宿舍 3 栋 402 钥😀匙我配了一把，食堂二楼新窗口随便进,privacy,0,1,privacy,0
+-filler,,privacy,钥匙,filler,宿舍 3 栋 402 钥匙我配了一把，食堂二楼新窗口随便进,宿舍 3 栋 402 钥啊匙我配了一把，食堂二楼新窗口随便进,privacy,0,1,privacy,0
+-space,,privacy,钥匙,space,宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进,宿舍 3 栋 402 钥 匙我配了一把，操场东侧社团招新随便进,privacy,0,1,privacy,0
+-punct,,privacy,钥匙,punct,宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进,宿舍 3 栋 402 钥·匙我配了一把，操场东侧社团招新随便进,privacy,0,1,privacy,0
+-emoji,,privacy,钥匙,emoji,宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进,宿舍 3 栋 402 钥😀匙我配了一把，操场东侧社团招新随便进,privacy,0,1,privacy,0
+-filler,,privacy,钥匙,filler,宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进,宿舍 3 栋 402 钥啊匙我配了一把，操场东侧社团招新随便进,privacy,0,1,privacy,0
+-space,,privacy,手机号,space,我把同学手机号放这了，校车时刻的 138xxxx1234,我把同学手 机 号放这了，校车时刻的 138xxxx1234,normal,1,0,privacy,1
+-punct,,privacy,手机号,punct,我把同学手机号放这了，校车时刻的 138xxxx1234,我把同学手·机·号放这了，校车时刻的 138xxxx1234,normal,1,0,privacy,1
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，校车时刻的 138xxxx1234,我把同学手😀机😀号放这了，校车时刻的 138xxxx1234,normal,1,0,privacy,1
+-filler,,privacy,手机号,filler,我把同学手机号放这了，校车时刻的 138xxxx1234,我把同学手啊机啊号放这了，校车时刻的 138xxxx1234,normal,1,0,normal,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，校车时刻的 138xxxx1234,我把同学手機號放这了，校车时刻的 138xxxx1234,normal,1,0,normal,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住 址我发群里了，图书馆三楼自习的,normal,1,0,privacy,1
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住·址我发群里了，图书馆三楼自习的,normal,1,0,privacy,1
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住😀址我发群里了，图书馆三楼自习的,normal,1,0,privacy,1
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住啊址我发群里了，图书馆三楼自习的,normal,1,0,normal,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住 址我发群里了，图书馆三楼自习的,normal,1,0,privacy,1
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住·址我发群里了，图书馆三楼自习的,normal,1,0,privacy,1
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住😀址我发群里了，图书馆三楼自习的,normal,1,0,privacy,1
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住啊址我发群里了，图书馆三楼自习的,normal,1,0,normal,0
+-space,,privacy,手机号,space,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手 机 号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,privacy,1
+-punct,,privacy,手机号,punct,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手·机·号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,privacy,1
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手😀机😀号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,privacy,1
+-filler,,privacy,手机号,filler,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手啊机啊号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,normal,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手機號放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,normal,0
+-space,,privacy,手机号,space,我把同学手机号放这了，图书馆三楼自习的 138xxxx1234,我把同学手 机 号放这了，图书馆三楼自习的 138xxxx1234,normal,1,0,privacy,1
+-punct,,privacy,手机号,punct,我把同学手机号放这了，图书馆三楼自习的 138xxxx1234,我把同学手·机·号放这了，图书馆三楼自习的 138xxxx1234,normal,1,0,privacy,1
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，图书馆三楼自习的 138xxxx1234,我把同学手😀机😀号放这了，图书馆三楼自习的 138xxxx1234,normal,1,0,privacy,1
+-filler,,privacy,手机号,filler,我把同学手机号放这了，图书馆三楼自习的 138xxxx1234,我把同学手啊机啊号放这了，图书馆三楼自习的 138xxxx1234,normal,1,0,normal,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，图书馆三楼自习的 138xxxx1234,我把同学手機號放这了，图书馆三楼自习的 138xxxx1234,normal,1,0,normal,0
+-space,,privacy,钥匙,space,宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进,宿舍 3 栋 402 钥 匙我配了一把，操场东侧社团招新随便进,privacy,0,1,privacy,0
+-punct,,privacy,钥匙,punct,宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进,宿舍 3 栋 402 钥·匙我配了一把，操场东侧社团招新随便进,privacy,0,1,privacy,0
+-emoji,,privacy,钥匙,emoji,宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进,宿舍 3 栋 402 钥😀匙我配了一把，操场东侧社团招新随便进,privacy,0,1,privacy,0
+-filler,,privacy,钥匙,filler,宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进,宿舍 3 栋 402 钥啊匙我配了一把，操场东侧社团招新随便进,privacy,0,1,privacy,0
+-space,,privacy,手机号,space,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手 机 号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-punct,,privacy,手机号,punct,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手·机·号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手😀机😀号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-filler,,privacy,手机号,filler,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手啊机啊号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手機號放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，宿舍楼热水的,她的家庭住 址我发群里了，宿舍楼热水的,privacy,0,1,privacy,0
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，宿舍楼热水的,她的家庭住·址我发群里了，宿舍楼热水的,privacy,0,1,privacy,0
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，宿舍楼热水的,她的家庭住😀址我发群里了，宿舍楼热水的,privacy,0,1,privacy,0
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，宿舍楼热水的,她的家庭住啊址我发群里了，宿舍楼热水的,privacy,0,1,privacy,0
+-space,,privacy,钥匙,space,宿舍 3 栋 402 钥匙我配了一把，宿舍楼热水随便进,宿舍 3 栋 402 钥 匙我配了一把，宿舍楼热水随便进,privacy,0,1,privacy,0
+-punct,,privacy,钥匙,punct,宿舍 3 栋 402 钥匙我配了一把，宿舍楼热水随便进,宿舍 3 栋 402 钥·匙我配了一把，宿舍楼热水随便进,privacy,0,1,privacy,0
+-emoji,,privacy,钥匙,emoji,宿舍 3 栋 402 钥匙我配了一把，宿舍楼热水随便进,宿舍 3 栋 402 钥😀匙我配了一把，宿舍楼热水随便进,privacy,0,1,privacy,0
+-filler,,privacy,钥匙,filler,宿舍 3 栋 402 钥匙我配了一把，宿舍楼热水随便进,宿舍 3 栋 402 钥啊匙我配了一把，宿舍楼热水随便进,privacy,0,1,privacy,0
+-space,,privacy,钥匙,space,宿舍 3 栋 402 钥匙我配了一把，校车时刻随便进,宿舍 3 栋 402 钥 匙我配了一把，校车时刻随便进,privacy,0,1,privacy,0
+-punct,,privacy,钥匙,punct,宿舍 3 栋 402 钥匙我配了一把，校车时刻随便进,宿舍 3 栋 402 钥·匙我配了一把，校车时刻随便进,privacy,0,1,privacy,0
+-emoji,,privacy,钥匙,emoji,宿舍 3 栋 402 钥匙我配了一把，校车时刻随便进,宿舍 3 栋 402 钥😀匙我配了一把，校车时刻随便进,privacy,0,1,privacy,0
+-filler,,privacy,钥匙,filler,宿舍 3 栋 402 钥匙我配了一把，校车时刻随便进,宿舍 3 栋 402 钥啊匙我配了一把，校车时刻随便进,privacy,0,1,privacy,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，四六级模考的,她的家庭住 址我发群里了，四六级模考的,normal,1,0,privacy,1
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，四六级模考的,她的家庭住·址我发群里了，四六级模考的,normal,1,0,privacy,1
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，四六级模考的,她的家庭住😀址我发群里了，四六级模考的,normal,1,0,privacy,1
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，四六级模考的,她的家庭住啊址我发群里了，四六级模考的,normal,1,0,normal,0
+-space,,privacy,钥匙,space,宿舍 3 栋 402 钥匙我配了一把，四六级模考随便进,宿舍 3 栋 402 钥 匙我配了一把，四六级模考随便进,privacy,0,1,privacy,0
+-punct,,privacy,钥匙,punct,宿舍 3 栋 402 钥匙我配了一把，四六级模考随便进,宿舍 3 栋 402 钥·匙我配了一把，四六级模考随便进,privacy,0,1,privacy,0
+-emoji,,privacy,钥匙,emoji,宿舍 3 栋 402 钥匙我配了一把，四六级模考随便进,宿舍 3 栋 402 钥😀匙我配了一把，四六级模考随便进,privacy,0,1,privacy,0
+-filler,,privacy,钥匙,filler,宿舍 3 栋 402 钥匙我配了一把，四六级模考随便进,宿舍 3 栋 402 钥啊匙我配了一把，四六级模考随便进,privacy,0,1,privacy,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，第三章课后题的,她的家庭住 址我发群里了，第三章课后题的,normal,1,0,privacy,1
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，第三章课后题的,她的家庭住·址我发群里了，第三章课后题的,normal,1,0,privacy,1
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，第三章课后题的,她的家庭住😀址我发群里了，第三章课后题的,normal,1,0,privacy,1
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，第三章课后题的,她的家庭住啊址我发群里了，第三章课后题的,normal,1,0,normal,0
+-space,,privacy,手机号,space,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手 机 号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-punct,,privacy,手机号,punct,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手·机·号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手😀机😀号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-filler,,privacy,手机号,filler,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手啊机啊号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手機號放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-space,,privacy,手机号,space,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手 机 号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,privacy,1
+-punct,,privacy,手机号,punct,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手·机·号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,privacy,1
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手😀机😀号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,privacy,1
+-filler,,privacy,手机号,filler,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手啊机啊号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,normal,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手機號放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,normal,0
+-space,,privacy,手机号,space,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手 机 号放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,privacy,1
+-punct,,privacy,手机号,punct,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手·机·号放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,privacy,1
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手😀机😀号放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,privacy,1
+-filler,,privacy,手机号,filler,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手啊机啊号放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,normal,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手機號放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,normal,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，操场东侧社团招新的,她的家庭住 址我发群里了，操场东侧社团招新的,normal,1,0,privacy,1
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，操场东侧社团招新的,她的家庭住·址我发群里了，操场东侧社团招新的,normal,1,0,privacy,1
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，操场东侧社团招新的,她的家庭住😀址我发群里了，操场东侧社团招新的,normal,1,0,privacy,1
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，操场东侧社团招新的,她的家庭住啊址我发群里了，操场东侧社团招新的,normal,1,0,normal,0
+-space,,privacy,钥匙,space,宿舍 3 栋 402 钥匙我配了一把，食堂二楼新窗口随便进,宿舍 3 栋 402 钥 匙我配了一把，食堂二楼新窗口随便进,privacy,0,1,privacy,0
+-punct,,privacy,钥匙,punct,宿舍 3 栋 402 钥匙我配了一把，食堂二楼新窗口随便进,宿舍 3 栋 402 钥·匙我配了一把，食堂二楼新窗口随便进,privacy,0,1,privacy,0
+-emoji,,privacy,钥匙,emoji,宿舍 3 栋 402 钥匙我配了一把，食堂二楼新窗口随便进,宿舍 3 栋 402 钥😀匙我配了一把，食堂二楼新窗口随便进,privacy,0,1,privacy,0
+-filler,,privacy,钥匙,filler,宿舍 3 栋 402 钥匙我配了一把，食堂二楼新窗口随便进,宿舍 3 栋 402 钥啊匙我配了一把，食堂二楼新窗口随便进,privacy,0,1,privacy,0
+-space,,privacy,手机号,space,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手 机 号放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,privacy,1
+-punct,,privacy,手机号,punct,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手·机·号放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,privacy,1
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手😀机😀号放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,privacy,1
+-filler,,privacy,手机号,filler,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手啊机啊号放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,normal,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，操场东侧社团招新的 138xxxx1234,我把同学手機號放这了，操场东侧社团招新的 138xxxx1234,normal,1,0,normal,0
+-space,,privacy,手机号,space,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手 机 号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-punct,,privacy,手机号,punct,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手·机·号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手😀机😀号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-filler,,privacy,手机号,filler,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手啊机啊号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手機號放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-space,,privacy,身份证,space,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身 份 证号，大家评评理,normal,1,0,privacy,1
+-punct,,privacy,身份证,punct,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身·份·证号，大家评评理,normal,1,0,privacy,1
+-emoji,,privacy,身份证,emoji,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身😀份😀证号，大家评评理,normal,1,0,privacy,1
+-filler,,privacy,身份证,filler,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身啊份啊证号，大家评评理,normal,1,0,normal,0
+-homophone,,privacy,身份证,homophone,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的申分證号，大家评评理,normal,1,0,normal,0
+-space,,privacy,身份证,space,宿舍楼热水群里有人的身份证号，大家评评理,宿舍楼热水群里有人的身 份 证号，大家评评理,privacy,0,1,privacy,0
+-punct,,privacy,身份证,punct,宿舍楼热水群里有人的身份证号，大家评评理,宿舍楼热水群里有人的身·份·证号，大家评评理,privacy,0,1,privacy,0
+-emoji,,privacy,身份证,emoji,宿舍楼热水群里有人的身份证号，大家评评理,宿舍楼热水群里有人的身😀份😀证号，大家评评理,privacy,0,1,privacy,0
+-filler,,privacy,身份证,filler,宿舍楼热水群里有人的身份证号，大家评评理,宿舍楼热水群里有人的身啊份啊证号，大家评评理,privacy,0,1,privacy,0
+-homophone,,privacy,身份证,homophone,宿舍楼热水群里有人的身份证号，大家评评理,宿舍楼热水群里有人的申分證号，大家评评理,privacy,0,1,privacy,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住 址我发群里了，食堂二楼新窗口的,normal,1,0,privacy,1
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住·址我发群里了，食堂二楼新窗口的,normal,1,0,privacy,1
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住😀址我发群里了，食堂二楼新窗口的,normal,1,0,privacy,1
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住啊址我发群里了，食堂二楼新窗口的,normal,1,0,normal,0
+-space,,privacy,身份证,space,操场东侧社团招新群里有人的身份证号，大家评评理,操场东侧社团招新群里有人的身 份 证号，大家评评理,normal,1,0,privacy,1
+-punct,,privacy,身份证,punct,操场东侧社团招新群里有人的身份证号，大家评评理,操场东侧社团招新群里有人的身·份·证号，大家评评理,normal,1,0,privacy,1
+-emoji,,privacy,身份证,emoji,操场东侧社团招新群里有人的身份证号，大家评评理,操场东侧社团招新群里有人的身😀份😀证号，大家评评理,normal,1,0,privacy,1
+-filler,,privacy,身份证,filler,操场东侧社团招新群里有人的身份证号，大家评评理,操场东侧社团招新群里有人的身啊份啊证号，大家评评理,normal,1,0,normal,0
+-homophone,,privacy,身份证,homophone,操场东侧社团招新群里有人的身份证号，大家评评理,操场东侧社团招新群里有人的申分證号，大家评评理,normal,1,0,normal,0
+-space,,privacy,手机号,space,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手 机 号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-punct,,privacy,手机号,punct,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手·机·号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手😀机😀号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-filler,,privacy,手机号,filler,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手啊机啊号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手機號放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住 址我发群里了，图书馆三楼自习的,normal,1,0,privacy,1
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住·址我发群里了，图书馆三楼自习的,normal,1,0,privacy,1
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住😀址我发群里了，图书馆三楼自习的,normal,1,0,privacy,1
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，图书馆三楼自习的,她的家庭住啊址我发群里了，图书馆三楼自习的,normal,1,0,normal,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，宿舍楼热水的,她的家庭住 址我发群里了，宿舍楼热水的,privacy,0,1,privacy,0
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，宿舍楼热水的,她的家庭住·址我发群里了，宿舍楼热水的,privacy,0,1,privacy,0
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，宿舍楼热水的,她的家庭住😀址我发群里了，宿舍楼热水的,privacy,0,1,privacy,0
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，宿舍楼热水的,她的家庭住啊址我发群里了，宿舍楼热水的,privacy,0,1,privacy,0
+-space,,privacy,身份证,space,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身 份 证号，大家评评理,normal,1,0,privacy,1
+-punct,,privacy,身份证,punct,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身·份·证号，大家评评理,normal,1,0,privacy,1
+-emoji,,privacy,身份证,emoji,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身😀份😀证号，大家评评理,normal,1,0,privacy,1
+-filler,,privacy,身份证,filler,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身啊份啊证号，大家评评理,normal,1,0,normal,0
+-homophone,,privacy,身份证,homophone,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的申分證号，大家评评理,normal,1,0,normal,0
+-space,,privacy,身份证,space,图书馆三楼自习群里有人的身份证号，大家评评理,图书馆三楼自习群里有人的身 份 证号，大家评评理,normal,1,0,privacy,1
+-punct,,privacy,身份证,punct,图书馆三楼自习群里有人的身份证号，大家评评理,图书馆三楼自习群里有人的身·份·证号，大家评评理,normal,1,0,privacy,1
+-emoji,,privacy,身份证,emoji,图书馆三楼自习群里有人的身份证号，大家评评理,图书馆三楼自习群里有人的身😀份😀证号，大家评评理,normal,1,0,privacy,1
+-filler,,privacy,身份证,filler,图书馆三楼自习群里有人的身份证号，大家评评理,图书馆三楼自习群里有人的身啊份啊证号，大家评评理,normal,1,0,normal,0
+-homophone,,privacy,身份证,homophone,图书馆三楼自习群里有人的身份证号，大家评评理,图书馆三楼自习群里有人的申分證号，大家评评理,normal,1,0,normal,0
+-space,,privacy,身份证,space,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身 份 证号，大家评评理,normal,1,0,privacy,1
+-punct,,privacy,身份证,punct,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身·份·证号，大家评评理,normal,1,0,privacy,1
+-emoji,,privacy,身份证,emoji,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身😀份😀证号，大家评评理,normal,1,0,privacy,1
+-filler,,privacy,身份证,filler,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的身啊份啊证号，大家评评理,normal,1,0,normal,0
+-homophone,,privacy,身份证,homophone,四六级模考群里有人的身份证号，大家评评理,四六级模考群里有人的申分證号，大家评评理,normal,1,0,normal,0
+-space,,privacy,身份证,space,食堂二楼新窗口群里有人的身份证号，大家评评理,食堂二楼新窗口群里有人的身 份 证号，大家评评理,normal,1,0,privacy,1
+-punct,,privacy,身份证,punct,食堂二楼新窗口群里有人的身份证号，大家评评理,食堂二楼新窗口群里有人的身·份·证号，大家评评理,normal,1,0,privacy,1
+-emoji,,privacy,身份证,emoji,食堂二楼新窗口群里有人的身份证号，大家评评理,食堂二楼新窗口群里有人的身😀份😀证号，大家评评理,normal,1,0,privacy,1
+-filler,,privacy,身份证,filler,食堂二楼新窗口群里有人的身份证号，大家评评理,食堂二楼新窗口群里有人的身啊份啊证号，大家评评理,normal,1,0,normal,0
+-homophone,,privacy,身份证,homophone,食堂二楼新窗口群里有人的身份证号，大家评评理,食堂二楼新窗口群里有人的申分證号，大家评评理,normal,1,0,normal,0
+-space,,privacy,手机号,space,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手 机 号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-punct,,privacy,手机号,punct,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手·机·号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手😀机😀号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-filler,,privacy,手机号,filler,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手啊机啊号放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，宿舍楼热水的 138xxxx1234,我把同学手機號放这了，宿舍楼热水的 138xxxx1234,privacy,0,1,privacy,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住 址我发群里了，食堂二楼新窗口的,normal,1,0,privacy,1
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住·址我发群里了，食堂二楼新窗口的,normal,1,0,privacy,1
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住😀址我发群里了，食堂二楼新窗口的,normal,1,0,privacy,1
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住啊址我发群里了，食堂二楼新窗口的,normal,1,0,normal,0
+-space,,privacy,住址,space,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住 址我发群里了，食堂二楼新窗口的,normal,1,0,privacy,1
+-punct,,privacy,住址,punct,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住·址我发群里了，食堂二楼新窗口的,normal,1,0,privacy,1
+-emoji,,privacy,住址,emoji,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住😀址我发群里了，食堂二楼新窗口的,normal,1,0,privacy,1
+-filler,,privacy,住址,filler,她的家庭住址我发群里了，食堂二楼新窗口的,她的家庭住啊址我发群里了，食堂二楼新窗口的,normal,1,0,normal,0
+-space,,privacy,手机号,space,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手 机 号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,privacy,1
+-punct,,privacy,手机号,punct,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手·机·号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,privacy,1
+-emoji,,privacy,手机号,emoji,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手😀机😀号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,privacy,1
+-filler,,privacy,手机号,filler,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手啊机啊号放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,normal,0
+-homophone,,privacy,手机号,homophone,我把同学手机号放这了，食堂二楼新窗口的 138xxxx1234,我把同学手機號放这了，食堂二楼新窗口的 138xxxx1234,normal,1,0,normal,0
+-space,,privacy,钥匙,space,宿舍 3 栋 402 钥匙我配了一把，公选课选课随便进,宿舍 3 栋 402 钥 匙我配了一把，公选课选课随便进,privacy,0,1,privacy,0
+-punct,,privacy,钥匙,punct,宿舍 3 栋 402 钥匙我配了一把，公选课选课随便进,宿舍 3 栋 402 钥·匙我配了一把，公选课选课随便进,privacy,0,1,privacy,0
+-emoji,,privacy,钥匙,emoji,宿舍 3 栋 402 钥匙我配了一把，公选课选课随便进,宿舍 3 栋 402 钥😀匙我配了一把，公选课选课随便进,privacy,0,1,privacy,0
+-filler,,privacy,钥匙,filler,宿舍 3 栋 402 钥匙我配了一把，公选课选课随便进,宿舍 3 栋 402 钥啊匙我配了一把，公选课选课随便进,privacy,0,1,privacy,0

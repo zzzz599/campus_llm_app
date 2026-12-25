@@ -1,7 +1,7 @@
 {
   "exp_id": "socialmf_cold",
   "module": "rec_socialmf",
-  "desc": "第 9-11 天：SocialMF 冷启动复现 + 三种改进方案对比（对应报告 4.3）",
+  "desc": "第 9-11 天：SocialMF 冷启动复现 + 两种改进方案对比（对应报告 4.3）",
   "seed": 42,
   "model": {
     "name": "SocialMF",
@@ -10,21 +10,21 @@
     "lambda_reg": 0.05,
     "lambda_social": 0.1,
     "epochs": 50,
-    "neg_samples": 4
+    "training_note": "全批量梯度实现，未使用负采样，因此不设 neg_samples 参数"
   },
   "cold_start": {
     "n_cold_users": 20,
     "strategy": "interactions_zeroed",
-    "note": "这 20 个用户的交互全部置空，只保留社交边；基线 SocialMF 的 P@10 应复现到 0.01 附近"
+    "protocol": "随机抽取 20 名用户，将其训练集交互全部清零、只保留社交边；与教师基线 reports/recommend.json 中按训练交互少于 3 筛选冷用户的协议不同，0.036 是本强制全冷协议下的结果，不等同于精确复现基线 0.01"
   },
   "compare": [
-    { "tag": "baseline_socialmf", "desc": "原样 SocialMF" },
-    { "tag": "v1_social_init", "desc": "改进一：用社交邻居的隐向量加权初始化新用户" },
-    { "tag": "v2_content_fallback", "desc": "改进二：内容侧 ItemKNN 兜底（不看交互，看内容相似度）" }
+    { "tag": "baseline_socialmf", "desc": "修正符号与 Q 更新顺序后的 SocialMF，强制全冷协议基线" },
+    { "tag": "v1_social_init", "desc": "改进一：用社交邻居训练后隐向量的加权平均作为冷用户初始向量" },
+    { "tag": "v2_item_sim_fallback", "desc": "改进二：汇总社交邻居的训练交互，经 item-item 共现相似度扩散形成兜底打分（社交邻居兴趣的 item-item 扩散，非纯内容模型）" }
   ],
   "must_record": [
-    "20 名冷启动用户 P@10（三种方案 + 基线 ItemKNN 0.045 对照）",
-    "社交正则项为什么在冷启动上失效的归因（写成 3 条以上原因）",
-    "改进前后的显著性（同 seed 重复 5 次，报均值±标准差）"
+    "20 名强制全冷用户 P@10（SocialMF 基线、v1、v2 与 ItemKNN 参照）",
+    "社交正则在无交互冷用户上不能学到个性化偏好的归因",
+    "同 seed 重复 5 次的均值±标准差；样本量小，只表述为本实验条件下的均值差异，不声称统计显著"
   ]
 }

@@ -2,17 +2,18 @@
   "config": {
     "exp_id": "kmeans_grid",
     "module": "unsupervised_kmeans",
-    "desc": "第 6-8 天：K-Means 的 k 搜索 + 轮廓系数（对应报告 4.2）",
+    "desc": "第 6-8 天：K-Means 的 k 搜索 + 轮廓系数 + 逐轮收敛曲线（对应报告 4.2）",
     "seed": 42,
     "features": {
       "source": "D1 + D4",
       "scaler": "standard",
       "cols": [
         "active_degree",
-        "avg_score",
+        "avg_dwell",
         "evening_ratio",
-        "device_pc_ratio"
-      ]
+        "device_web_ratio"
+      ],
+      "note": "设备字段真实取值为 android/ios/web，第 4 维按 web 占比聚合；D1 无评分字段，停留维度使用 avg_dwell"
     },
     "search": {
       "method": "grid",
@@ -29,7 +30,7 @@
         10
       ],
       "metric": "silhouette",
-      "n_init": 10,
+      "init": "每个 seed 从样本中随机选取 k 个初始质心、单次初始化；repeat_seeds 给出 5 次独立运行，代码未实现 sklearn 式 n_init 多次选优",
       "repeat_seeds": [
         42,
         43,
@@ -40,15 +41,15 @@
     },
     "must_record": [
       "每个 k 的轮廓系数（5 个 seed 的均值±标准差）",
-      "轮廓系数曲线",
-      "k=2 时的分群人数分布与簇心解释"
+      "轮廓系数选参曲线 curve_silhouette.csv 与 curve_selection.png",
+      "主 seed 逐轮 EM 收敛记录 curve_convergence.csv 与收敛图 curve_convergence.png",
+      "最终选定 k 的分群人数分布与还原到原始量纲的簇心解释"
     ]
   },
   "config_file": "kmeans_grid.json",
   "env": {
     "python": "3.14.6",
     "platform": "Windows-11-10.0.26200-SP0",
-    "cwd": "C:\\Users\\1\\Doubao\\chats\\2026-12-22\\new-chat\\campus_llm_app",
     "numpy": "2.4.6",
     "pandas": "3.0.6",
     "sklearn": "1.9.0",

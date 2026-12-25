@@ -1,7 +1,7 @@
-[20:46:21] exp_id=socialmf_cold config=socialmf.json seed=42
-[20:46:22] env: python=3.14.6 numpy=2.4.6 sklearn=1.9.0
-[20:46:24] seed=42: baseline=0.0250 v1=0.0700 v2=0.0650 itemknn(温启动)=0.0250
-[20:46:25] seed=43: baseline=0.0600 v1=0.0450 v2=0.0850 itemknn(温启动)=0.0450
-[20:46:27] seed=44: baseline=0.0500 v1=0.0850 v2=0.1150 itemknn(温启动)=0.0900
-[20:46:29] seed=45: baseline=0.0150 v1=0.0450 v2=0.0700 itemknn(温启动)=0.0150
-[20:46:31] seed=46: baseline=0.0300 v1=0.1050 v2=0.1000 itemknn(温启动)=0.0400
+[13:13:01] exp_id=socialmf_cold config=socialmf.json seed=42
+[13:13:02] env: python=3.14.6 numpy=2.4.6 sklearn=1.9.0
+[13:13:04] seed=42: baseline=0.0250 v1=0.0700 v2=0.0650 itemknn(零历史固定排序)=0.0250
+[13:13:06] seed=43: baseline=0.0600 v1=0.0450 v2=0.0850 itemknn(零历史固定排序)=0.0450
+[13:13:08] seed=44: baseline=0.0500 v1=0.0850 v2=0.1150 itemknn(零历史固定排序)=0.0900
+[13:13:10] seed=45: baseline=0.0150 v1=0.0450 v2=0.0700 itemknn(零历史固定排序)=0.0150
+[13:13:11] seed=46: baseline=0.0300 v1=0.1050 v2=0.1000 itemknn(零历史固定排序)=0.0400
